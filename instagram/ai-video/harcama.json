@@ -38,5 +38,25 @@
   "bakiye_once": 760,
   "bakiye_sonra": 700,
   "zaman": "2026-11-28 21:43"
+ },
+ {
+  "ad": "mudur-laptop-1",
+  "durum": "tamam",
+  "kredi": 60
+ },
+ {
+  "ad": "ogretmen-foto-1",
+  "durum": "tamam",
+  "kredi": 60
+ },
+ {
+  "ad": "mudur-telefon-1",
+  "durum": "tamam",
+  "kredi": 60
+ },
+ {
+  "bakiye_once": 700,
+  "bakiye_sonra": 520,
+  "zaman": "2026-11-28 22:19"
  }
 ]
