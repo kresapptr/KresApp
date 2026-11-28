@@ -79,7 +79,9 @@ def upload(name):
 def creative(name, letter, body, page_id):
     feed, story = upload(f"kresapp-reklam-{letter}-feed.jpg"), upload(f"kresapp-reklam-{letter}-story.jpg")
     link = UTM.format(name)
-    oss = {"page_id": page_id, "instagram_user_id": IG_USER_ID}
+    oss = {"instagram_user_id": IG_USER_ID}
+    if page_id:
+        oss["page_id"] = page_id
     afs = {
         "images": [{"hash": feed, "adlabels": [{"name": f"{letter}feed"}]},
                    {"hash": story, "adlabels": [{"name": f"{letter}story"}]}],
@@ -115,7 +117,9 @@ def main():
             raise SystemExit(f"Kampanya zaten var: {c['id']} ({c['effective_status']}). Yeniden kurulmadı.")
     page_id = find_page()
     if not page_id:
-        raise MetaError("Reklam için bağlı bir Facebook Sayfası bulunamadı (Instagram reklamı Sayfa ister).")
+        say("Facebook Sayfası yok; yalnızca Instagram hesabıyla (kres.app) kreatif deneniyor.")
+    # Kreatifler kampanyadan ÖNCE kurulur: biri kurulamazsa yarım kampanya kalmaz.
+    creatives = [(name, creative(name, letter, body, page_id)) for name, letter, body in ADS]
     ints = interests()
     if not ints:
         raise MetaError("Hiç ilgi alanı bulunamadı.")
@@ -147,8 +151,7 @@ def main():
     except MetaError as e:
         say(f"Kitle tahmini alınamadı: {e}")
     ads = []
-    for name, letter, body in ADS:
-        cid = creative(name, letter, body, page_id)
+    for name, cid in creatives:
         ads.append(post(f"{AD_ACCOUNT}/ads", name=name, adset_id=adset, creative={"creative_id": cid}, status="PAUSED")["id"])
         say(f"Reklam {name}: {ads[-1]}")
     if activate:
