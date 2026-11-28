@@ -1,5 +1,5 @@
 {
- "deneme": 3,
+ "deneme": 4,
  "sahneler": [
   {
    "ad": "cocuk-kart-1",
@@ -20,6 +20,11 @@
    "ad": "veli-telefon-1",
    "sure": 5,
    "prompt": "Vertical close-up, realistic cinematic footage. A mother in her thirties sits at a cafe table by a window in the late afternoon, holding a smartphone; a notification arrives, she reads it and smiles with relief. The phone screen faces away from the camera. Warm natural light, shallow depth of field, gentle handheld camera, no readable text."
+  },
+  {
+   "ad": "veli-kart-1",
+   "sure": 5,
+   "prompt": "Vertical medium shot, realistic cinematic footage. Morning at the entrance of a bright, modern kindergarten. A parent in a light coat, framed from the shoulders down, holds a white plastic card and taps it on a sleek wall-mounted attendance terminal; the terminal screen glows soft green. With the other hand the parent holds the hand of a small preschool child with a red backpack who stands beside them, seen only from behind. The child does not touch the card or the terminal. Warm natural light, shallow depth of field, gentle handheld camera, no faces visible, no readable text."
   }
  ]
 }
