@@ -1,0 +1,18 @@
+name: Meta Pixel
+on:
+  workflow_dispatch:
+    inputs:
+      islem:
+        description: "kur (yoksa oluştur) ya da kontrol (olayları raporla)"
+        default: "kontrol"
+permissions:
+  contents: read
+jobs:
+  pixel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 reklam/pixel.py
+        env:
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          ISLEM: ${{ inputs.islem }}
