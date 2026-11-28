@@ -1,0 +1,19 @@
+name: Reklam kampanyasını kur
+on:
+  workflow_dispatch:
+    inputs:
+      aktiflestir:
+        description: "Kurulumdan sonra yayına al (1) ya da duraklatılmış bırak (0)"
+        default: "0"
+permissions:
+  contents: read
+jobs:
+  kur:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 reklam/kur.py
+        env:
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          AKTIFLESTIR: ${{ inputs.aktiflestir }}

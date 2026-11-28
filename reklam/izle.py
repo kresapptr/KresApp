@@ -1,0 +1,81 @@
+"""Günlük izleme: performans raporu, kötü giden reklamı duraklatma, e-posta."""
+import datetime as dt, sys, traceback
+from meta import AD_ACCOUNT, CAMPAIGN_NAME, get, post, get_all, MetaError
+import mailer
+
+MIN_DAYS = 3          # bu kadar gün dolmadan kimse kapatılmaz
+MIN_IMPR = 1500       # karar için en az gösterim
+MIN_CTR = 0.5         # % bağlantı tıklama oranı alt sınırı
+lines = []
+
+
+def say(s=""):
+    print(s, flush=True)
+    lines.append(s)
+
+
+def lpv(row):
+    for a in row.get("actions", []) or []:
+        if a.get("action_type") == "landing_page_view":
+            return int(float(a["value"]))
+    return 0
+
+
+def main():
+    camps = [c for c in get_all(f"{AD_ACCOUNT}/campaigns", fields="id,name,effective_status,lifetime_budget,start_time,stop_time")
+             if c["name"] == CAMPAIGN_NAME and c["effective_status"] not in ("DELETED", "ARCHIVED")]
+    if not camps:
+        say("Kampanya bulunamadı.")
+        return "Kampanya bulunamadı"
+    camp = camps[0]
+    adsets = get_all(f"{camp['id']}/adsets", fields="id,start_time,end_time,effective_status")
+    start = dt.datetime.fromisoformat(adsets[0]["start_time"].replace("+0000", "+00:00")) if adsets else None
+    now = dt.datetime.now(dt.timezone.utc)
+    age = (now - start).days if start else 0
+    ins = get(f"{camp['id']}/insights", level="ad", date_preset="maximum",
+              fields="ad_id,ad_name,spend,impressions,reach,inline_link_clicks,inline_link_click_ctr,actions").get("data", [])
+    by_ad = {r["ad_id"]: r for r in ins}
+    ads = get_all(f"{camp['id']}/ads", fields="id,name,effective_status,ad_review_feedback")
+    total_spend = sum(float(r.get("spend", 0)) for r in ins)
+    total_lpv = sum(lpv(r) for r in ins)
+    total_clicks = sum(int(r.get("inline_link_clicks", 0)) for r in ins)
+    budget = int(camp.get("lifetime_budget", 0)) / 100
+    say(f"Kampanya: {camp['name']} — durum {camp['effective_status']}, gün {age + 1}/14")
+    say(f"Harcanan: {total_spend:.2f} TL / {budget:.0f} TL")
+    say(f"Bağlantı tıklaması: {total_clicks}, açılış sayfası görüntüleme: {total_lpv}"
+        + (f", sayfa görüntüleme başı {total_spend / total_lpv:.2f} TL" if total_lpv else ""))
+    say()
+    rows = []
+    for ad in ads:
+        r = by_ad.get(ad["id"], {})
+        impr = int(r.get("impressions", 0))
+        ctr = float(r.get("inline_link_click_ctr", 0) or 0)
+        rows.append((ad, impr, ctr, float(r.get("spend", 0)), int(r.get("inline_link_clicks", 0)), lpv(r)))
+        fb = ad.get("ad_review_feedback")
+        say(f"• {ad['name']}: {ad['effective_status']} | {impr} gösterim | {r.get('inline_link_clicks', 0)} tıklama"
+            f" | TO %{ctr:.2f} | {lpv(r)} sayfa görüntüleme | {float(r.get('spend', 0)):.2f} TL"
+            + (f" | inceleme notu: {fb}" if fb else ""))
+    say()
+    active = [x for x in rows if x[0]["effective_status"] == "ACTIVE"]
+    if age >= MIN_DAYS and len(active) > 1:
+        good = [x for x in active if x[1] >= MIN_IMPR and x[2] >= MIN_CTR]
+        for ad, impr, ctr, *_ in active:
+            if impr >= MIN_IMPR and ctr < MIN_CTR and good and len(active) > 1:
+                post(ad["id"], status="PAUSED")
+                active = [x for x in active if x[0]["id"] != ad["id"]]
+                say(f"DURAKLATILDI: {ad['name']} (TO %{ctr:.2f} < %{MIN_CTR}, {impr} gösterim). Bütçe diğer reklamlara kayar.")
+    else:
+        say(f"Karar kuralı {MIN_DAYS}. günden itibaren çalışır (TO %{MIN_CTR} altı ve en az {MIN_IMPR} gösterim).")
+    if total_clicks >= 50 and total_lpv / max(total_clicks, 1) < 0.4:
+        say("Uyarı: tıklayanların çoğu sayfa açılmadan çıkıyor (sayfa hızı/mobil görünüm kontrol edilmeli).")
+    return f"gün {age + 1}, {total_spend:.0f} TL, {total_lpv} ziyaret"
+
+
+if __name__ == "__main__":
+    try:
+        summary = main()
+        mailer.send(f"KresApp reklam raporu: {summary}", "\n".join(lines))
+    except Exception as e:
+        traceback.print_exc()
+        mailer.send("KresApp reklam: izleme HATASI", "\n".join(lines) + f"\n\nHata: {e}")
+        sys.exit(1)
