@@ -1,5 +1,5 @@
 {
- "deneme": 5,
+ "deneme": 6,
  "sahneler": [
   {
    "ad": "cocuk-kart-1",
@@ -40,6 +40,11 @@
    "ad": "mudur-telefon-1",
    "sure": 5,
    "prompt": "Vertical medium shot, realistic cinematic footage. A female kindergarten director in her forties in a smart casual blazer stands in a bright, colorful, empty kindergarten hallway with small coat hooks and tiny backpacks along the wall. She holds a smartphone, taps the screen a few times, then looks up and smiles confidently. The phone screen faces away from the camera. Warm morning light, shallow depth of field, slow gentle camera push-in. No children in the shot, no readable text."
+  },
+  {
+   "ad": "veli-kart-yakin-1",
+   "sure": 5,
+   "prompt": "Vertical close-up, realistic cinematic footage. Morning at the entrance of a bright, modern kindergarten. An adult woman's hand with a beige coat sleeve holds a plain white plastic card and taps it once on a sleek black wall-mounted attendance terminal; the terminal screen glows soft green and she lowers her hand. In the soft-focus background a small preschool child with a red backpack stands beside her, seen only from behind. The child does not touch the card or the terminal. Warm natural light, shallow depth of field, gentle handheld camera, no faces visible, no readable text."
   }
  ]
 }
