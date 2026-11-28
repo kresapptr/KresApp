@@ -1,0 +1,13 @@
+name: Reklam hesap durumu
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  hesap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 reklam/hesap.py
+        env:
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
