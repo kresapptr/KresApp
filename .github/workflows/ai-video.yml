@@ -1,0 +1,25 @@
+name: AI video üret (Runway)
+on:
+  push:
+    branches: [ai-video]
+    paths: ["instagram/ai-video/istek.json"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: ai-video
+jobs:
+  uret:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 instagram/ai-video/runway.py
+        env:
+          RUNWAY_API_KEY: ${{ secrets.RUNWAY_API_KEY }}
+          MAX_CREDITS: "200"
+      - if: always()
+        run: |
+          git config user.name kresapp-bot
+          git config user.email bot@users.noreply.github.com
+          git add instagram/ai-video
+          git diff --cached --quiet || git commit -m "AI video: üretilen klipler"
+          git push
