@@ -58,5 +58,15 @@
   "bakiye_once": 700,
   "bakiye_sonra": 520,
   "zaman": "2026-11-28 22:19"
+ },
+ {
+  "ad": "veli-kart-yakin-1",
+  "durum": "tamam",
+  "kredi": 60
+ },
+ {
+  "bakiye_once": 2520,
+  "bakiye_sonra": 2460,
+  "zaman": "2026-11-28 22:31"
  }
 ]
