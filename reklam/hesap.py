@@ -11,8 +11,5 @@ print("TOPLAM INSIGHTS:", json.dumps(ins, ensure_ascii=False))
 for preset in ("today", "yesterday"):
     d = get(f"{AD_ACCOUNT}/insights", date_preset=preset, fields="spend").get("data", [])
     print(preset.upper(), json.dumps(d))
-try:
-    tx = get(f"{AD_ACCOUNT}/transactions", fields="time,amount,status,billing_reason,charge_type").get("data", [])
-    print("ODEMELER:", json.dumps(tx, ensure_ascii=False))
-except MetaError as e:
-    print("ODEMELER okunamadi:", e)
+for ad in get(f"{AD_ACCOUNT}/ads", fields="name,effective_status,ad_review_feedback", limit=50).get("data", []):
+    print("REKLAM:", json.dumps(ad, ensure_ascii=False))
