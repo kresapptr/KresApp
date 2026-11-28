@@ -1,6 +1,6 @@
 """Günlük izleme: performans raporu, kötü giden reklamı duraklatma, e-posta."""
 import datetime as dt, sys, traceback
-from meta import AD_ACCOUNT, CAMPAIGN_NAME, get, post, get_all, MetaError
+from meta import AD_ACCOUNT, CAMPAIGN_NAME, TOKEN, get, post, get_all, MetaError
 import mailer
 
 MIN_DAYS = 3          # bu kadar gün dolmadan kimse kapatılmaz
@@ -19,6 +19,27 @@ def lpv(row):
         if a.get("action_type") == "landing_page_view":
             return int(float(a["value"]))
     return 0
+
+
+TOKEN_WARN_DAYS = 7
+
+
+def token_check():
+    """Jetonun bitişine TOKEN_WARN_DAYS gün kala uyarı döndürür (yoksa None)."""
+    try:
+        d = get("debug_token", input_token=TOKEN).get("data", {})
+    except MetaError as e:
+        return f"Jeton durumu okunamadı: {e}"
+    if not d.get("is_valid", True):
+        return "Meta jetonu GEÇERSİZ. Reklamlar yönetilemiyor; yeni jeton gerekiyor."
+    exp = d.get("expires_at") or 0
+    if not exp:
+        return None
+    left = (dt.datetime.fromtimestamp(exp, dt.timezone.utc) - dt.datetime.now(dt.timezone.utc)).days
+    if left <= TOKEN_WARN_DAYS:
+        return f"Meta jetonunun süresi {left} gün içinde doluyor ({dt.datetime.fromtimestamp(exp):%d.%m.%Y}). Yenilemek gerekiyor."
+    say(f"Jeton: {left} gün geçerli.")
+    return None
 
 
 def main():
@@ -73,8 +94,14 @@ def main():
 
 if __name__ == "__main__":
     try:
+        warn = token_check()
+        if warn:
+            say(f"UYARI: {warn}")
         summary = main()
-        mailer.send(f"KresApp reklam raporu: {summary}", "\n".join(lines))
+        subject = f"KresApp reklam raporu: {summary}"
+        if warn:
+            subject = "JETON UYARISI | " + subject
+        mailer.send(subject, "\n".join(lines))
     except Exception as e:
         traceback.print_exc()
         mailer.send("KresApp reklam: izleme HATASI", "\n".join(lines) + f"\n\nHata: {e}")

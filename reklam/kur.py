@@ -114,6 +114,10 @@ def main():
     activate = os.environ.get("AKTIFLESTIR") == "1"
     for c in get_all(f"{AD_ACCOUNT}/campaigns", fields="id,name,effective_status"):
         if c["name"] == CAMPAIGN_NAME and c["effective_status"] not in ("DELETED", "ARCHIVED"):
+            if not get_all(f"{c['id']}/adsets", fields="id"):
+                post(c["id"], status="DELETED")
+                say(f"Yarım kalan boş kampanya silindi: {c['id']}")
+                continue
             raise SystemExit(f"Kampanya zaten var: {c['id']} ({c['effective_status']}). Yeniden kurulmadı.")
     page_id = find_page()
     if not page_id:
@@ -134,7 +138,7 @@ def main():
         "age_min": 25, "age_max": 55,
         "flexible_spec": [{"interests": ints}],
         "publisher_platforms": ["instagram"],
-        "instagram_positions": ["stream", "story", "explore", "explore_home", "reels", "profile_feed"],
+        "instagram_positions": ["stream", "story", "reels", "profile_feed"],
         "targeting_automation": {"advantage_audience": 0},
     }
     loc = turkish_locale()
