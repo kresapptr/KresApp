@@ -13,5 +13,20 @@
   "bakiye_once": 1000,
   "bakiye_sonra": 880,
   "zaman": "2026-11-28 21:30"
+ },
+ {
+  "ad": "ogretmen-1",
+  "durum": "tamam",
+  "kredi": 60
+ },
+ {
+  "ad": "veli-telefon-1",
+  "durum": "tamam",
+  "kredi": 60
+ },
+ {
+  "bakiye_once": 880,
+  "bakiye_sonra": 760,
+  "zaman": "2026-11-28 21:35"
  }
 ]
