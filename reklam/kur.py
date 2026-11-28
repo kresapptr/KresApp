@@ -1,6 +1,6 @@
 """Kampanyayı Meta Marketing API ile kurar. Önce her şey PAUSED kurulur;
 AKTIFLESTIR=1 ise sonunda yayına alınır. Sonuç e-postayla bildirilir."""
-import base64, datetime as dt, os, sys, pathlib, traceback
+import re, base64, datetime as dt, os, sys, pathlib, traceback
 from meta import AD_ACCOUNT, BUSINESS_ID, IG_USER_ID, CAMPAIGN_NAME, get, post, get_all, MetaError
 import mailer
 
@@ -51,6 +51,9 @@ def interests():
             say(f"İlgi alanı '{q}' aranamadı: {e}")
             continue
         for r in res[:1]:
+            if (r.get("audience_size_upper_bound") or 0) > 200_000_000:
+                say(f"İlgi alanı atlandı (çok geniş): '{q}' -> {r['name']}")
+                continue
             if r["id"] not in seen:
                 seen.add(r["id"])
                 found.append({"id": r["id"], "name": r["name"]})
@@ -144,10 +147,22 @@ def main():
     loc = turkish_locale()
     if loc:
         targeting["locales"] = loc
-    adset = post(f"{AD_ACCOUNT}/adsets", name="Kreş/anaokulu yöneticileri | TR 25-55 | IG",
-                 campaign_id=camp, billing_event="IMPRESSIONS", optimization_goal="LANDING_PAGE_VIEWS",
-                 destination_type="WEBSITE", targeting=targeting, status="PAUSED",
-                 start_time=start.isoformat(), end_time=end.isoformat())["id"]
+    for attempt in range(3):
+        try:
+            adset = post(f"{AD_ACCOUNT}/adsets", name="Kreş/anaokulu yöneticileri | TR 25-55 | IG",
+                         campaign_id=camp, billing_event="IMPRESSIONS", optimization_goal="LANDING_PAGE_VIEWS",
+                         destination_type="WEBSITE", targeting=targeting, status="PAUSED",
+                         start_time=start.isoformat(), end_time=end.isoformat())["id"]
+            break
+        except MetaError as e:
+            dead = set(re.findall(r'"deprecated_interest_id":"(\d+)"', str(e)))
+            if not dead or attempt == 2:
+                raise
+            ints = [i for i in ints if i["id"] not in dead]
+            if not ints:
+                raise
+            targeting["flexible_spec"] = [{"interests": ints}]
+            say(f"Meta'nın kaldırdığı ilgi alanları çıkarıldı: {', '.join(sorted(dead))}")
     say(f"Reklam seti: {adset} ({start:%d.%m %H:%M} UTC – {end:%d.%m %H:%M} UTC)")
     try:
         est = get(f"{adset}/delivery_estimate", optimization_goal="LANDING_PAGE_VIEWS").get("data", [{}])[0]
