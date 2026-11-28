@@ -1,5 +1,5 @@
 {
- "deneme": 4,
+ "deneme": 5,
  "sahneler": [
   {
    "ad": "cocuk-kart-1",
@@ -25,6 +25,21 @@
    "ad": "veli-kart-1",
    "sure": 5,
    "prompt": "Vertical medium shot, realistic cinematic footage. Morning at the entrance of a bright, modern kindergarten. A parent in a light coat, framed from the shoulders down, holds a white plastic card and taps it on a sleek wall-mounted attendance terminal; the terminal screen glows soft green. With the other hand the parent holds the hand of a small preschool child with a red backpack who stands beside them, seen only from behind. The child does not touch the card or the terminal. Warm natural light, shallow depth of field, gentle handheld camera, no faces visible, no readable text."
+  },
+  {
+   "ad": "mudur-laptop-1",
+   "sure": 5,
+   "prompt": "Vertical medium shot, realistic cinematic footage. A female kindergarten director in her forties sits at a tidy wooden desk in a bright, cheerful school office with children's drawings on the wall behind her. She works on a laptop whose screen faces away from the camera, then leans back and smiles with relief, picking up a glass of tea. Soft morning daylight from a window, shallow depth of field, gentle handheld camera, calm professional atmosphere. No children in the shot, no readable text."
+  },
+  {
+   "ad": "ogretmen-foto-1",
+   "sure": 5,
+   "prompt": "Vertical medium close-up, realistic documentary footage. In a bright kindergarten classroom, a smiling female teacher in her thirties holds up a smartphone and takes a photo of a low table covered with colorful finger paintings and craft work. Small children's hands are busy painting at the table; only hands and arms of the children are visible, no children's faces. The phone screen faces away from the camera. Soft daylight, shallow depth of field, gentle handheld camera, no readable text."
+  },
+  {
+   "ad": "mudur-telefon-1",
+   "sure": 5,
+   "prompt": "Vertical medium shot, realistic cinematic footage. A female kindergarten director in her forties in a smart casual blazer stands in a bright, colorful, empty kindergarten hallway with small coat hooks and tiny backpacks along the wall. She holds a smartphone, taps the screen a few times, then looks up and smiles confidently. The phone screen faces away from the camera. Warm morning light, shallow depth of field, slow gentle camera push-in. No children in the shot, no readable text."
   }
  ]
 }
