@@ -1,0 +1,17 @@
+[
+ {
+  "ad": "cocuk-kart-1",
+  "durum": "tamam",
+  "kredi": 60
+ },
+ {
+  "ad": "cocuk-kart-2",
+  "durum": "tamam",
+  "kredi": 60
+ },
+ {
+  "bakiye_once": 1000,
+  "bakiye_sonra": 880,
+  "zaman": "2026-11-28 21:30"
+ }
+]
