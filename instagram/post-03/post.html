@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=block" rel="stylesheet">
+<style>
+:root{--ink:#1a1714;--soft:#5b544c;--paper:#fdf8f0;--paper2:#f7efe3;--line:#e9dfcf;--brand:#1869F2;--orange:#FF7A00;--green:#1F9D55;--pink:#FF4D6D;--cyan:#00B3C6}
+*{box-sizing:border-box;margin:0}
+body{background:#888;font-family:'Plus Jakarta Sans',sans-serif;color:var(--ink)}
+.s{width:1080px;height:1350px;position:relative;overflow:hidden;padding:88px 84px;background:var(--paper);
+ background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:54px 54px;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:16px;font:800 44px 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em}
+.brand img{width:68px;height:68px}.brand b{color:var(--orange)}
+.pg{position:absolute;top:100px;right:84px;font-weight:800;font-size:24px;color:var(--soft);letter-spacing:.08em}
+.kicker{margin-top:120px;font-size:27px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+h1{margin-top:22px;font:800 118px/1.0 'Bricolage Grotesque',sans-serif;letter-spacing:-.04em}
+h2{margin-top:22px;font:800 92px/1.02 'Bricolage Grotesque',sans-serif;letter-spacing:-.035em}
+h1 span,h2 span{color:var(--brand)} h2 span.p{color:var(--pink)} h2 span.o{color:var(--orange)}
+.lead{margin-top:36px;font-size:38px;line-height:1.35;font-weight:600;color:var(--soft);max-width:860px}
+.chips{margin-top:52px;display:flex;flex-wrap:wrap;gap:16px}
+.chip{padding:16px 26px;border:2.5px solid var(--ink);border-radius:18px;background:#fff;font-size:32px;font-weight:700}
+.list{margin-top:56px;display:flex;flex-direction:column;gap:22px}
+.row{display:flex;align-items:center;gap:26px;padding:26px 30px;background:#fff;border:2.5px solid var(--ink);border-radius:24px;box-shadow:7px 7px 0 var(--ink)}
+.dot{flex:none;width:68px;height:68px;border-radius:50%;display:grid;place-items:center}
+.dot svg{width:36px;height:36px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.row b{display:block;font:800 38px 'Bricolage Grotesque',sans-serif;letter-spacing:-.01em}
+.row i{display:block;font-style:normal;font-size:27px;font-weight:600;color:var(--soft);margin-top:4px}
+.foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between}
+.cta{display:inline-flex;padding:22px 34px;background:var(--orange);color:#fff;border:2.5px solid var(--ink);border-radius:20px;box-shadow:7px 7px 0 var(--ink);font-size:36px;font-weight:800}
+.swipe{font-size:28px;font-weight:800;color:var(--soft)}
+.url{font:800 40px 'Bricolage Grotesque',sans-serif}
+.dark{background:var(--ink);background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:54px 54px;color:#fff}
+.dark .kicker,.dark .lead,.dark .pg{color:rgba(255,255,255,.65)} .dark .cta{box-shadow:7px 7px 0 rgba(255,255,255,.25);border-color:#fff}
+.dark h2 span{color:#72A6F9}
+.steps{margin-top:56px;display:flex;flex-direction:column;gap:26px}
+.step{display:flex;gap:26px;align-items:center;font-size:38px;font-weight:700}
+.n{flex:none;width:72px;height:72px;border-radius:50%;border:2.5px solid #fff;display:grid;place-items:center;font:800 36px 'Bricolage Grotesque',sans-serif}
+.banks{margin-top:34px;font-size:27px;font-weight:700;color:var(--soft);line-height:1.5}
+</style></head><body>
+<section class="s" id="s1"><div class="brand"><img src="logo.png"><span><b>Kres</b>App</span></div><div class="pg">1 / 4</div><p class="kicker">Günlük rapor</p><h1>Bugün nasıl geçti? <span>Cevabı hazır.</span></h1><p class="lead">Yemek, uyku, ruh hali ve günün fotoğrafları. Veli akşamı beklemeden çocuğunun gününü görür.</p><div class="foot"><span class="cta">Kurumlar için</span><span class="swipe">Kaydırın →</span></div></section>
+<section class="s" id="s2"><div class="brand"><img src="logo.png"><span><b>Kres</b>App</span></div><div class="pg">2 / 4</div><p class="kicker">Raporda neler var?</p><h2>Günün <span class="o">her adımı.</span></h2><div class="list"><div class="row"><span class="dot" style="background:var(--orange)"><svg viewBox="0 0 24 24"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 3c-2 2-2 7 0 9v9"/></svg></span><div><b>Beslenme</b><i>Hangi öğünde ne yedi, ne kadar yedi</i></div></div><div class="row"><span class="dot" style="background:var(--brand)"><svg viewBox="0 0 24 24"><path d="M20 14a8 8 0 1 1-9.5-10A6.5 6.5 0 0 0 20 14z"/></svg></span><div><b>Uyku</b><i>Ne zaman uyudu, ne kadar uyudu</i></div></div><div class="row"><span class="dot" style="background:var(--pink)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 14a4 4 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></svg></span><div><b>Ruh hali ve öğretmen notu</b><i>Günün nasıl geçtiği, öğretmenin kaleminden</i></div></div></div><div class="foot"><span class="url">Tek ekranda bütün gün</span><span class="swipe">→</span></div></section>
+<section class="s" id="s3"><div class="brand"><img src="logo.png"><span><b>Kres</b>App</span></div><div class="pg">3 / 4</div><p class="kicker">Veli haberdar, siz rahat</p><h2>Sormaya <span class="p">gerek kalmaz.</span></h2><div class="list"><div class="row"><span class="dot" style="background:var(--green)"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span><div><b>Anlık bildirim</b><i>Okula girişte, yemekte, uykudan kalkınca</i></div></div><div class="row"><span class="dot" style="background:var(--cyan)"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m4 18 5-5 4 4 3-3 4 4"/></svg></span><div><b>Günden kareler</b><i>Fotoğraflar yalnızca ilgili çocuğun velisine</i></div></div><div class="row"><span class="dot" style="background:var(--brand)"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span><div><b>Öğretmenle mesajlaşma</b><i>Soru varsa uygulamadan, birebir</i></div></div></div><div class="foot"><span class="url">Telefon trafiği azalır</span><span class="swipe">→</span></div></section>
+<section class="s dark" id="s4"><div class="brand"><img src="logo.png"><span><b>Kres</b>App</span></div><div class="pg">4 / 4</div><p class="kicker">Günlük raporu velilerinize açın</p><h2>14 gün <span>ücretsiz</span> deneyin.</h2><div class="steps"><div class="step"><span class="n">1</span>kres.app adresinden hesabınızı açın</div><div class="step"><span class="n">2</span>Sınıfları ve öğrencileri ekleyin</div><div class="step"><span class="n">3</span>Öğretmenler günü telefondan işlesin</div></div><p class="lead">Kredi kartı gerekmez.</p><div class="foot"><span class="cta">kres.app</span><span class="swipe" style="color:rgba(255,255,255,.65)">Link profilde</span></div></section>
+</body></html>

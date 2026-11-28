@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=block" rel="stylesheet">
+<style>
+:root{--ink:#1a1714;--soft:#5b544c;--paper:#fdf8f0;--paper2:#f7efe3;--line:#e9dfcf;--brand:#1869F2;--orange:#FF7A00;--green:#1F9D55;--pink:#FF4D6D;--cyan:#00B3C6}
+*{box-sizing:border-box;margin:0}
+body{background:#888;font-family:'Plus Jakarta Sans',sans-serif;color:var(--ink)}
+.s{width:1080px;height:1350px;position:relative;overflow:hidden;padding:88px 84px;background:var(--paper);
+ background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:54px 54px;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:16px;font:800 44px 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em}
+.brand img{width:68px;height:68px}.brand b{color:var(--orange)}
+.pg{position:absolute;top:100px;right:84px;font-weight:800;font-size:24px;color:var(--soft);letter-spacing:.08em}
+.kicker{margin-top:120px;font-size:27px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+h1{margin-top:22px;font:800 118px/1.0 'Bricolage Grotesque',sans-serif;letter-spacing:-.04em}
+h2{margin-top:22px;font:800 92px/1.02 'Bricolage Grotesque',sans-serif;letter-spacing:-.035em}
+h1 span,h2 span{color:var(--brand)} h2 span.p{color:var(--pink)} h2 span.o{color:var(--orange)}
+.lead{margin-top:36px;font-size:38px;line-height:1.35;font-weight:600;color:var(--soft);max-width:860px}
+.chips{margin-top:52px;display:flex;flex-wrap:wrap;gap:16px}
+.chip{padding:16px 26px;border:2.5px solid var(--ink);border-radius:18px;background:#fff;font-size:32px;font-weight:700}
+.list{margin-top:56px;display:flex;flex-direction:column;gap:22px}
+.row{display:flex;align-items:center;gap:26px;padding:26px 30px;background:#fff;border:2.5px solid var(--ink);border-radius:24px;box-shadow:7px 7px 0 var(--ink)}
+.dot{flex:none;width:68px;height:68px;border-radius:50%;display:grid;place-items:center}
+.dot svg{width:36px;height:36px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.row b{display:block;font:800 38px 'Bricolage Grotesque',sans-serif;letter-spacing:-.01em}
+.row i{display:block;font-style:normal;font-size:27px;font-weight:600;color:var(--soft);margin-top:4px}
+.foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between}
+.cta{display:inline-flex;padding:22px 34px;background:var(--orange);color:#fff;border:2.5px solid var(--ink);border-radius:20px;box-shadow:7px 7px 0 var(--ink);font-size:36px;font-weight:800}
+.swipe{font-size:28px;font-weight:800;color:var(--soft)}
+.url{font:800 40px 'Bricolage Grotesque',sans-serif}
+.dark{background:var(--ink);background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:54px 54px;color:#fff}
+.dark .kicker,.dark .lead,.dark .pg{color:rgba(255,255,255,.65)} .dark .cta{box-shadow:7px 7px 0 rgba(255,255,255,.25);border-color:#fff}
+.dark h2 span{color:#72A6F9}
+.steps{margin-top:56px;display:flex;flex-direction:column;gap:26px}
+.step{display:flex;gap:26px;align-items:center;font-size:38px;font-weight:700}
+.n{flex:none;width:72px;height:72px;border-radius:50%;border:2.5px solid #fff;display:grid;place-items:center;font:800 36px 'Bricolage Grotesque',sans-serif}
+.banks{margin-top:34px;font-size:27px;font-weight:700;color:var(--soft);line-height:1.5}
+</style></head><body>
+<section class="s" id="s1"><div class="brand"><img src="logo.png"><span><b>Kres</b>App</span></div><div class="pg">1 / 4</div><p class="kicker">KVKK ve veri güvenliği</p><h1>Çocukların verisi <span>güvende.</span></h1><p class="lead">Öğrenci verileri özel nitelikli veridir. KresApp bu sorumluluğu en baştan gözeterek tasarlandı.</p><div class="foot"><span class="cta">Kurumlar için</span><span class="swipe">Kaydırın →</span></div></section>
+<section class="s" id="s2"><div class="brand"><img src="logo.png"><span><b>Kres</b>App</span></div><div class="pg">2 / 4</div><p class="kicker">Nasıl korunur?</p><h2>Şifreli, <span class="o">rol bazlı.</span></h2><div class="list"><div class="row"><span class="dot" style="background:var(--brand)"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><div><b>Şifreli saklama</b><i>Güvenli sunucularda, aktarımlar TLS ile</i></div></div><div class="row"><span class="dot" style="background:var(--green)"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div><b>Rol bazlı erişim</b><i>Herkes yalnızca yetkili olduğu veriyi görür</i></div></div><div class="row"><span class="dot" style="background:var(--orange)"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m4 18 5-5 4 4 3-3 4 4"/></svg></span><div><b>Fotoğraflar yetkili veliye</b><i>Hiçbir içerik herkese açık değildir</i></div></div></div><div class="foot"><span class="url">KVKK uyumlu altyapı</span><span class="swipe">→</span></div></section>
+<section class="s" id="s3"><div class="brand"><img src="logo.png"><span><b>Kres</b>App</span></div><div class="pg">3 / 4</div><p class="kicker">Söz sizde</p><h2>Verinin sahibi <span class="p">kurumunuz.</span></h2><div class="list"><div class="row"><span class="dot" style="background:var(--pink)"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M9 12h6M9 16h6"/></svg></span><div><b>Açık rıza ve izin yönetimi</b><i>Fotoğraf, gezi ve etkinlik izinleri kayıt altında</i></div></div><div class="row"><span class="dot" style="background:var(--cyan)"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg></span><div><b>Denetime hazır iz kaydı</b><i>Kritik işlemler kimin, ne zaman yaptığıyla</i></div></div><div class="row"><span class="dot" style="background:var(--brand)"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><div><b>Dışa aktarma ve silme</b><i>Dilediğinizde aktarır, ayrılınca silinmesini istersiniz</i></div></div></div><div class="foot"><span class="url">Veriler reklam için satılmaz</span><span class="swipe">→</span></div></section>
+<section class="s dark" id="s4"><div class="brand"><img src="logo.png"><span><b>Kres</b>App</span></div><div class="pg">4 / 4</div><p class="kicker">Güvenle başlayın</p><h2>14 gün <span>ücretsiz</span> deneyin.</h2><div class="steps"><div class="step"><span class="n">1</span>kres.app adresinden hesabınızı açın</div><div class="step"><span class="n">2</span>Rolleri ve yetkileri belirleyin</div><div class="step"><span class="n">3</span>Veli izinlerini uygulamadan toplayın</div></div><p class="lead">Kredi kartı gerekmez.</p><div class="foot"><span class="cta">kres.app</span><span class="swipe" style="color:rgba(255,255,255,.65)">Link profilde</span></div></section>
+</body></html>
