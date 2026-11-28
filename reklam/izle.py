@@ -42,6 +42,14 @@ def token_check():
     return None
 
 
+def regs(row):
+    """Pixel CompleteRegistration (14 gün deneme kaydı) sayısı."""
+    for a in row.get("actions", []) or []:
+        if a.get("action_type") in ("offsite_conversion.fb_pixel_complete_registration", "complete_registration"):
+            return int(float(a["value"]))
+    return 0
+
+
 def main():
     camps = [c for c in get_all(f"{AD_ACCOUNT}/campaigns", fields="id,name,effective_status,lifetime_budget,start_time,stop_time")
              if c["name"] == CAMPAIGN_NAME and c["effective_status"] not in ("DELETED", "ARCHIVED")]
@@ -60,11 +68,13 @@ def main():
     total_spend = sum(float(r.get("spend", 0)) for r in ins)
     total_lpv = sum(lpv(r) for r in ins)
     total_clicks = sum(int(r.get("inline_link_clicks", 0)) for r in ins)
+    total_regs = sum(regs(r) for r in ins)
     budget = int(camp.get("lifetime_budget", 0)) / 100
     say(f"Kampanya: {camp['name']} — durum {camp['effective_status']}, gün {age + 1}/14")
     say(f"Harcanan: {total_spend:.2f} TL / {budget:.0f} TL")
     say(f"Bağlantı tıklaması: {total_clicks}, açılış sayfası görüntüleme: {total_lpv}"
         + (f", sayfa görüntüleme başı {total_spend / total_lpv:.2f} TL" if total_lpv else ""))
+    say(f"Deneme kaydı (Pixel): {total_regs}" + (f", kayıt başı {total_spend / total_regs:.2f} TL" if total_regs else ""))
     say()
     rows = []
     for ad in ads:
@@ -74,7 +84,7 @@ def main():
         rows.append((ad, impr, ctr, float(r.get("spend", 0)), int(r.get("inline_link_clicks", 0)), lpv(r)))
         fb = ad.get("ad_review_feedback")
         say(f"• {ad['name']}: {ad['effective_status']} | {impr} gösterim | {r.get('inline_link_clicks', 0)} tıklama"
-            f" | TO %{ctr:.2f} | {lpv(r)} sayfa görüntüleme | {float(r.get('spend', 0)):.2f} TL"
+            f" | TO %{ctr:.2f} | {lpv(r)} sayfa görüntüleme | {regs(r)} kayıt | {float(r.get('spend', 0)):.2f} TL"
             + (f" | inceleme notu: {fb}" if fb else ""))
     say()
     active = [x for x in rows if x[0]["effective_status"] == "ACTIVE"]
@@ -89,7 +99,7 @@ def main():
         say(f"Karar kuralı {MIN_DAYS}. günden itibaren çalışır (TO %{MIN_CTR} altı ve en az {MIN_IMPR} gösterim).")
     if total_clicks >= 50 and total_lpv / max(total_clicks, 1) < 0.4:
         say("Uyarı: tıklayanların çoğu sayfa açılmadan çıkıyor (sayfa hızı/mobil görünüm kontrol edilmeli).")
-    return f"gün {age + 1}, {total_spend:.0f} TL, {total_lpv} ziyaret"
+    return f"gün {age + 1}, {total_spend:.0f} TL, {total_lpv} ziyaret, {total_regs} kayıt"
 
 
 if __name__ == "__main__":
