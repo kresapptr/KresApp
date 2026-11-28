@@ -28,5 +28,15 @@
   "bakiye_once": 880,
   "bakiye_sonra": 760,
   "zaman": "2026-11-28 21:35"
+ },
+ {
+  "ad": "veli-kart-1",
+  "durum": "tamam",
+  "kredi": 60
+ },
+ {
+  "bakiye_once": 760,
+  "bakiye_sonra": 700,
+  "zaman": "2026-11-28 21:43"
  }
 ]
