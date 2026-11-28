@@ -1,5 +1,5 @@
 const {chromium}=require('playwright');const T=[
-['ov1','SABAH, KAPIDA','Kartını okuttu. <span>Yoklama işlendi.</span>'],
+['ov1','SABAH, KAPIDA','Veli kartını okuttu. <span>Yoklama işlendi.</span>'],
 ['ov2','SINIFTA','Öğretmen <span>anında</span> haberdar.'],
 ['ov3','AKŞAM, EVDE','Günün raporu ve fotoğraflar <span>telefonda.</span>']];
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920}});
