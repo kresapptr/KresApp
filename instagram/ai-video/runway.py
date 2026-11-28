@@ -44,6 +44,8 @@ def main():
     print(f"Bakiye: {start} kredi. Üretilecek: {len(todo)} sahne, tahmini {est} kredi, tavan {cap}.")
     if est > cap:
         sys.exit(f"Tahmini harcama tavanı aşıyor ({est} > {cap}), durdum.")
+    if start is not None and start < est:
+        sys.exit(f"Bakiye yetersiz ({start} < {est}). Kredi dev.runwayml.com hesabına yüklenmeli.")
     log_path = os.path.join(HERE, "harcama.json")
     log = json.load(open(log_path)) if os.path.exists(log_path) else []
     for s in todo:
