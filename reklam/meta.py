@@ -1,5 +1,5 @@
 """Meta Marketing API için küçük yardımcılar (yalnızca stdlib)."""
-import json, os, urllib.parse, urllib.request, urllib.error
+import json, os, re, time, urllib.parse, urllib.request, urllib.error
 
 API = "https://graph.facebook.com/v23.0"
 TOKEN = os.environ.get("META_ACCESS_TOKEN", "")
@@ -13,7 +13,7 @@ class MetaError(Exception):
     pass
 
 
-def _req(method, path, params=None):
+def _req_once(method, path, params=None):
     params = dict(params or {})
     params["access_token"] = TOKEN
     enc = {k: (json.dumps(v) if isinstance(v, (dict, list)) else str(v)) for k, v in params.items()}
@@ -35,6 +35,22 @@ def _req(method, path, params=None):
             raise MetaError(f"{method} {path}: {msg} (code {err.get('code')}/{err.get('error_subcode')})")
         except ValueError:
             raise MetaError(f"{method} {path}: HTTP {e.code} {body[:300]}")
+
+
+RATE_LIMIT_CODES = {4, 17, 32, 613, 80004}
+
+
+def _req(method, path, params=None):
+    """Meta hız sınırına takılınca bekleyip (1, 3, 5 dk) yeniden dener."""
+    for wait in (60, 180, 300, None):
+        try:
+            return _req_once(method, path, params)
+        except MetaError as e:
+            m = re.search(r"\(code (\d+)/", str(e))
+            if wait is None or not m or int(m.group(1)) not in RATE_LIMIT_CODES or method != "GET":
+                raise
+            print(f"Hız sınırı, {wait} sn bekleniyor: {path}", flush=True)
+            time.sleep(wait)
 
 
 def get(path, **params):
