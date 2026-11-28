@@ -1,9 +1,25 @@
 {
- "deneme": 2,
+ "deneme": 3,
  "sahneler": [
-  {"ad": "cocuk-kart-1", "sure": 5,
-   "prompt": "Vertical close-up, realistic documentary footage. At the entrance of a bright, modern kindergarten in the morning, a small child's hand holds a white plastic card and taps it on a sleek wall-mounted card reader next to a tablet screen; the screen glows soft green. An adult's hand gently holds the child's other hand. Warm natural light, shallow depth of field, gentle handheld camera. Only hands and the card are visible, no faces, no readable text."},
-  {"ad": "cocuk-kart-2", "sure": 5,
-   "prompt": "Vertical medium shot from behind, realistic cinematic footage. A preschool child with a small backpack, seen from behind at waist height, walks up to a wall-mounted attendance terminal in a cheerful kindergarten hallway and taps a white card on it; the terminal screen lights up green. A parent stands beside, only legs and hands visible. Soft morning light, colorful but tidy hallway, no faces visible, no readable text."}
+  {
+   "ad": "cocuk-kart-1",
+   "sure": 5,
+   "prompt": "Vertical close-up, realistic documentary footage. At the entrance of a bright, modern kindergarten in the morning, a small child's hand holds a white plastic card and taps it on a sleek wall-mounted card reader next to a tablet screen; the screen glows soft green. An adult's hand gently holds the child's other hand. Warm natural light, shallow depth of field, gentle handheld camera. Only hands and the card are visible, no faces, no readable text."
+  },
+  {
+   "ad": "cocuk-kart-2",
+   "sure": 5,
+   "prompt": "Vertical medium shot from behind, realistic cinematic footage. A preschool child with a small backpack, seen from behind at waist height, walks up to a wall-mounted attendance terminal in a cheerful kindergarten hallway and taps a white card on it; the terminal screen lights up green. A parent stands beside, only legs and hands visible. Soft morning light, colorful but tidy hallway, no faces visible, no readable text."
+  },
+  {
+   "ad": "ogretmen-1",
+   "sure": 5,
+   "prompt": "Vertical medium shot, realistic documentary footage. A warm, smiling female kindergarten teacher in her thirties kneels on a soft rug in a bright, tidy classroom, helping a few small children stack colorful wooden blocks; the children are seen from behind or in soft focus, faces not visible. She holds a tablet in one hand and glances at it. Soft daylight from large windows, calm and professional atmosphere, shallow depth of field, no readable text."
+  },
+  {
+   "ad": "veli-telefon-1",
+   "sure": 5,
+   "prompt": "Vertical close-up, realistic cinematic footage. A mother in her thirties sits at a cafe table by a window in the late afternoon, holding a smartphone; a notification arrives, she reads it and smiles with relief. The phone screen faces away from the camera. Warm natural light, shallow depth of field, gentle handheld camera, no readable text."
+  }
  ]
 }
