@@ -13,6 +13,16 @@
   {
    "prompt": "The woman sitting at the desk smiles and speaks Turkish to the camera in a warm, inviting voice with natural lip movement. She says exactly, in Turkish: \"Velilerle numaranızı vermeden görüşün. On dört gün ücretsiz deneyin.\" Static vertical camera framed from the waist up, the camera does not zoom out, quiet ambience, no music, no subtitles.",
    "negativePrompt": "subtitles, captions, text on screen, music, children, distorted face"
+  },
+  {
+   "prompt": "The woman sitting at the desk leans slightly toward the camera and speaks fluent native Turkish with an Istanbul accent, pronouncing \"Kreş\" clearly with a soft \"ş\" sound, in a warm, sincere, slightly playful voice with natural lip movement. She says exactly, in Turkish: \"Kreş yöneticisi olarak günde kaç saat veli mesajı yanıtlıyorsunuz?\" Static vertical camera framed from the waist up, the camera does not zoom out, quiet ambience, no music, no subtitles.",
+   "negativePrompt": "subtitles, captions, text on screen, music, children, distorted face",
+   "ad": "klip-1b"
+  },
+  {
+   "prompt": "The woman sitting at the desk speaks fluent native Turkish with an Istanbul accent, pronouncing \"Kreş\" clearly with a soft \"ş\" sound, to the camera in a warm, clear voice with natural lip movement and an open hand gesture. She says exactly, in Turkish: \"Kreş App'te günlük rapor, fotoğraf ve duyurular tek dokunuşla bütün velilere gider.\" Static vertical camera framed from the waist up, the camera does not zoom out, quiet ambience, no music, no subtitles.",
+   "negativePrompt": "subtitles, captions, text on screen, music, children, distorted face",
+   "ad": "klip-2b"
   }
  ],
  "avatar": null
