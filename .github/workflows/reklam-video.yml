@@ -15,5 +15,5 @@ jobs:
         env:
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
-          REKLAM_ADI: F2-video-sunucu-2
-          REKLAM_KLASOR: reklam-04
+          REKLAM_ADI: G2-video-sunucu-3
+          REKLAM_KLASOR: reklam-05b
