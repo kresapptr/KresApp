@@ -168,5 +168,65 @@
     4.64
    ]
   ]
+ },
+ "klip-2b.mp4": {
+  "metin": "kreşep ile yoklama, aydat, günlük rapor ve veli mesajları tek uygulamada.",
+  "kelimeler": [
+   [
+    "kreşep",
+    0.0,
+    0.66
+   ],
+   [
+    "ile",
+    0.66,
+    0.9
+   ],
+   [
+    "yoklama,",
+    0.9,
+    1.84
+   ],
+   [
+    "aydat,",
+    2.36,
+    2.96
+   ],
+   [
+    "günlük",
+    3.3,
+    3.78
+   ],
+   [
+    "rapor",
+    3.78,
+    4.3
+   ],
+   [
+    "ve",
+    4.3,
+    4.72
+   ],
+   [
+    "veli",
+    4.72,
+    5.08
+   ],
+   [
+    "mesajları",
+    5.08,
+    5.84
+   ],
+   [
+    "tek",
+    5.84,
+    6.24
+   ],
+   [
+    "uygulamada.",
+    6.24,
+    6.92
+   ]
+  ]
  }
 }
