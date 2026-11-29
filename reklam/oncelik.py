@@ -11,6 +11,8 @@ from meta import AD_ACCOUNT, CAMPAIGN_NAME, post, get_all
 import mailer
 
 KEY = "sunucu"
+# eski reklam -> yerine geçen; yenisi yayına girince eskisi duraklatılır
+REPLACED = {"E-video-sunucu": "E2-video-sunucu"}
 
 
 def main():
@@ -19,7 +21,7 @@ def main():
     if not camps:
         sys.exit("Kampanya bulunamadı")
     ads = get_all(f"{camps[0]['id']}/ads", fields="id,name,status,effective_status")
-    live = [a for a in ads if KEY in a["name"] and a["effective_status"] == "ACTIVE"]
+    live = [a for a in ads if KEY in a["name"] and a["effective_status"] == "ACTIVE" and REPLACED.get(a["name"]) not in {b["name"] for b in ads if b["effective_status"] == "ACTIVE"}]
     print("Sunuculu yayında:", [a["name"] for a in live])
     for a in ads:
         print(f"  {a['name']}: {a['status']}/{a['effective_status']}")
@@ -27,7 +29,12 @@ def main():
         print("Henüz yayında sunuculu reklam yok, dokunulmadı.")
         return
     paused = []
+    live_names = {a["name"] for a in live}
     for a in ads:
+        if REPLACED.get(a["name"]) in live_names and a["status"] == "ACTIVE":
+            post(a["id"], status="PAUSED")
+            paused.append(a["name"] + " (yerine " + REPLACED[a["name"]] + " geçti)")
+            continue
         if KEY not in a["name"] and a["status"] == "ACTIVE":
             post(a["id"], status="PAUSED")
             paused.append(a["name"])
