@@ -398,5 +398,75 @@
     6.74
    ]
   ]
+ },
+ "klip-1d.mp4": {
+  "metin": "Bir anı okulu ve kreş yöneticisi olarak günde kaç saat veli mesajı yanıtlıyorsunuz?",
+  "kelimeler": [
+   [
+    "Bir",
+    0.0,
+    0.88
+   ],
+   [
+    "anı",
+    0.88,
+    1.28
+   ],
+   [
+    "okulu",
+    1.28,
+    1.64
+   ],
+   [
+    "ve",
+    1.64,
+    1.76
+   ],
+   [
+    "kreş",
+    1.76,
+    2.16
+   ],
+   [
+    "yöneticisi",
+    2.16,
+    2.78
+   ],
+   [
+    "olarak",
+    2.78,
+    3.08
+   ],
+   [
+    "günde",
+    3.08,
+    3.78
+   ],
+   [
+    "kaç",
+    3.78,
+    4.02
+   ],
+   [
+    "saat",
+    4.02,
+    4.4
+   ],
+   [
+    "veli",
+    4.4,
+    4.92
+   ],
+   [
+    "mesajı",
+    4.92,
+    5.5
+   ],
+   [
+    "yanıtlıyorsunuz?",
+    5.5,
+    6.44
+   ]
+  ]
  }
 }
