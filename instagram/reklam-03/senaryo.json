@@ -14,6 +14,14 @@
   {
    "prompt": "The woman looks straight into the camera, nods and speaks Turkish in a warm, clear, confident voice with natural lip movement and an open hand gesture. She says exactly, in Turkish: \"Kreş App ile yoklama, aidat, günlük rapor ve veli mesajları tek uygulamada.\" Static vertical camera framed from the chest up, the camera does not zoom out, quiet office ambience, no music, no subtitles.",
    "ad": "klip-2b"
+  },
+  {
+   "prompt": "The woman looks straight into the camera and speaks fluent native Turkish at a lively, natural pace in a warm, clear, confident voice, with natural lip movement and small hand gestures. She says exactly, in Turkish: \"Anaokulunuzu ve kreşinizi hâlâ WhatsApp grupları, Excel tabloları ve kâğıt yoklamayla mı yönetiyorsunuz?\" Static vertical camera framed from the chest up, the camera does not zoom out, slight handheld feel, quiet office ambience, no music, no subtitles.",
+   "ad": "klip-1c"
+  },
+  {
+   "prompt": "The woman looks straight into the camera and speaks fluent native Turkish at a lively, natural pace in a warm, clear, confident voice, with natural lip movement and small hand gestures. She says exactly, in Turkish: \"Anaokulunuzu ve kreşinizi hâlâ WhatsApp grupları ve kâğıt yoklamayla mı yönetiyorsunuz?\" Static vertical camera framed from the chest up, the camera does not zoom out, slight handheld feel, quiet office ambience, no music, no subtitles.",
+   "ad": "klip-1d"
   }
  ],
  "avatar": null

@@ -33,6 +33,11 @@
       "prompt": "The woman sitting at the desk speaks Turkish to the camera in a warm, clear voice with natural lip movement and an open hand gesture. She says exactly, in Turkish: \"Artık Kreş App ile günlük rapor, fotoğraf ve duyurular tek dokunuşla bütün velilere gider.\" Static vertical camera framed from the waist up, the camera does not zoom out, quiet ambience, no music, no subtitles.",
       "negativePrompt": "subtitles, captions, text on screen, music, children, distorted face",
       "ad": "klip-2c"
+    },
+    {
+      "prompt": "The woman sitting at the desk leans slightly toward the camera and speaks Turkish in a warm, sincere, slightly playful voice with natural lip movement. She says exactly, in Turkish: \"Bir anaokulu ve kreş yöneticisi olarak günde kaç saat veli mesajı yanıtlıyorsunuz?\" Static vertical camera framed from the waist up, the camera does not zoom out, quiet ambience, no music, no subtitles.",
+      "negativePrompt": "subtitles, captions, text on screen, music, children, distorted face",
+      "ad": "klip-1d"
     }
   ],
   "avatar": null
