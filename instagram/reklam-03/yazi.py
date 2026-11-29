@@ -1,11 +1,14 @@
 """Üretilen kliplerin konuşmasını Whisper ile yazıya döker (Türkçe kontrolü)."""
-import glob, json, os
+import glob, json, os, subprocess
+import numpy as np
 from faster_whisper import WhisperModel
 HAM = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ham")
 m = WhisperModel("small", device="cpu", compute_type="int8")
 res = {}
 for f in sorted(glob.glob(os.path.join(HAM, "*.mp4"))):
-    segs, info = m.transcribe(f, language="tr", word_timestamps=True)
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", f, "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
+                         capture_output=True, check=True).stdout
+    segs, info = m.transcribe(np.frombuffer(raw, np.float32), language="tr", word_timestamps=True)
     segs = list(segs)
     res[os.path.basename(f)] = {
         "metin": " ".join(s.text.strip() for s in segs),
