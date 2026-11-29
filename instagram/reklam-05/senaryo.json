@@ -1,29 +1,39 @@
 {
- "foto_prompt": "Photorealistic vertical smartphone photo, medium shot framed from the waist up, of a 34-year-old Turkish woman from Ankara, director of a private kindergarten, Mediterranean features, light olive skin, long straight chestnut brown hair tied in a low ponytail, hazel eyes, natural makeup, wearing a mustard yellow knit sweater, sitting at a wooden desk with a laptop and a coffee mug in a cozy, bright kindergarten staff room, softly blurred background with plants, a cork board with colorful notes and shelves of picture books, soft daylight, shallow depth of field, realistic skin texture, looking straight into the camera with a relaxed, friendly smile, no text, no logos, no children",
- "veo_model": "veo3.1_fast",
- "klipler": [
-  {
-   "prompt": "The woman sitting at the desk leans slightly toward the camera and speaks Turkish in a warm, sincere, slightly playful voice with natural lip movement. She says exactly, in Turkish: \"Kreş yöneticisi olarak günde kaç saat veli mesajı yanıtlıyorsunuz?\" Static vertical camera framed from the waist up, the camera does not zoom out, quiet ambience, no music, no subtitles.",
-   "negativePrompt": "subtitles, captions, text on screen, music, children, distorted face"
-  },
-  {
-   "prompt": "The woman sitting at the desk speaks Turkish to the camera in a warm, clear voice with natural lip movement and an open hand gesture. She says exactly, in Turkish: \"Kreş App'te günlük rapor, fotoğraf ve duyurular tek dokunuşla bütün velilere gider.\" Static vertical camera framed from the waist up, the camera does not zoom out, quiet ambience, no music, no subtitles.",
-   "negativePrompt": "subtitles, captions, text on screen, music, children, distorted face"
-  },
-  {
-   "prompt": "The woman sitting at the desk smiles and speaks Turkish to the camera in a warm, inviting voice with natural lip movement. She says exactly, in Turkish: \"Velilerle numaranızı vermeden görüşün. On dört gün ücretsiz deneyin.\" Static vertical camera framed from the waist up, the camera does not zoom out, quiet ambience, no music, no subtitles.",
-   "negativePrompt": "subtitles, captions, text on screen, music, children, distorted face"
-  },
-  {
-   "prompt": "The woman sitting at the desk leans slightly toward the camera and speaks fluent native Turkish with an Istanbul accent, pronouncing \"Kreş\" clearly with a soft \"ş\" sound, in a warm, sincere, slightly playful voice with natural lip movement. She says exactly, in Turkish: \"Kreş yöneticisi olarak günde kaç saat veli mesajı yanıtlıyorsunuz?\" Static vertical camera framed from the waist up, the camera does not zoom out, quiet ambience, no music, no subtitles.",
-   "negativePrompt": "subtitles, captions, text on screen, music, children, distorted face",
-   "ad": "klip-1b"
-  },
-  {
-   "prompt": "The woman sitting at the desk speaks fluent native Turkish with an Istanbul accent, pronouncing \"Kreş\" clearly with a soft \"ş\" sound, to the camera in a warm, clear voice with natural lip movement and an open hand gesture. She says exactly, in Turkish: \"Kreş App'te günlük rapor, fotoğraf ve duyurular tek dokunuşla bütün velilere gider.\" Static vertical camera framed from the waist up, the camera does not zoom out, quiet ambience, no music, no subtitles.",
-   "negativePrompt": "subtitles, captions, text on screen, music, children, distorted face",
-   "ad": "klip-2b"
-  }
- ],
- "avatar": null
+  "foto_prompt": "Photorealistic vertical smartphone photo, medium shot framed from the waist up, of a 34-year-old Turkish woman from Ankara, director of a private kindergarten, Mediterranean features, light olive skin, long straight chestnut brown hair tied in a low ponytail, hazel eyes, natural makeup, wearing a mustard yellow knit sweater, sitting at a wooden desk with a laptop and a coffee mug in a cozy, bright kindergarten staff room, softly blurred background with plants, a cork board with colorful notes and shelves of picture books, soft daylight, shallow depth of field, realistic skin texture, looking straight into the camera with a relaxed, friendly smile, no text, no logos, no children",
+  "veo_model": "veo3.1_fast",
+  "klipler": [
+    {
+      "prompt": "The woman sitting at the desk leans slightly toward the camera and speaks Turkish in a warm, sincere, slightly playful voice with natural lip movement. She says exactly, in Turkish: \"Kreş yöneticisi olarak günde kaç saat veli mesajı yanıtlıyorsunuz?\" Static vertical camera framed from the waist up, the camera does not zoom out, quiet ambience, no music, no subtitles.",
+      "negativePrompt": "subtitles, captions, text on screen, music, children, distorted face"
+    },
+    {
+      "prompt": "The woman sitting at the desk speaks Turkish to the camera in a warm, clear voice with natural lip movement and an open hand gesture. She says exactly, in Turkish: \"Kreş App'te günlük rapor, fotoğraf ve duyurular tek dokunuşla bütün velilere gider.\" Static vertical camera framed from the waist up, the camera does not zoom out, quiet ambience, no music, no subtitles.",
+      "negativePrompt": "subtitles, captions, text on screen, music, children, distorted face"
+    },
+    {
+      "prompt": "The woman sitting at the desk smiles and speaks Turkish to the camera in a warm, inviting voice with natural lip movement. She says exactly, in Turkish: \"Velilerle numaranızı vermeden görüşün. On dört gün ücretsiz deneyin.\" Static vertical camera framed from the waist up, the camera does not zoom out, quiet ambience, no music, no subtitles.",
+      "negativePrompt": "subtitles, captions, text on screen, music, children, distorted face"
+    },
+    {
+      "prompt": "The woman sitting at the desk leans slightly toward the camera and speaks fluent native Turkish with an Istanbul accent, pronouncing \"Kreş\" clearly with a soft \"ş\" sound, in a warm, sincere, slightly playful voice with natural lip movement. She says exactly, in Turkish: \"Kreş yöneticisi olarak günde kaç saat veli mesajı yanıtlıyorsunuz?\" Static vertical camera framed from the waist up, the camera does not zoom out, quiet ambience, no music, no subtitles.",
+      "negativePrompt": "subtitles, captions, text on screen, music, children, distorted face",
+      "ad": "klip-1b"
+    },
+    {
+      "prompt": "The woman sitting at the desk speaks fluent native Turkish with an Istanbul accent, pronouncing \"Kreş\" clearly with a soft \"ş\" sound, to the camera in a warm, clear voice with natural lip movement and an open hand gesture. She says exactly, in Turkish: \"Kreş App'te günlük rapor, fotoğraf ve duyurular tek dokunuşla bütün velilere gider.\" Static vertical camera framed from the waist up, the camera does not zoom out, quiet ambience, no music, no subtitles.",
+      "negativePrompt": "subtitles, captions, text on screen, music, children, distorted face",
+      "ad": "klip-2b"
+    },
+    {
+      "prompt": "The woman sitting at the desk leans slightly toward the camera and speaks Turkish in a warm, sincere, slightly playful voice with natural lip movement. She says exactly, in Turkish: \"Bir kreş yöneticisi olarak günde kaç saat veli mesajı yanıtlıyorsunuz?\" Static vertical camera framed from the waist up, the camera does not zoom out, quiet ambience, no music, no subtitles.",
+      "negativePrompt": "subtitles, captions, text on screen, music, children, distorted face",
+      "ad": "klip-1c"
+    },
+    {
+      "prompt": "The woman sitting at the desk speaks Turkish to the camera in a warm, clear voice with natural lip movement and an open hand gesture. She says exactly, in Turkish: \"Artık Kreş App ile günlük rapor, fotoğraf ve duyurular tek dokunuşla bütün velilere gider.\" Static vertical camera framed from the waist up, the camera does not zoom out, quiet ambience, no music, no subtitles.",
+      "negativePrompt": "subtitles, captions, text on screen, music, children, distorted face",
+      "ad": "klip-2c"
+    }
+  ],
+  "avatar": null
 }
