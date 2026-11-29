@@ -1,0 +1,13 @@
+{
+ "foto_prompt": "Photorealistic vertical smartphone photo, waist-up portrait of a warm, confident Turkish woman in her early 40s, the director of a private kindergarten, shoulder-length dark brown hair, light makeup, wearing a cream blouse and a navy blazer, looking straight into the camera with a friendly natural smile, standing in a bright modern preschool office, softly blurred background with colorful toy shelves and children's drawings on the wall, warm natural window light, shallow depth of field, shot on a modern phone, realistic skin texture, no text, no logos, no children",
+ "veo_model": "veo3.1_fast",
+ "klipler": [
+  {"prompt": "The woman looks straight into the camera and speaks Turkish in a warm, clear, confident voice, with natural lip movement and small hand gestures. She says exactly, in Turkish: \"Kreşinizi hâlâ WhatsApp grupları, Excel tabloları ve kâğıt yoklamayla mı yönetiyorsunuz?\" Static vertical camera, slight handheld feel, quiet office ambience, no music, no subtitles."},
+  {"prompt": "The woman looks straight into the camera, nods and speaks Turkish in a warm, clear, confident voice with natural lip movement and an open hand gesture. She says exactly, in Turkish: \"Kres App'te yoklama, aidat, günlük rapor ve veli mesajları tek uygulamada.\" Static vertical camera, quiet office ambience, no music, no subtitles."},
+  {"prompt": "The woman smiles, looks straight into the camera and speaks Turkish in a warm, clear, inviting voice with natural lip movement. She says exactly, in Turkish: \"Kurumlar için on dört gün ücretsiz deneyin. Kredi kartı gerekmez.\" Static vertical camera, quiet office ambience, no music, no subtitles."}
+ ],
+ "avatar": {
+  "ses": "clara",
+  "metin": "Kreşinizi hâlâ WhatsApp grupları, Excel tabloları ve kâğıt yoklamayla mı yönetiyorsunuz? Kres App'te yoklama, aidat, günlük rapor ve veli mesajları tek uygulamada. Kurumlar için on dört gün ücretsiz deneyin. Kredi kartı gerekmez."
+ }
+}

@@ -1,0 +1,29 @@
+name: Sunuculu reklam ham malzeme (Runway)
+on:
+  push:
+    branches: [ai-video]
+    paths: ["instagram/reklam-03/senaryo.json", ".github/workflows/sunucu-reklam.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: ai-video
+jobs:
+  uret:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q pillow faster-whisper
+      - run: python3 instagram/reklam-03/sunucu.py
+        env:
+          RUNWAY_API_KEY: ${{ secrets.RUNWAY_API_KEY }}
+          MAX_CREDITS: "600"
+      - if: always()
+        run: python3 instagram/reklam-03/yazi.py || true
+      - if: always()
+        run: |
+          git config user.name kresapp-bot
+          git config user.email bot@users.noreply.github.com
+          git add instagram/reklam-03
+          git diff --cached --quiet || git commit -m "Sunuculu reklam: ham malzeme"
+          git pull --rebase -q && git push
