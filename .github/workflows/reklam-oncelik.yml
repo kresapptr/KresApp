@@ -1,0 +1,21 @@
+name: Reklam önceliği (sunuculu videolar)
+on:
+  schedule:
+    - cron: "17 * * * *"   # saatte bir
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["reklam/oncelik.py"]
+permissions:
+  contents: read
+concurrency: reklam-oncelik
+jobs:
+  oncelik:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 reklam/oncelik.py
+        working-directory: .
+        env:
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
