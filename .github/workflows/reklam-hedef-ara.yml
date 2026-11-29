@@ -1,0 +1,16 @@
+name: Reklam hedef seçenekleri (yalnız okuma)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["reklam/hedef_ara.py"]
+permissions:
+  contents: read
+jobs:
+  ara:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 reklam/hedef_ara.py
+        env:
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
