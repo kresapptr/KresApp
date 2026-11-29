@@ -10,7 +10,7 @@ import base64, json, os, sys, time, urllib.request, urllib.error
 
 API = "https://api.dev.runwayml.com"
 KEY = os.environ["RUNWAY_API_KEY"]
-HERE = os.path.dirname(os.path.abspath(__file__))
+HERE = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.dirname(os.path.abspath(__file__))
 HAM = os.path.join(HERE, "ham")
 SPEC = json.load(open(os.path.join(HERE, "senaryo.json")))
 LOG = []
@@ -77,7 +77,7 @@ def foto():
 def klipler():
     img = data_uri(os.path.join(HAM, "sunucu.jpg"), "image/jpeg")
     for i, k in enumerate(SPEC["klipler"], 1):
-        out = os.path.join(HAM, f"klip-{i}.mp4")
+        out = os.path.join(HAM, k.get("ad", f"klip-{i}") + ".mp4")
         if os.path.exists(out):
             continue
         body = {"model": SPEC.get("veo_model", "veo3.1_fast"),
@@ -120,8 +120,8 @@ def avatar():
 
 def main():
     os.makedirs(HAM, exist_ok=True)
-    n = sum(1 for i in range(1, len(SPEC["klipler"]) + 1) if not os.path.exists(os.path.join(HAM, f"klip-{i}.mp4")))
-    est = 8 + n * 8 * 15 + 30
+    n = sum(1 for i, k in enumerate(SPEC["klipler"], 1) if not os.path.exists(os.path.join(HAM, k.get("ad", f"klip-{i}") + ".mp4")))
+    est = (0 if os.path.exists(os.path.join(HAM, "sunucu.jpg")) else 8) + n * 8 * 15 + (30 if SPEC.get("avatar") and not os.path.exists(os.path.join(HAM, "avatar.mp4")) else 0)
     cap = int(os.environ.get("MAX_CREDITS", "600"))
     start = balance()
     print(f"Bakiye {start}, tahmini {est}, tavan {cap}")

@@ -1,0 +1,19 @@
+{
+ "foto_prompt": "Photorealistic vertical smartphone photo, medium close-up framed from the chest up, of a 47-year-old Turkish man from Istanbul, owner of a private kindergarten, Mediterranean features, olive skin, short salt-and-pepper hair, neatly trimmed short beard, warm brown eyes, wearing a light blue shirt and a dark grey knit cardigan, standing at the bright entrance hall of a modern preschool in the morning, softly blurred background with small colorful coat hooks, cubbies and a wall-mounted card reader terminal, warm morning sunlight, shallow depth of field, realistic skin texture, friendly and trustworthy expression looking straight into the camera, no text, no logos, no children",
+ "veo_model": "veo3.1_fast",
+ "klipler": [
+  {
+   "prompt": "The man looks straight into the camera, raises his eyebrows slightly and speaks Turkish in a warm, clear, confident voice with natural lip movement and a small hand gesture toward the entrance. He says exactly, in Turkish: \"Sabah teslim saatinde kim geldi, kim gelmedi, hâlâ deftere mi yazıyorsunuz?\" Static vertical camera framed from the chest up, the camera does not zoom out, quiet ambience, no music, no subtitles.",
+   "negativePrompt": "subtitles, captions, text on screen, music, children, distorted face"
+  },
+  {
+   "prompt": "The man looks straight into the camera, nods and speaks Turkish in a warm, clear voice with natural lip movement, explaining calmly. He says exactly, in Turkish: \"Kreş App'te veli kartını okutur, yoklama kendiliğinden düşer, öğretmen anında görür.\" Static vertical camera framed from the chest up, the camera does not zoom out, quiet ambience, no music, no subtitles.",
+   "negativePrompt": "subtitles, captions, text on screen, music, children, distorted face"
+  },
+  {
+   "prompt": "The man smiles and speaks Turkish to the camera in a warm, inviting voice with natural lip movement. He says exactly, in Turkish: \"Banka havaleleri de aidatla kendiliğinden eşleşir. On dört gün ücretsiz deneyin.\" Slow subtle push-in, vertical framing from the chest up, quiet ambience, no music, no subtitles.",
+   "negativePrompt": "subtitles, captions, text on screen, music, children, distorted face"
+  }
+ ],
+ "avatar": null
+}
