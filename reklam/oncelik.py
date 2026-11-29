@@ -17,13 +17,17 @@ REPLACED = {"E-video-sunucu": "E3-video-sunucu", "E2-video-sunucu": "E3-video-su
             "F-video-sunucu-2": "F2-video-sunucu-2", "G-video-sunucu-3": "G2-video-sunucu-3"}
 
 
+def base(n):
+    return n[:-len(" | sayfa")] if n.endswith(" | sayfa") else n
+
+
 def main():
     camps = [c for c in get_all(f"{AD_ACCOUNT}/campaigns", fields="id,name,effective_status")
              if c["name"] == CAMPAIGN_NAME and c["effective_status"] not in ("DELETED", "ARCHIVED")]
     if not camps:
         sys.exit("Kampanya bulunamadı")
     ads = get_all(f"{camps[0]['id']}/ads", fields="id,name,status,effective_status")
-    live = [a for a in ads if KEY in a["name"] and a["effective_status"] == "ACTIVE" and REPLACED.get(a["name"]) not in {b["name"] for b in ads if b["effective_status"] == "ACTIVE"}]
+    live = [a for a in ads if KEY in a["name"] and a["effective_status"] == "ACTIVE" and REPLACED.get(base(a["name"])) not in {base(b["name"]) for b in ads if b["effective_status"] == "ACTIVE"}]
     print("Sunuculu yayında:", [a["name"] for a in live])
     for a in ads:
         print(f"  {a['name']}: {a['status']}/{a['effective_status']}")
@@ -31,11 +35,11 @@ def main():
         print("Henüz yayında sunuculu reklam yok, dokunulmadı.")
         return
     paused = []
-    live_names = {a["name"] for a in live}
+    live_names = {base(a["name"]) for a in live}
     for a in ads:
-        if REPLACED.get(a["name"]) in live_names and a["status"] == "ACTIVE":
+        if REPLACED.get(base(a["name"])) in live_names and a["status"] == "ACTIVE":
             post(a["id"], status="PAUSED")
-            paused.append(a["name"] + " (yerine " + REPLACED[a["name"]] + " geçti)")
+            paused.append(a["name"] + " (yerine " + REPLACED[base(a["name"])] + " geçti)")
             continue
         if KEY not in a["name"] and a["status"] == "ACTIVE":
             post(a["id"], status="PAUSED")

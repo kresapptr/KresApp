@@ -47,7 +47,8 @@ def main():
     if not camps:
         raise SystemExit("Kampanya bulunamadı.")
     camp = camps[0]
-    adset = get_all(f"{camp['id']}/adsets", fields="id,name,effective_status")[0]
+    adsets = get_all(f"{camp['id']}/adsets", fields="id,name,effective_status")
+    adset = [a for a in adsets if "sayfa yönetici" not in a["name"]][0]
     say(f"Kampanya {camp['id']} ({camp['effective_status']}), reklam seti {adset['id']} ({adset['effective_status']})")
     for a in get_all(f"{camp['id']}/ads", fields="id,name,effective_status"):
         if a["name"] == NAME and a["effective_status"] not in ("DELETED", "ARCHIVED"):
@@ -79,6 +80,10 @@ def main():
         say("Kreatif: tek video 9:16")
     ad = post(f"{AD_ACCOUNT}/ads", name=NAME, adset_id=adset["id"], creative={"creative_id": cid}, status="ACTIVE")["id"]
     say(f"Reklam {NAME}: {ad} AKTİF (bütçe değişmedi, aynı reklam setinde). Meta incelemesinden sonra gösterilir.")
+    for other in adsets:
+        if other["id"] != adset["id"] and other["effective_status"] not in ("DELETED", "ARCHIVED"):
+            x = post(f"{AD_ACCOUNT}/ads", name=f"{NAME} | sayfa", adset_id=other["id"], creative={"creative_id": cid}, status="ACTIVE")["id"]
+            say(f"Aynı reklam {other['name']} setine de eklendi: {x}")
     time.sleep(5)
     say(f"Durum: {get(ad, fields='effective_status').get('effective_status')}")
 
