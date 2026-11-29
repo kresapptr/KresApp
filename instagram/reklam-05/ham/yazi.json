@@ -153,5 +153,120 @@
     5.08
    ]
   ]
+ },
+ "klip-1b.mp4": {
+  "metin": "Crash yöneticisi olarak günde kaç saat veli mesajı yanıtlıyorsunuz?",
+  "kelimeler": [
+   [
+    "Crash",
+    0.0,
+    0.96
+   ],
+   [
+    "yöneticisi",
+    0.96,
+    1.64
+   ],
+   [
+    "olarak",
+    1.64,
+    1.92
+   ],
+   [
+    "günde",
+    1.92,
+    2.54
+   ],
+   [
+    "kaç",
+    2.54,
+    2.82
+   ],
+   [
+    "saat",
+    2.82,
+    3.24
+   ],
+   [
+    "veli",
+    3.24,
+    3.74
+   ],
+   [
+    "mesajı",
+    3.74,
+    4.42
+   ],
+   [
+    "yanıtlıyorsunuz?",
+    4.42,
+    5.48
+   ]
+  ]
+ },
+ "klip-2b.mp4": {
+  "metin": "Tüm kreşekte, günlük rapor, fotoğraf ve duyurular tek dokunuşla bütün velilere gider.",
+  "kelimeler": [
+   [
+    "Tüm",
+    0.0,
+    0.12
+   ],
+   [
+    "kreşekte,",
+    0.12,
+    0.82
+   ],
+   [
+    "günlük",
+    1.0,
+    1.44
+   ],
+   [
+    "rapor,",
+    1.44,
+    1.84
+   ],
+   [
+    "fotoğraf",
+    2.1,
+    2.74
+   ],
+   [
+    "ve",
+    2.74,
+    3.1
+   ],
+   [
+    "duyurular",
+    3.1,
+    3.68
+   ],
+   [
+    "tek",
+    3.68,
+    4.18
+   ],
+   [
+    "dokunuşla",
+    4.18,
+    4.9
+   ],
+   [
+    "bütün",
+    4.9,
+    5.34
+   ],
+   [
+    "velilere",
+    5.34,
+    5.96
+   ],
+   [
+    "gider.",
+    5.96,
+    6.16
+   ]
+  ]
  }
 }
