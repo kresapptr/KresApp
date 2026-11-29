@@ -2,7 +2,7 @@ name: Kliplerin konuşmasını yazıya dök
 on:
   push:
     branches: [ai-video]
-    paths: ["instagram/reklam-03/yazi.py"]
+    paths: ["instagram/reklam-03/yazi.py", ".github/workflows/yazi.yml"]
   workflow_dispatch:
 permissions:
   contents: write
@@ -12,6 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: sudo apt-get install -y -qq ffmpeg >/dev/null
       - run: pip install -q faster-whisper numpy && python3 instagram/reklam-03/yazi.py
       - run: |
           git config user.name kresapp-bot
