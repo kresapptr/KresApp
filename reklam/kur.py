@@ -149,7 +149,7 @@ def main():
         targeting["locales"] = loc
     for attempt in range(3):
         try:
-            adset = post(f"{AD_ACCOUNT}/adsets", name="Kreş/anaokulu yöneticileri | TR 25-55 | IG",
+            adset = post(f"{AD_ACCOUNT}/adsets", name="Anaokulu ve kreş yöneticileri | TR 25-55 | IG",
                          campaign_id=camp, billing_event="IMPRESSIONS", optimization_goal="LANDING_PAGE_VIEWS",
                          destination_type="WEBSITE", targeting=targeting, status="PAUSED",
                          start_time=start.isoformat(), end_time=end.isoformat())["id"]

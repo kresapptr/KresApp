@@ -12,7 +12,9 @@ import mailer
 
 KEY = "sunucu"
 # eski reklam -> yerine geçen; yenisi yayına girince eskisi duraklatılır
-REPLACED = {"E-video-sunucu": "E2-video-sunucu"}
+# 29 Kasım: "anaokulu ve kreş" düzeltmesi; eski metinli sunuculu reklamlar düzeltilmişi yayına girince durur
+REPLACED = {"E-video-sunucu": "E3-video-sunucu", "E2-video-sunucu": "E3-video-sunucu",
+            "F-video-sunucu-2": "F2-video-sunucu-2", "G-video-sunucu-3": "G2-video-sunucu-3"}
 
 
 def main():

@@ -11,7 +11,7 @@ RAW = f"https://raw.githubusercontent.com/kresapptr/KresApp/main/instagram/{DIR}
 UTM = "https://kres.app/?utm_source=instagram&utm_medium=paid_social&utm_campaign=deneme_14gun_aralik26&utm_content={}#signup"
 TITLE = "14 gün ücretsiz deneyin"
 DESC = "Kredi kartı gerekmez."
-BODY = ("WhatsApp grupları, Excel tabloları, dekont fotoğrafları, kâğıt yoklama… Kreşinizi tek uygulamadan yönetin.\n\n"
+BODY = ("WhatsApp grupları, Excel tabloları, dekont fotoğrafları, kâğıt yoklama… Anaokulunuzu ve kreşinizi tek uygulamadan yönetin.\n\n"
         "Kartlı giriş ile yoklama, bankadan eşleşen aidat, günlük rapor ve numara vermeden görüşme. "
         "Kurumlar için 14 gün ücretsiz, kredi kartı gerekmez.")
 log = []
