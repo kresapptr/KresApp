@@ -1,0 +1,19 @@
+name: Reklam hedef kitlesi
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["reklam/hedef.py"]
+permissions:
+  contents: read
+concurrency: reklam-hedef
+jobs:
+  hedef:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 reklam/hedef.py
+        working-directory: .
+        env:
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
