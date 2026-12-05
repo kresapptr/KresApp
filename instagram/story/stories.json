@@ -1,9 +1,75 @@
 [
-{"ad":"1129","baslik":"Günün tamamı <span>tek uygulamada.</span>","maddeler":["Veliler çocuğunun gününü görür","Yoklama, aidat ve iletişim tek yerde","Öğretmenle numara paylaşmadan görüşme"],"alt":"Ayrıntısı profilimizde"},
-{"ad":"1130","baslik":"Dekont <span>toplamak yok.</span>","maddeler":["Veli havale, EFT ya da FAST ile öder","KresApp ödemeyi doğru öğrenciyle eşleştirir","Vadesi yaklaşan aidat için hatırlatma gider"]},
-{"ad":"1201","baslik":"Bugün nasıl geçti? <span>Cevabı hazır.</span>","maddeler":["Beslenme, uyku ve ruh hali tek raporda","Günün fotoğrafları velinin telefonunda","Kapıda aynı sorular azalır"]},
-{"ad":"1202","baslik":"Veli kartını okutur, <span>yoklama biter.</span>","maddeler":["Veli kapıda kartını okutur","Sınıftaki ekran çocuğun adını anons eder","Her geçiş saatiyle panelinize yazılır"]},
-{"ad":"1203","baslik":"Numara vermeden <span>görüşün.</span>","maddeler":["Sohbetten tek dokunuşla sesli ya da görüntülü arama","Kişisel numaralar paylaşılmaz","Kimin kimi arayacağını roller belirler"]},
-{"ad":"1204","baslik":"Veli yoldayken <span>sınıf hazır.</span>","maddeler":["Veli uygulamadan \"Geliyorum\" der","Öğretmene anında bildirim gider","Çıkış saatinde kapıda bekleme azalır"]},
-{"ad":"1205","baslik":"Çocukların verisi <span>güvende.</span>","maddeler":["Veriler şifreli saklanır","Herkes yalnızca yetkili olduğu veriyi görür","Fotoğraflar yalnızca yetkili veliye görünür"]}
+ {
+  "ad": "1129",
+  "baslik": "Günün tamamı <span>tek uygulamada.</span>",
+  "maddeler": [
+   "Veliler çocuğunun gününü görür",
+   "Yoklama, aidat ve iletişim tek yerde",
+   "Öğretmenle numara paylaşmadan görüşme"
+  ],
+  "alt": "Ayrıntısı profilimizde"
+ },
+ {
+  "ad": "1130",
+  "baslik": "Dekont <span>toplamak yok.</span>",
+  "maddeler": [
+   "Veli havale, EFT ya da FAST ile öder",
+   "KresApp ödemeyi doğru öğrenciyle eşleştirir",
+   "Vadesi yaklaşan aidat için hatırlatma gider"
+  ]
+ },
+ {
+  "ad": "1201",
+  "baslik": "Bugün nasıl geçti? <span>Cevabı hazır.</span>",
+  "maddeler": [
+   "Beslenme, uyku ve ruh hali tek raporda",
+   "Günün fotoğrafları velinin telefonunda",
+   "Kapıda aynı sorular azalır"
+  ]
+ },
+ {
+  "ad": "1202",
+  "baslik": "Veli kartını okutur, <span>yoklama biter.</span>",
+  "maddeler": [
+   "Veli kapıda kartını okutur",
+   "Sınıftaki ekran çocuğun adını anons eder",
+   "Her geçiş saatiyle panelinize yazılır"
+  ]
+ },
+ {
+  "ad": "1203",
+  "baslik": "Numara vermeden <span>görüşün.</span>",
+  "maddeler": [
+   "Sohbetten tek dokunuşla sesli ya da görüntülü arama",
+   "Kişisel numaralar paylaşılmaz",
+   "Kimin kimi arayacağını roller belirler"
+  ]
+ },
+ {
+  "ad": "1204",
+  "baslik": "Veli yoldayken <span>sınıf hazır.</span>",
+  "maddeler": [
+   "Veli uygulamadan \"Geliyorum\" der",
+   "Öğretmene anında bildirim gider",
+   "Çıkış saatinde kapıda bekleme azalır"
+  ]
+ },
+ {
+  "ad": "1205",
+  "baslik": "Çocukların verisi <span>güvende.</span>",
+  "maddeler": [
+   "Veriler şifreli saklanır",
+   "Herkes yalnızca yetkili olduğu veriyi görür",
+   "Fotoğraflar yalnızca yetkili veliye görünür"
+  ]
+ },
+ {
+  "ad": "1206",
+  "baslik": "Ödeme kapandı, <span>fatura e-postada.</span>",
+  "maddeler": [
+   "Aidat kapanınca e-Arşiv fatura kendiliğinden kesilir",
+   "Kendi vergi numaranızla kesilir, PDF alıcıya gider",
+   "Otomatik kesim siz açana kadar kapalı"
+  ]
+ }
 ]
