@@ -1,0 +1,13 @@
+name: Instagram yayın izni kontrolü
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  izin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 instagram/yayin/izin.py
+        env:
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
