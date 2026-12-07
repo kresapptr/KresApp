@@ -18,7 +18,7 @@ REPLACED = {"E-video-sunucu": "E3-video-sunucu", "E2-video-sunucu": "E3-video-su
 
 
 def base(n):
-    return n[:-len(" | sayfa")] if n.endswith(" | sayfa") else n
+    return n.split(" | ")[0]
 
 
 def main():

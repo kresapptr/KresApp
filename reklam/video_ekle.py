@@ -41,6 +41,10 @@ def upload_image(fname):
     return list(post(f"{AD_ACCOUNT}/adimages", bytes=data)["images"].values())[0]["hash"]
 
 
+def set_tag(n):
+    return "yeniden" if "Yeniden" in n else "benzer" if "Benzer" in n else "sayfa"
+
+
 def main():
     camps = [c for c in get_all(f"{AD_ACCOUNT}/campaigns", fields="id,name,effective_status")
              if c["name"] == CAMPAIGN_NAME and c["effective_status"] not in ("DELETED", "ARCHIVED")]
@@ -48,7 +52,7 @@ def main():
         raise SystemExit("Kampanya bulunamadı.")
     camp = camps[0]
     adsets = get_all(f"{camp['id']}/adsets", fields="id,name,effective_status")
-    adset = [a for a in adsets if "sayfa yönetici" not in a["name"]][0]
+    adset = [a for a in adsets if a["name"].startswith("Anaokulu ve kreş: yönetici")][0]
     say(f"Kampanya {camp['id']} ({camp['effective_status']}), reklam seti {adset['id']} ({adset['effective_status']})")
     for a in get_all(f"{camp['id']}/ads", fields="id,name,effective_status"):
         if a["name"] == NAME and a["effective_status"] not in ("DELETED", "ARCHIVED"):
@@ -82,7 +86,7 @@ def main():
     say(f"Reklam {NAME}: {ad} AKTİF (bütçe değişmedi, aynı reklam setinde). Meta incelemesinden sonra gösterilir.")
     for other in adsets:
         if other["id"] != adset["id"] and other["effective_status"] not in ("DELETED", "ARCHIVED"):
-            x = post(f"{AD_ACCOUNT}/ads", name=f"{NAME} | sayfa", adset_id=other["id"], creative={"creative_id": cid}, status="ACTIVE")["id"]
+            x = post(f"{AD_ACCOUNT}/ads", name=f"{NAME} | {set_tag(other['name'])}", adset_id=other["id"], creative={"creative_id": cid}, status="ACTIVE")["id"]
             say(f"Aynı reklam {other['name']} setine de eklendi: {x}")
     time.sleep(5)
     say(f"Durum: {get(ad, fields='effective_status').get('effective_status')}")
