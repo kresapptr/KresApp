@@ -268,5 +268,65 @@
     6.76
    ]
   ]
+ },
+ "klip-3c.mp4": {
+  "metin": "Okul yöneticileri için 14 gün ücretsiz. Kredi kartı gerekmez. Hemen deneyin.",
+  "kelimeler": [
+   [
+    "Okul",
+    0.0,
+    0.68
+   ],
+   [
+    "yöneticileri",
+    0.68,
+    1.28
+   ],
+   [
+    "için",
+    1.28,
+    1.54
+   ],
+   [
+    "14",
+    1.54,
+    2.22
+   ],
+   [
+    "gün",
+    2.22,
+    2.54
+   ],
+   [
+    "ücretsiz.",
+    2.54,
+    3.3
+   ],
+   [
+    "Kredi",
+    3.74,
+    4.08
+   ],
+   [
+    "kartı",
+    4.08,
+    4.44
+   ],
+   [
+    "gerekmez.",
+    4.44,
+    4.92
+   ],
+   [
+    "Hemen",
+    5.56,
+    6.02
+   ],
+   [
+    "deneyin.",
+    6.02,
+    6.46
+   ]
+  ]
  }
 }
