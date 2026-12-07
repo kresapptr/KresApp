@@ -1,0 +1,17 @@
+name: Reklam analizi (salt okuma)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["reklam/analiz.py", ".github/workflows/reklam-analiz.yml"]
+permissions:
+  contents: read
+concurrency: reklam-analiz
+jobs:
+  analiz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 reklam/analiz.py
+        env:
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
