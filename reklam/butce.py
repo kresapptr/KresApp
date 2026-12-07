@@ -27,9 +27,10 @@ def main():
               if a["effective_status"] not in ("DELETED", "ARCHIVED")]
     for a in adsets:
         print(f"  set {a['name']}: {a['effective_status']}, bitiş {a.get('end_time')}")
+    # önce bütçe (set bitişi uzayınca Meta daha yüksek asgari bütçe ister), sonra bitiş
+    post(c["id"], lifetime_budget=BUDGET_TL * 100)
     for a in adsets:
         post(a["id"], end_time=END)
-    post(c["id"], lifetime_budget=BUDGET_TL * 100)
     c2 = get(c["id"], fields="lifetime_budget,effective_status")
     sets2 = [(a["name"], get(a["id"], fields="end_time")["end_time"]) for a in adsets]
     new = int(c2["lifetime_budget"]) / 100
