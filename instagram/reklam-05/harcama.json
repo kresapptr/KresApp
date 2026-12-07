@@ -66,5 +66,22 @@
   "bakiye_once": 158,
   "bakiye_sonra": 38,
   "zaman": "2026-11-29 10:19"
+ },
+ {
+  "adim": "foto",
+  "durum": "tamam"
+ },
+ {
+  "adim": "klipler",
+  "durum": "tamam"
+ },
+ {
+  "adim": "avatar",
+  "durum": "tamam"
+ },
+ {
+  "bakiye_once": 2038,
+  "bakiye_sonra": 2038,
+  "zaman": "2026-12-07 06:23"
  }
 ]
