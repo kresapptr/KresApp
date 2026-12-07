@@ -13,6 +13,11 @@
   {
    "prompt": "The man smiles and speaks Turkish to the camera in a warm, inviting voice with natural lip movement. He says exactly, in Turkish: \"Anaokulu ve kreş yöneticileri için on dört gün ücretsiz. Kredi kartı gerekmez.\" Slow subtle push-in, vertical framing from the chest up, quiet ambience, no music, no subtitles.",
    "negativePrompt": "subtitles, captions, text on screen, music, children, distorted face"
+  },
+  {
+   "prompt": "The man smiles and speaks Turkish to the camera in a warm, inviting voice with natural lip movement. He says exactly, in Turkish: \"Siz de deneyin: anaokulu ve kreş yöneticilerine on dört gün ücretsiz, kredi kartı gerekmez.\" Slow subtle push-in, vertical framing from the chest up, quiet ambience, no music, no subtitles.",
+   "negativePrompt": "subtitles, captions, text on screen, music, children, distorted face",
+   "ad": "klip-3b"
   }
  ],
  "avatar": null
