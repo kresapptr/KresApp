@@ -198,5 +198,75 @@
     6.76
    ]
   ]
+ },
+ "klip-3b.mp4": {
+  "metin": "Siz de deneyin anaokulu ve crash yöneticilerine 14 gün ücretsiz kredi kartı gerekmez.",
+  "kelimeler": [
+   [
+    "Siz",
+    0.0,
+    0.52
+   ],
+   [
+    "de",
+    0.52,
+    0.72
+   ],
+   [
+    "deneyin",
+    0.72,
+    1.28
+   ],
+   [
+    "anaokulu",
+    1.28,
+    2.0
+   ],
+   [
+    "ve",
+    2.0,
+    2.12
+   ],
+   [
+    "crash",
+    2.12,
+    2.46
+   ],
+   [
+    "yöneticilerine",
+    2.46,
+    3.3
+   ],
+   [
+    "14",
+    3.3,
+    3.92
+   ],
+   [
+    "gün",
+    3.92,
+    4.34
+   ],
+   [
+    "ücretsiz",
+    4.34,
+    5.4
+   ],
+   [
+    "kredi",
+    5.4,
+    5.98
+   ],
+   [
+    "kartı",
+    5.98,
+    6.3
+   ],
+   [
+    "gerekmez.",
+    6.3,
+    6.76
+   ]
+  ]
  }
 }
