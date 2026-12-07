@@ -1,0 +1,19 @@
+{
+ "foto_prompt": "Photorealistic vertical smartphone photo, medium close-up framed from the chest up, of a 42-year-old Turkish woman from Ankara, founder and owner of a private kindergarten, shoulder-length dark brown hair, natural light makeup, warm hazel eyes, wearing a cream blouse and a navy blazer, sitting at a tidy desk in a bright modern preschool office with a laptop and a cup of tea, softly blurred background with children's drawings pinned on a cork board and a shelf of colorful binders, warm daylight from a window, shallow depth of field, realistic skin texture, confident and friendly expression looking straight into the camera, no text, no logos, no children",
+ "veo_model": "veo3.1_fast",
+ "klipler": [
+  {
+   "prompt": "The woman looks up from her laptop straight into the camera, tilts her head slightly and speaks Turkish in a warm, clear, confident voice with natural lip movement. She says exactly, in Turkish: \"Ay sonunda kim aidatını ödedi, kim ödemedi, hâlâ tek tek mi kontrol ediyorsunuz?\" Static vertical camera framed from the chest up, the camera does not zoom out, quiet ambience, no music, no subtitles.",
+   "negativePrompt": "subtitles, captions, text on screen, music, children, distorted face"
+  },
+  {
+   "prompt": "The woman nods and speaks Turkish in a calm, clear voice with natural lip movement, gesturing lightly toward the laptop. She says exactly, in Turkish: \"Kreş App'te banka havaleleri aidatla kendiliğinden eşleşir, geciken veliye hatırlatma kendisi gider.\" Static vertical camera framed from the chest up, the camera does not zoom out, quiet ambience, no music, no subtitles.",
+   "negativePrompt": "subtitles, captions, text on screen, music, children, distorted face"
+  },
+  {
+   "prompt": "The woman smiles and speaks Turkish to the camera in a warm, inviting voice with natural lip movement. She says exactly, in Turkish: \"Anaokulu ve kreşinizi tek ekrandan yönetin. On dört gün ücretsiz deneyin.\" Slow subtle push-in, vertical framing from the chest up, quiet ambience, no music, no subtitles.",
+   "negativePrompt": "subtitles, captions, text on screen, music, children, distorted face"
+  }
+ ],
+ "avatar": null
+}

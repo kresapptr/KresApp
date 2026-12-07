@@ -1,0 +1,19 @@
+{
+ "foto_prompt": "Photorealistic vertical smartphone photo, medium close-up framed from the chest up, of a 39-year-old Turkish man from Izmir, director of a private kindergarten, short dark hair, clean-shaven, brown eyes, wearing a white shirt with rolled sleeves and a dark green vest, standing in the afternoon at the bright pickup area by the entrance door of a modern preschool, softly blurred background with a wall-mounted card reader terminal, small backpacks on hooks and a window with warm golden light, shallow depth of field, realistic skin texture, calm and trustworthy expression looking straight into the camera, no text, no logos, no children",
+ "veo_model": "veo3.1_fast",
+ "klipler": [
+  {
+   "prompt": "The man looks straight into the camera with a serious, caring expression and speaks Turkish in a clear, steady voice with natural lip movement. He says exactly, in Turkish: \"Akşam çıkışta çocuğu kim aldı, saat kaçta çıktı, bunu anında bilmek ister misiniz?\" Static vertical camera framed from the chest up, the camera does not zoom out, quiet ambience, no music, no subtitles.",
+   "negativePrompt": "subtitles, captions, text on screen, music, children, distorted face"
+  },
+  {
+   "prompt": "The man points briefly toward the card reader on the wall beside him and speaks Turkish in a calm, clear voice with natural lip movement. He says exactly, in Turkish: \"Kreş App'te veli kartını okutur, öğretmenin ekranına çocuğun adı düşer, kayıt kendiliğinden tutulur.\" Static vertical camera framed from the chest up, the camera does not zoom out, quiet ambience, no music, no subtitles.",
+   "negativePrompt": "subtitles, captions, text on screen, music, children, distorted face"
+  },
+  {
+   "prompt": "The man smiles and speaks Turkish to the camera in a warm, inviting voice with natural lip movement. He says exactly, in Turkish: \"Anaokulu ve kreş yöneticileri için on dört gün ücretsiz. Kredi kartı gerekmez.\" Slow subtle push-in, vertical framing from the chest up, quiet ambience, no music, no subtitles.",
+   "negativePrompt": "subtitles, captions, text on screen, music, children, distorted face"
+  }
+ ],
+ "avatar": null
+}
