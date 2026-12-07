@@ -1,0 +1,21 @@
+name: Runway web kredisi hatırlatması
+on:
+  schedule:
+    - cron: "0 7 29 * *"   # her ayın 29'u 10:00 (Türkiye)
+  workflow_dispatch:
+    inputs:
+      deneme:
+        description: "Deneme e-postası gönder"
+        type: boolean
+        default: true
+permissions:
+  contents: read
+jobs:
+  hatirlat:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 instagram/yayin/runway_hatirlat.py
+        env:
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          DENEME: ${{ inputs.deneme }}
