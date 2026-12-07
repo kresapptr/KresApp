@@ -15,5 +15,14 @@ jobs:
         env:
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
-          REKLAM_ADI: G2-video-sunucu-3
-          REKLAM_KLASOR: reklam-05b
+          REKLAM_ADI: H-video-sunucu-aidat
+          REKLAM_KLASOR: reklam-06
+          REKLAM_METIN: "Ay sonunda kim aidatını ödedi, kim ödemedi, hâlâ tek tek mi kontrol ediyorsunuz?\n\nKresApp'te banka havaleleri aidatla kendiliğinden eşleşir, geciken veliye hatırlatma otomatik gider. Anaokulunuzu ve kreşinizi tek ekrandan yönetin. Kurumlar için 14 gün ücretsiz, kredi kartı gerekmez."
+      - if: always()
+        run: python3 reklam/video_ekle.py
+        env:
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          REKLAM_ADI: I-video-sunucu-cikis
+          REKLAM_KLASOR: reklam-07
+          REKLAM_METIN: "Akşam çıkışta çocuğu kim aldı, saat kaçta çıktı? Bunu anında bilmek ister misiniz?\n\nKresApp'te veli kartını kapıdaki terminale okutur, öğretmenin ekranına çocuğun adı düşer, çıkış kendiliğinden kaydedilir. Anaokulu ve kreş yöneticileri için 14 gün ücretsiz, kredi kartı gerekmez."
