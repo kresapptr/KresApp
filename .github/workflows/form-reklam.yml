@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       aktiflestir: {description: "1 = yayına al", default: "0"}
-      butce: {description: "Toplam bütçe TL", default: "1000"}
+      butce: {description: "Toplam bütçe TL", default: "1250"}
   push:
     branches: [main]
     paths: ["reklam/form_reklam.py"]
@@ -18,4 +18,4 @@ jobs:
         env:
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
           AKTIFLESTIR: ${{ inputs.aktiflestir || '0' }}
-          FORM_BUTCE_TL: ${{ inputs.butce || '1000' }}
+          FORM_BUTCE_TL: ${{ inputs.butce || '1250' }}
