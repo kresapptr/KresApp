@@ -78,6 +78,7 @@ def main():
         + (f", sayfa görüntüleme başı {total_spend / total_lpv:.2f} TL" if total_lpv else ""))
     say(f"Reklamdan gelen deneme kaydı: {total_regs}" + (f", kayıt başı {total_spend / total_regs:.2f} TL" if total_regs else "")
         + " (Meta'nın reklama bağladığı kayıtlar: tıklamadan sonra 7 gün, görüntülemeden sonra 1 gün)")
+    site_regs = None
     try:
         site_regs, t0 = 0, int(start.timestamp()) if start else int(now.timestamp()) - 30 * 86400
         for row in get("1673143057494621/stats", aggregation="event", start_time=t0, end_time=int(now.timestamp())).get("data", []):
@@ -85,6 +86,14 @@ def main():
         say(f"Sitedeki tüm deneme kayıtları (Pixel, kampanya başından beri): {site_regs}")
     except Exception as e:
         say(f"Sitedeki tüm deneme kayıtları okunamadı: {str(e)[:120]}")
+    regs_seen = max(total_regs, site_regs or 0)
+    conv = f"%{100 * regs_seen / total_lpv:.1f}" if total_lpv else "-"
+    say(f"Ziyaret / kayıt: reklamdan {total_lpv} site ziyareti, {regs_seen} deneme kaydı (dönüşüm {conv})")
+    if total_lpv >= 50 and regs_seen == 0:
+        say(f"UYARI: {total_lpv} ziyarete rağmen hiç deneme kaydı yok. Form doldurulmuyor, kayıt akışını kontrol edin "
+            "(Instagram uygulama içi tarayıcıda SMS doğrulaması ve form adımları).")
+    elif total_lpv >= 100 and regs_seen / total_lpv < 0.005:
+        say(f"UYARI: kayıt oranı çok düşük ({conv}). Form doldurulmuyor olabilir, kayıt akışını kontrol edin.")
     say()
     rows = []
     for ad in ads:
