@@ -1,0 +1,16 @@
+name: Pixel kontrol (salt okunur)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["reklam/pixel_kontrol.py", ".github/workflows/pixel-kontrol.yml"]
+permissions:
+  contents: read
+jobs:
+  kontrol:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cd reklam && python3 pixel_kontrol.py
+        env:
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
