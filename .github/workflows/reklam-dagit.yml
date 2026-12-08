@@ -6,14 +6,16 @@ on:
     inputs:
       kuru: {description: "1 = yalnızca hesapla, değiştirme", default: "1"}
 permissions:
-  contents: read
+  contents: write
 concurrency: reklam-butce
+env:
+  GITHUB_TOKEN: ${{ github.token }}
 jobs:
   dagit:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: cd reklam && python3 aylik_butce.py 2>&1 | tee -a /tmp/cikti.log
+      - run: set -o pipefail; cd reklam && python3 aylik_butce.py 2>&1 | tee -a /tmp/cikti.log
         env:
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}

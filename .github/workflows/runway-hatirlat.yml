@@ -9,13 +9,15 @@ on:
         type: boolean
         default: true
 permissions:
-  contents: read
+  contents: write
+env:
+  GITHUB_TOKEN: ${{ github.token }}
 jobs:
   hatirlat:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 instagram/yayin/runway_hatirlat.py 2>&1 | tee -a /tmp/cikti.log
+      - run: set -o pipefail; python3 instagram/yayin/runway_hatirlat.py 2>&1 | tee -a /tmp/cikti.log
         env:
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           DENEME: ${{ inputs.deneme }}

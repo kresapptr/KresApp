@@ -5,13 +5,15 @@ on:
     branches: [main]
     paths: ["reklam/hedef_ara.py"]
 permissions:
-  contents: read
+  contents: write
+env:
+  GITHUB_TOKEN: ${{ github.token }}
 jobs:
   ara:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 reklam/hedef_ara.py 2>&1 | tee -a /tmp/cikti.log
+      - run: set -o pipefail; python3 reklam/hedef_ara.py 2>&1 | tee -a /tmp/cikti.log
         env:
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
       - name: Hata e-postası

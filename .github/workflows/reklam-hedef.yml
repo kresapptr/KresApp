@@ -5,14 +5,16 @@ on:
     branches: [main]
     paths: ["reklam/hedef.py"]
 permissions:
-  contents: read
+  contents: write
 concurrency: reklam-hedef
+env:
+  GITHUB_TOKEN: ${{ github.token }}
 jobs:
   hedef:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 reklam/hedef.py 2>&1 | tee -a /tmp/cikti.log
+      - run: set -o pipefail; python3 reklam/hedef.py 2>&1 | tee -a /tmp/cikti.log
         working-directory: .
         env:
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}

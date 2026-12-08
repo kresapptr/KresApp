@@ -2,13 +2,15 @@ name: Reklam hesap durumu
 on:
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
+env:
+  GITHUB_TOKEN: ${{ github.token }}
 jobs:
   hesap:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 reklam/hesap.py 2>&1 | tee -a /tmp/cikti.log
+      - run: set -o pipefail; python3 reklam/hesap.py 2>&1 | tee -a /tmp/cikti.log
         env:
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
       - name: Hata e-postası

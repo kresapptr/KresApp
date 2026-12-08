@@ -7,14 +7,16 @@ on:
     branches: [main]
     paths: ["reklam/kitle.py", ".github/workflows/reklam-kitle.yml"]
 permissions:
-  contents: read
+  contents: write
 concurrency: reklam-kitle
+env:
+  GITHUB_TOKEN: ${{ github.token }}
 jobs:
   kitle:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 reklam/kitle.py 2>&1 | tee -a /tmp/cikti.log
+      - run: set -o pipefail; python3 reklam/kitle.py 2>&1 | tee -a /tmp/cikti.log
         env:
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}

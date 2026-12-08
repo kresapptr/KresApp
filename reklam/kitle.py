@@ -51,7 +51,7 @@ def ensure_audiences():
     print(f"Etkileşen kitlesi ~{size}, site ~{have.get(WEB, {}).get('approximate_count_lower_bound')}")
     if LAL not in have and eng and size >= 100:
         post(f"{AD_ACCOUNT}/customaudiences", name=LAL, subtype="LOOKALIKE", origin_audience_id=eng["id"],
-             lookalike_spec={"type": "similarity", "ratio": 0.01, "country": "TR"})
+             lookalike_spec={"type": "similarity", "ratio": 0.01})
         say(f"Benzer kitle oluşturuldu: {LAL} (kaynak ~{size} kişi)")
         have = audiences()
     elif LAL not in have:

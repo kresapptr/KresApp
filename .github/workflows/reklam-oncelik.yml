@@ -7,14 +7,16 @@ on:
     branches: [main]
     paths: ["reklam/oncelik.py"]
 permissions:
-  contents: read
+  contents: write
 concurrency: reklam-oncelik
+env:
+  GITHUB_TOKEN: ${{ github.token }}
 jobs:
   oncelik:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 reklam/oncelik.py 2>&1 | tee -a /tmp/cikti.log
+      - run: set -o pipefail; python3 reklam/oncelik.py 2>&1 | tee -a /tmp/cikti.log
         working-directory: .
         env:
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
