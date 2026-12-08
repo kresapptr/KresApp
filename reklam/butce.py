@@ -27,6 +27,11 @@ def main():
               if a["effective_status"] not in ("DELETED", "ARCHIVED")]
     for a in adsets:
         print(f"  set {a['name']}: {a['effective_status']}, bitiş {a.get('end_time')}")
+    for key in filter(None, os.environ.get("DURAKLAT_SET", "").split(",")):
+        for a in adsets:
+            if key.strip() in a["name"] and a["effective_status"] == "ACTIVE":
+                post(a["id"], status="PAUSED")
+                print("Set duraklatıldı:", a["name"])
     # önce bütçe (set bitişi uzayınca Meta daha yüksek asgari bütçe ister), sonra bitiş
     post(c["id"], lifetime_budget=BUDGET_TL * 100)
     for a in adsets:
@@ -37,12 +42,12 @@ def main():
     print(f"Yeni bütçe {new:.0f} TL; bitiş: {sets2}")
     end_d = dt.datetime.strptime(END[:10], "%Y-%m-%d").date()
     days = max(1, (end_d - dt.date.today()).days + 1)
-    body = (f"Kampanya toplam bütçesi {old:.0f} TL'den {new:.0f} TL'ye çıkarıldı.\n"
+    body = (f"Kampanya toplam bütçesi {old:.0f} TL'den {new:.0f} TL'ye güncellendi.\n"
             f"Şimdiye kadar harcanan: {spend:.2f} TL. Kalan {new - spend:.0f} TL, yaklaşık {days} günde "
             f"(günde ~{(new - spend) / days:.0f} TL) harcanacak.\n"
             f"Yeni bitiş: {END[:10]}.\nReklam setleri:\n- " + "\n- ".join(f"{n}: {e}" for n, e in sets2))
     print(body)
-    mailer.send("KresApp reklam: bütçe 3000 TL'ye çıkarıldı", body)
+    mailer.send(f"KresApp reklam: bütçe {new:.0f} TL", body)
 
 
 main()
