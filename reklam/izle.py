@@ -94,6 +94,12 @@ def main():
             "(Instagram uygulama içi tarayıcıda SMS doğrulaması ve form adımları).")
     elif total_lpv >= 100 and regs_seen / total_lpv < 0.005:
         say(f"UYARI: kayıt oranı çok düşük ({conv}). Form doldurulmuyor olabilir, kayıt akışını kontrol edin.")
+    try:
+        form_lines = form_raporu()
+        for l in form_lines:
+            say(l)
+    except Exception as e:
+        say(f"Anında form raporu okunamadı: {str(e)[:120]}")
     say()
     rows = []
     for ad in ads:
@@ -120,6 +126,41 @@ def main():
         say("Uyarı: tıklayanların çoğu sayfa açılmadan çıkıyor (sayfa hızı/mobil görünüm kontrol edilmeli).")
     return f"gün {age + 1}, {total_spend:.0f} TL, {total_lpv} ziyaret, {total_regs} kayıt"
 
+
+
+FORM_CAMP = "KresApp | Anında form | Aralık 26 (API)"
+FORM_ID = "1176089431737259"
+FORM_PAGE = "1506468325882247"
+
+
+def form_raporu():
+    out = []
+    camps = [c for c in get_all("act_3043099432729872/campaigns", fields="id,name,effective_status") if c["name"] == FORM_CAMP]
+    if not camps:
+        return out
+    c = camps[0]
+    ins = get(f"{c['id']}/insights", date_preset="maximum", fields="spend,actions").get("data", [])
+    spend = sum(float(r.get("spend", 0)) for r in ins)
+    leads = sum(int(a.get("value", 0)) for r in ins for a in r.get("actions", []) if a.get("action_type") == "lead")
+    out.append(f"Anında form reklamı ({c['effective_status']}): {spend:.2f} TL, {leads} form dolduran"
+               + (f", kişi başı {spend / leads:.2f} TL" if leads else ""))
+    try:
+        import meta
+        ptok = get(FORM_PAGE, fields="access_token").get("access_token")
+        old, meta.TOKEN = meta.TOKEN, ptok
+        try:
+            since = int((dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=1)).timestamp())
+            ls = get(f"{FORM_ID}/leads", fields="created_time,field_data",
+                     filtering=[{"field": "time_created", "operator": "GREATER_THAN", "value": since}]).get("data", [])
+        finally:
+            meta.TOKEN = old
+        out.append(f"Son 24 saatte formdan gelen kişiler: {len(ls)}")
+        for l in ls:
+            f = {d["name"]: ", ".join(d.get("values", [])) for d in l.get("field_data", [])}
+            out.append(f"  - {f.get('full_name', '?')} | {f.get('phone_number', '?')} | {f.get('kurum_adi', '?')} | {l.get('created_time', '')[:16]}")
+    except Exception as e:
+        out.append(f"Form kişileri okunamadı (jetona leads_retrieval izni gerekli): {str(e)[:100]}")
+    return out
 
 if __name__ == "__main__":
     try:
