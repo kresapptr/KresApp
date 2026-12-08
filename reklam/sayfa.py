@@ -25,6 +25,11 @@ def main():
             print(edge, "okunamadı:", e)
     for p in pages:
         print("Sayfa:", p.get("name"), p.get("id"), p.get("username"), p.get("_edge"), "IG:", p.get("instagram_business_account"))
+    for edge in ("me/accounts", "act_3043099432729872/promote_pages", f"{IG_USER_ID}?fields=id,username"):
+        try:
+            print(edge, "->", get(edge.split("?")[0], **({"fields": "id,username"} if "?" in edge else {"fields": "id,name"})))
+        except MetaError as e:
+            print(edge, "okunamadı:", e)
     if not pages:
         print("SONUÇ: portföyde sayfa yok")
         return
