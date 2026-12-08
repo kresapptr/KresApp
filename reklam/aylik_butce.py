@@ -109,4 +109,71 @@ def main():
         sys.exit(1)
 
 
-main()
+GUNLUK_TABAN = 55  # bir reklam seti için Meta'nın günlük asgari tutarı ~52 TL
+
+
+def dagit():
+    """Ay içinde yeniden dağıtım (Mustafa, 8 Aralık: sonuçlara göre otomatik ayarla).
+
+    İki kampanyanın kalan bütçesini (toplam bütçe − toplam harcama) bu ayın sonuçlarına göre
+    yeniden böler; toplam değişmez. Veri azsa dokunmaz."""
+    now = dt.datetime.now(TR)
+    ay_bas = now.date().replace(day=1).isoformat()
+    bugun = now.date().isoformat()
+    son_gun = calendar.monthrange(now.year, now.month)[1]
+    kalan_gun = son_gun - now.day + 1
+    main_c = [c for c in get_all(f"{AD_ACCOUNT}/campaigns", fields="id,name,effective_status,lifetime_budget")
+              if c["name"] == CAMPAIGN_NAME and c["effective_status"] not in ("DELETED", "ARCHIVED")][0]
+    form_c = get(FORM_CAMP, fields="id,effective_status,lifetime_budget,start_time")
+    mid = main_c["id"]
+    mi, fi = insights(mid, ay_bas, bugun), insights(FORM_CAMP, ay_bas, bugun)
+    ms, fs = float(mi.get("spend", 0)), float(fi.get("spend", 0))
+    regs, leads = act(mi, REG_TYPES), act(fi, ("lead",))
+    m_top, f_top = toplam_harcama(mid), toplam_harcama(FORM_CAMP)
+    m_kalan = int(main_c["lifetime_budget"]) / 100 - m_top
+    f_kalan = int(form_c["lifetime_budget"]) / 100 - f_top
+    kalan = m_kalan + f_kalan
+    durum = (f"Bu ay: ana kampanya {ms:.0f} TL, {regs} deneme kaydı; form reklamı {fs:.0f} TL, {leads} form dolduran. "
+             f"Kalan bütçe: ana {m_kalan:.0f} TL, form {f_kalan:.0f} TL ({kalan_gun} gün).")
+    print(durum)
+    if fs < 150 or ms < 150 or kalan_gun < 4:
+        print("Veri az ya da ay bitiyor; dağılım değişmedi.")
+        return
+    if regs and leads:
+        share = (leads / fs) / (leads / fs + regs / ms)
+        neden = f"kayıt başı {ms / regs:.0f} TL, form başı {fs / leads:.0f} TL"
+    elif leads:
+        share, neden = 0.70, "ana kampanyadan kayıt yok, formdan kişi geliyor"
+    elif regs:
+        share, neden = 0.35, "formdan kişi yok, ana kampanyadan kayıt geliyor"
+    else:
+        print("İki tarafta da sonuç yok; dağılım değişmedi.")
+        return
+    share = min(0.80, max(0.20, share))
+    taban = GUNLUK_TABAN * kalan_gun
+    f_yeni = min(kalan - taban, max(taban, round(kalan * share / 10) * 10))
+    m_yeni = kalan - f_yeni
+    if abs(f_yeni - f_kalan) < 100:
+        print(f"Fark küçük (form {f_kalan:.0f} → {f_yeni:.0f} TL); değişmedi.")
+        return
+    rapor = [durum, f"Yeni dağılım ({neden}): form reklamına kalan {f_yeni:.0f} TL, ana kampanyaya {m_yeni:.0f} TL. Toplam aynı."]
+    if not KURU:
+        # önce azalan, sonra artan kampanya: toplam hiçbir an planı aşmasın
+        sira = [(mid, m_top + m_yeni), (FORM_CAMP, f_top + f_yeni)]
+        if f_yeni < f_kalan:
+            sira.reverse()
+        try:
+            for cid, yeni in sira:
+                post(cid, lifetime_budget=int(round(yeni)) * 100)
+        except MetaError as e:
+            rapor.append(f"HATA: {str(e)[:300]}")
+    body = "\n".join(rapor)
+    print(body)
+    if not KURU:
+        mailer.send("KresApp reklam: bütçe dağılımı güncellendi", body)
+
+
+if os.environ.get("MOD") == "dagit":
+    dagit()
+else:
+    main()
