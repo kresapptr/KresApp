@@ -16,5 +16,5 @@ jobs:
         env:
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
-          TOPLAM_BUTCE_TL: "3000"
+          TOPLAM_BUTCE_TL: "1750"
           BITIS: "2026-12-31T23:59:00+0300"
