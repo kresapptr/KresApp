@@ -197,28 +197,37 @@ def acil(baslik, ne_oldu, adimlar=(), etki="", kayit_url="", tur="acil", tarih="
     Kart/tablo yok: renkli şerit, büyük başlık, 1-2 kısa cümle, büyük numaralı adımlar, tek büyük düğme.
     adimlar: metin ya da (metin, bağlantı, düğme yazısı). İlk bağlantılı adım büyük düğme olur.
     Teknik hata metni yok; gerekirse en altta küçük 'iş kaydı' bağlantısı."""
-    etiket, renk, _, _ = TUR.get(tur, TUR["acil"])
+    etiket, renk, acik, koyu = TUR.get(tur, TUR["acil"])
     norm = [((a,) if isinstance(a, str) else tuple(a)) + (None, None) for a in adimlar]
     dugme = next(((a[1], a[2] or "Hemen aç") for a in norm if a[1]), None)
     adim_html = "".join(
-        f'<tr><td width="40" style="vertical-align:top;padding:0 0 16px;font-size:22px;line-height:28px;font-weight:800;color:{renk}">{n}.</td>'
-        f'<td style="vertical-align:top;padding:0 0 16px;font-size:19px;line-height:28px;color:{INK}">{e(a[0])}</td></tr>'
+        f'<tr><td width="38" style="vertical-align:top;padding:0 0 18px">'
+        f'<div style="width:26px;height:26px;border-radius:13px;background:{acik};color:{renk};font-size:14px;font-weight:800;'
+        f'line-height:26px;text-align:center">{n}</div></td>'
+        f'<td style="vertical-align:top;padding:1px 0 18px;font-size:17px;line-height:26px;color:{INK}">{e(a[0])}</td></tr>'
         for n, a in enumerate(norm, 1))
     govde = f"""<!doctype html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light"><title>{e(baslik)}</title></head>
-<body style="margin:0;padding:0;background:#ffffff;-webkit-text-size-adjust:100%">
+<meta name="color-scheme" content="light"><title>{e(baslik)}</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet"></head>
+<body style="margin:0;padding:0;background:#f5f4f2;-webkit-text-size-adjust:100%">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0">{e(ne_oldu)}</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#ffffff">
-<tr><td style="background:{renk};padding:14px 20px;font-family:{FONT};font-size:15px;font-weight:800;letter-spacing:1px;color:#ffffff;text-transform:uppercase">
-  &#9888;&nbsp; {e(etiket)}<span style="float:right;font-weight:600;letter-spacing:0;text-transform:none;opacity:0.9">{e(tarih)}</span></td></tr>
-<tr><td align="center" style="padding:32px 20px 40px">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;font-family:{FONT};color:{INK}">
-<tr><td style="font-size:32px;line-height:38px;font-weight:800;letter-spacing:-0.6px">{e(baslik)}</td></tr>
-<tr><td style="padding-top:14px;font-size:19px;line-height:29px;color:#3b3631">{e(ne_oldu)}{(" " + e(etki)) if etki else ""}</td></tr>
-{f'<tr><td style="padding-top:30px;font-size:14px;font-weight:800;letter-spacing:0.8px;text-transform:uppercase;color:{MUTED}">Ne yapmalısınız</td></tr><tr><td style="padding-top:14px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">{adim_html}</table></td></tr>' if norm else ''}
-{f'<tr><td style="padding-top:12px"><a href="{e(dugme[0])}" style="display:block;padding:18px 20px;border-radius:12px;background:{renk};color:#ffffff;font-size:19px;font-weight:800;text-align:center;text-decoration:none">{e(dugme[1])}</a></td></tr>' if dugme else ''}
-<tr><td style="padding-top:36px;font-size:13px;line-height:20px;color:{FAINT}">KresApp otomasyonu. Bu e-posta yalnızca acil durumlarda ayrıca gönderilir; diğer haberler her sabah 09:00 raporundadır.{f' <a href="{e(kayit_url)}" style="color:{FAINT}">İş kaydı</a>' if kayit_url else ''}</td></tr>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f5f4f2">
+<tr><td align="center" style="padding:28px 14px 36px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:540px;font-family:{FONT};color:{INK}">
+<tr><td style="padding:0 4px 16px">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+    <td style="vertical-align:middle"><img src="{LOGO}" width="26" height="26" alt="" style="display:inline-block;vertical-align:middle;border:0">
+      <span style="display:inline-block;vertical-align:middle;margin-left:8px;font-size:16px;font-weight:800;color:{INK}">KresApp</span></td>
+    <td align="right" style="vertical-align:middle;font-size:13px;color:{FAINT}">{e(tarih)}</td></tr></table></td></tr>
+<tr><td style="background:#ffffff;border-radius:16px;border:1px solid #e8e5e0;border-top:4px solid {renk};padding:30px 28px 30px">
+  <span style="display:inline-block;padding:5px 11px;border-radius:999px;background:{acik};color:{renk};font-size:12px;font-weight:800;letter-spacing:0.6px;text-transform:uppercase">&#9679;&nbsp; {e(etiket)}</span>
+  <div style="margin-top:16px;font-size:28px;line-height:35px;font-weight:800;letter-spacing:-0.6px;color:{INK}">{e(baslik)}</div>
+  <div style="margin-top:12px;font-size:17px;line-height:27px;color:#4a4540">{e(ne_oldu)}{(" " + e(etki)) if etki else ""}</div>
+  {f'<div style="margin-top:28px;padding-top:24px;border-top:1px solid #efece7;font-size:13px;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;color:{FAINT}">Ne yapmalısınız</div><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:16px">{adim_html}</table>' if norm else ''}
+  {f'<a href="{e(dugme[0])}" style="display:block;margin-top:8px;padding:16px 20px;border-radius:12px;background:{renk};color:#ffffff;font-size:17px;font-weight:700;text-align:center;text-decoration:none">{e(dugme[1])} &rarr;</a>' if dugme else ''}
+</td></tr>
+<tr><td style="padding:20px 8px 0;font-size:12px;line-height:19px;color:{FAINT};text-align:center">Bu e-posta yalnızca acil durumlarda ayrıca gönderilir. Diğer haberler her sabah 09:00 raporunda.{f'<br><a href="{e(kayit_url)}" style="color:{FAINT}">Teknik iş kaydı</a>' if kayit_url else ''}</td></tr>
 </table></td></tr></table></body></html>"""
     return govde
 
