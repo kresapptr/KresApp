@@ -2,7 +2,7 @@ name: Anında form reklamı
 on:
   workflow_dispatch:
     inputs:
-      aktiflestir: {description: "1 = yayına al", default: "0"}
+      aktiflestir: {description: "1 = yayında tut, 0 = durdur", default: "1"}
       butce: {description: "Toplam bütçe TL", default: "2750"}
   push:
     branches: [main]
@@ -17,5 +17,5 @@ jobs:
       - run: cd reklam && python3 form_reklam.py
         env:
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
-          AKTIFLESTIR: ${{ inputs.aktiflestir || '0' }}
+          AKTIFLESTIR: ${{ inputs.aktiflestir || '1' }}
           FORM_BUTCE_TL: ${{ inputs.butce || '2750' }}
