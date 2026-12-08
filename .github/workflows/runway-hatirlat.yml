@@ -15,7 +15,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 instagram/yayin/runway_hatirlat.py
+      - run: python3 instagram/yayin/runway_hatirlat.py 2>&1 | tee -a /tmp/cikti.log
         env:
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           DENEME: ${{ inputs.deneme }}
+      - name: Hata e-postası
+        if: failure()
+        run: python3 reklam/hata_bildir.py
+        env:
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}

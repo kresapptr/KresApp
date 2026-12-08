@@ -14,10 +14,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: cd reklam && python3 aylik_butce.py
+      - run: cd reklam && python3 aylik_butce.py 2>&1 | tee -a /tmp/cikti.log
         env:
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           AYLIK_BUTCE_TL: "5000"
           KURU: ${{ inputs.kuru || '0' }}
           ZORLA: ${{ inputs.zorla || '0' }}
+      - name: Hata e-postası
+        if: failure()
+        run: python3 reklam/hata_bildir.py
+        env:
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}

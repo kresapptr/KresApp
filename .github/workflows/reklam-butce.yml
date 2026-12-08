@@ -12,10 +12,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 reklam/butce.py
+      - run: python3 reklam/butce.py 2>&1 | tee -a /tmp/cikti.log
         env:
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           TOPLAM_BUTCE_TL: "2250"
           DURAKLAT_SET: "sayfa yöneticileri"
           BITIS: "2026-12-31T23:59:00+0300"
+      - name: Hata e-postası
+        if: failure()
+        run: python3 reklam/hata_bildir.py
+        env:
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}

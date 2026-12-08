@@ -113,6 +113,13 @@ def main():
 GUNLUK_TABAN = 55  # bir reklam seti için Meta'nın günlük asgari tutarı ~52 TL
 
 
+def _degismedi(durum, neden):
+    """Mustafa her haberi e-postayla istiyor (8 Aralık): dağılım değişmese de kısa bilgi."""
+    print(neden)
+    if not KURU:
+        mailer.send("KresApp reklam: bütçe kontrolü, değişiklik yok", f"{durum}\n\n{neden}")
+
+
 def dagit():
     """Ay içinde yeniden dağıtım (Mustafa, 8 Aralık: sonuçlara göre otomatik ayarla).
 
@@ -138,8 +145,7 @@ def dagit():
              f"Kalan bütçe: ana {m_kalan:.0f} TL, form {f_kalan:.0f} TL ({kalan_gun} gün).")
     print(durum)
     if fs < 150 or ms < 150 or kalan_gun < 4:
-        print("Veri az ya da ay bitiyor; dağılım değişmedi.")
-        return
+        return _degismedi(durum, "Veri henüz az ya da ay bitiyor; dağılıma dokunulmadı.")
     if regs and leads:
         share = (leads / fs) / (leads / fs + regs / ms)
         neden = f"kayıt başı {ms / regs:.0f} TL, form başı {fs / leads:.0f} TL"
@@ -148,15 +154,13 @@ def dagit():
     elif regs:
         share, neden = 0.35, "formdan kişi yok, ana kampanyadan kayıt geliyor"
     else:
-        print("İki tarafta da sonuç yok; dağılım değişmedi.")
-        return
+        return _degismedi(durum, "İki kampanyada da henüz sonuç yok; dağılıma dokunulmadı.")
     share = min(0.80, max(0.20, share))
     taban = GUNLUK_TABAN * kalan_gun
     f_yeni = min(kalan - taban, max(taban, round(kalan * share / 10) * 10))
     m_yeni = kalan - f_yeni
     if abs(f_yeni - f_kalan) < 100:
-        print(f"Fark küçük (form {f_kalan:.0f} → {f_yeni:.0f} TL); değişmedi.")
-        return
+        return _degismedi(durum, f"Önerilen fark küçük (form {f_kalan:.0f} → {f_yeni:.0f} TL); dağılım değişmedi.")
     rapor = [durum, f"Yeni dağılım ({neden}): form reklamına kalan {f_yeni:.0f} TL, ana kampanyaya {m_yeni:.0f} TL. Toplam aynı."]
     if not KURU:
         # önce azalan, sonra artan kampanya: toplam hiçbir an planı aşmasın

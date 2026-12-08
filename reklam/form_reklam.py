@@ -1,6 +1,7 @@
 """Anında form (potansiyel müşteri) reklamı. Her şeyi DURAKLATILMIŞ kurar;
 AKTIFLESTIR=1 verilirse kampanyayı açar. Bütçe: FORM_BUTCE_TL (toplam), bitiş BITIS."""
 import datetime as dt, os
+import mailer
 from meta import get, post, get_all, MetaError, AD_ACCOUNT, IG_USER_ID, CAMPAIGN_NAME
 
 PAGE_ID = "1506468325882247"
@@ -11,6 +12,7 @@ KAYNAK = ["F2-video-sunucu-2", "I-video-sunucu-cikis", "H-video-sunucu-aidat"]
 BUTCE = float(os.environ.get("FORM_BUTCE_TL", "2750"))
 BITIS = os.environ.get("BITIS", "2026-12-31T23:59:00+0300")
 ON = os.environ.get("AKTIFLESTIR") == "1"
+LOG = []
 METIN = ("Anaokulu ve kreşinizde yoklama, veli mesajları ve aidat takibi tek uygulamada. "
          "Formu doldurun, ekibimiz sizi arayıp KresApp'i 14 gün ücretsiz kurmanıza yardım etsin. Kredi kartı gerekmez.")
 
@@ -66,8 +68,13 @@ def main():
                     object_story_spec={"page_id": PAGE_ID, "instagram_user_id": IG_USER_ID, "video_data": vd})["id"]
         aid = post(f"{AD_ACCOUNT}/ads", name=name, adset_id=sid, creative={"creative_id": crid}, status="ACTIVE")["id"]
         print("Reklam:", name, aid)
+        LOG.append(f"Yeni reklam eklendi: {name}")
     post(cid, status="ACTIVE" if ON else "PAUSED")
     print("SONUÇ: kampanya", cid, "durum", "ACTIVE" if ON else "PAUSED", "bütçe", BUTCE)
+    yeni = [l for l in LOG if l]
+    mailer.send(f"KresApp reklam: anında form reklamı {'yayında' if ON else 'DURAKLATILDI'}, {BUTCE:.0f} TL",
+                f"Anında form kampanyası ({cid}) şu an {'yayında' if ON else 'duraklatılmış'}.\n"
+                f"Toplam bütçe {BUTCE:.0f} TL, bitiş {BITIS[:10]}.\n" + ("\n".join(yeni) if yeni else ""))
 
 
 if __name__ == "__main__":
