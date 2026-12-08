@@ -70,11 +70,21 @@ def main():
     total_clicks = sum(int(r.get("inline_link_clicks", 0)) for r in ins)
     total_regs = sum(regs(r) for r in ins)
     budget = int(camp.get("lifetime_budget", 0)) / 100
-    say(f"Kampanya: {camp['name']} — durum {camp['effective_status']}, gün {age + 1}/14")
+    end = dt.datetime.fromisoformat(adsets[0]["end_time"].replace("+0000", "+00:00").replace("+0300", "+03:00")) if adsets and adsets[0].get("end_time") else None
+    total_days = (end - start).days + 1 if (start and end) else 0
+    say(f"Kampanya: {camp['name']} — durum {camp['effective_status']}, gün {age + 1}" + (f"/{total_days}" if total_days else ""))
     say(f"Harcanan: {total_spend:.2f} TL / {budget:.0f} TL")
     say(f"Bağlantı tıklaması: {total_clicks}, açılış sayfası görüntüleme: {total_lpv}"
         + (f", sayfa görüntüleme başı {total_spend / total_lpv:.2f} TL" if total_lpv else ""))
-    say(f"Deneme kaydı (Pixel): {total_regs}" + (f", kayıt başı {total_spend / total_regs:.2f} TL" if total_regs else ""))
+    say(f"Reklamdan gelen deneme kaydı: {total_regs}" + (f", kayıt başı {total_spend / total_regs:.2f} TL" if total_regs else "")
+        + " (Meta'nın reklama bağladığı kayıtlar: tıklamadan sonra 7 gün, görüntülemeden sonra 1 gün)")
+    try:
+        site_regs, t0 = 0, int(start.timestamp()) if start else int(now.timestamp()) - 30 * 86400
+        for row in get("1673143057494621/stats", aggregation="event", start_time=t0, end_time=int(now.timestamp())).get("data", []):
+            site_regs += sum(int(d.get("count", 0)) for d in row.get("data", []) if d.get("value") == "CompleteRegistration")
+        say(f"Sitedeki tüm deneme kayıtları (Pixel, kampanya başından beri): {site_regs}")
+    except Exception as e:
+        say(f"Sitedeki tüm deneme kayıtları okunamadı: {str(e)[:120]}")
     say()
     rows = []
     for ad in ads:
