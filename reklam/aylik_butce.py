@@ -12,6 +12,7 @@ import mailer
 
 AYLIK = int(os.environ.get("AYLIK_BUTCE_TL", "5000"))
 FORM_CAMP = "120250590047400320"
+FORM_SET = "120250590061720320"  # form bütçesi set düzeyinde (kampanya CBO değil)
 TABAN = 1700          # Meta'nın bir set için ayda istediği asgari ~1.650 TL
 KURU = os.environ.get("KURU") == "1"
 ZORLA = os.environ.get("ZORLA") == "1"
@@ -51,7 +52,7 @@ def pay_hesapla(main_spend, regs, form_spend, leads):
     return AYLIK - form, form, neden
 
 
-def uygula(cid, yeni_ay_payi, bitis, rapor):
+def uygula(cid, yeni_ay_payi, bitis, rapor, butce_id=None):
     spent = toplam_harcama(cid)
     yeni = int(round(spent + yeni_ay_payi))
     adsets = [a for a in get_all(f"{cid}/adsets", fields="id,name,effective_status")
@@ -59,7 +60,7 @@ def uygula(cid, yeni_ay_payi, bitis, rapor):
     rapor.append(f"  toplam harcanan {spent:.0f} TL → yeni toplam bütçe {yeni} TL (bu ay {yeni_ay_payi} TL), bitiş {bitis[:10]}")
     if KURU:
         return
-    post(cid, lifetime_budget=yeni * 100)  # önce bütçe, sonra bitiş
+    post(butce_id or cid, lifetime_budget=yeni * 100)  # önce bütçe, sonra bitiş
     for a in adsets:
         post(a["id"], end_time=bitis)
 
@@ -93,11 +94,11 @@ def main():
              f"form reklamı {fs:.0f} TL, {leads} form dolduran.",
              f"Dağılım: form reklamı {form} TL, ana kampanya {ana} TL ({neden}).", "", "Ana kampanya:"]
     hata = []
-    for ad, cid, pay in (("Ana kampanya", mid, ana), ("Form reklamı", FORM_CAMP, form)):
+    for ad, cid, pay, bid in (("Ana kampanya", mid, ana, None), ("Form reklamı", FORM_CAMP, form, FORM_SET)):
         if ad == "Form reklamı":
             rapor += ["", "Form reklamı:"]
         try:
-            uygula(cid, pay, bitis, rapor)
+            uygula(cid, pay, bitis, rapor, bid)
         except MetaError as e:
             hata.append(f"{ad}: {e}")
             rapor.append(f"  HATA: {str(e)[:300]}")
@@ -124,7 +125,7 @@ def dagit():
     kalan_gun = son_gun - now.day + 1
     main_c = [c for c in get_all(f"{AD_ACCOUNT}/campaigns", fields="id,name,effective_status,lifetime_budget")
               if c["name"] == CAMPAIGN_NAME and c["effective_status"] not in ("DELETED", "ARCHIVED")][0]
-    form_c = get(FORM_CAMP, fields="id,effective_status,lifetime_budget,start_time")
+    form_c = get(FORM_SET, fields="id,effective_status,lifetime_budget")
     mid = main_c["id"]
     mi, fi = insights(mid, ay_bas, bugun), insights(FORM_CAMP, ay_bas, bugun)
     ms, fs = float(mi.get("spend", 0)), float(fi.get("spend", 0))
@@ -159,7 +160,7 @@ def dagit():
     rapor = [durum, f"Yeni dağılım ({neden}): form reklamına kalan {f_yeni:.0f} TL, ana kampanyaya {m_yeni:.0f} TL. Toplam aynı."]
     if not KURU:
         # önce azalan, sonra artan kampanya: toplam hiçbir an planı aşmasın
-        sira = [(mid, m_top + m_yeni), (FORM_CAMP, f_top + f_yeni)]
+        sira = [(mid, m_top + m_yeni), (FORM_SET, f_top + f_yeni)]
         if f_yeni < f_kalan:
             sira.reverse()
         try:
