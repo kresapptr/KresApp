@@ -25,6 +25,7 @@ jobs:
           git config user.name "kresapp-bot"
           git config user.email "actions@users.noreply.github.com"
           git add instagram/yayin/yayinlandi.json 2>/dev/null || true
+          git add instagram/yayin/hatalar.json 2>/dev/null || true
           git diff --cached --quiet || (git commit -q -m "Instagram: yayınlananlar güncellendi" && git pull -q --rebase && git push -q)
       - name: Hata e-postası
         if: failure()

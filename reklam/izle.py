@@ -1,5 +1,5 @@
 """Günlük izleme: performans raporu, kötü giden reklamı duraklatma, e-posta."""
-import datetime as dt, sys, traceback
+import datetime as dt, os, sys, traceback
 from meta import AD_ACCOUNT, CAMPAIGN_NAME, TOKEN, get, post, get_all, MetaError
 import mailer
 
@@ -168,6 +168,13 @@ if __name__ == "__main__":
         if warn:
             say(f"UYARI: {warn}")
         summary = main()
+        try:
+            sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "instagram", "yayin"))
+            from ozet import instagram_bolumu
+            for l in instagram_bolumu():
+                say(l)
+        except Exception as e:
+            say(f"Instagram bölümü hazırlanamadı: {str(e)[:120]}")
         subject = f"KresApp reklam raporu: {summary}"
         if warn:
             subject = "JETON UYARISI | " + subject
