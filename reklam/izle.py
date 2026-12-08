@@ -332,5 +332,10 @@ if __name__ == "__main__":
             olay.kaydet("_rapor", "Sabah raporu gönderildi")
     except Exception as e:
         traceback.print_exc()
-        mailer.send("KresApp: sabah raporu HATASI", "\n".join(log) + f"\n\nHata: {e}", acil=True)
+        print("\n".join(log))
+        mailer.acil("Sabah raporu hazırlanamadı",
+                    "Bugünkü 09:00 raporu oluşturulurken bir sorun çıktı; reklamlarınız yayında devam ediyor.",
+                    ["Şu an bir şey yapmanız gerekmiyor. Yarın da gelmezse proje sohbetine “düzelt” yazın."],
+                    "Yalnızca bugünkü özet e-postası.",
+                    f"https://github.com/kresapptr/KresApp/actions/runs/{os.environ.get('GITHUB_RUN_ID', '')}")
         sys.exit(1)

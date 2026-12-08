@@ -22,12 +22,27 @@ except OSError:
 son = "".join(satirlar[-40:]) or "(çıktı kaydı yok)"
 hata = next((l.strip() for l in reversed(satirlar) if "Error" in l or "HATA" in l or "code " in l), "").split(": ", 1)[-1][:300]
 
-gereken = ""
+# Dost başlık + yapılacaklar (Mustafa'ya teknik metin gösterilmez)
+gereken, adimlar = "", []
+ne_oldu = f"“{ad}” otomatik işi bu sabah tamamlanamadı. Reklam ayarları bu adımda değişmemiş olabilir."
+etki = "Bu iş tekrar çalışana kadar ilgili değişiklik yapılmıyor; yayındaki reklamlar sürüyor."
 if "2663" in son or "customaudiences/app/tos" in son:
     gereken = ("Meta Özel Hedef Kitle şartlarını onaylayın: "
                "facebook.com/customaudiences/app/tos/?act=3043099432729872")
+    ne_oldu = "Meta, sitenizi ziyaret edenlere yeniden reklam göstermemiz için kitle şartlarının onaylanmasını bekliyor."
+    etki = "Yeniden hedefleme ve benzer kitle reklamları açılamıyor; diğer reklamlar sürüyor."
+    adimlar = [("Meta'nın Özel Hedef Kitle şartlarını açıp “Kabul ediyorum”a basın.",
+                "https://www.facebook.com/customaudiences/app/tos/?act=3043099432729872", "Şartları aç"),
+               "Onaydan sonra bir şey yapmanız gerekmiyor; ertesi sabah kitleler kendiliğinden kurulur."]
 elif "code 190" in son:
     gereken = "Meta bağlantı jetonu geçersiz; yenilenmesi gerekiyor."
+    ne_oldu = "Meta ile bağlantımızı sağlayan erişim anahtarı geçersiz oldu."
+    etki = "Reklam raporu, bütçe ayarları, form kayıtları ve Instagram paylaşımları durabilir."
+    adimlar = [("Meta İşletme ayarlarında “kresapp-bot” sistem kullanıcısı için yeni bir erişim anahtarı oluşturun.",
+                "https://business.facebook.com/settings/system-users", "İşletme ayarlarını aç"),
+               "Bize proje sohbetinden haber verin; anahtarı yerine koymanız için adım adım yol gösterelim."]
+if not adimlar:
+    adimlar = ["Şu an bir şey yapmanız gerekmiyor. Yarın da düzelmezse proje sohbetine “düzelt” yazmanız yeterli."]
 
 baslik = f"{ad} çalışmadı"
 olay_ = {"kategori": "hata", "baslik": baslik, "ayrinti": hata or "Ayrıntı için iş kaydına bakın.", "onem": "uyari",
@@ -35,10 +50,5 @@ olay_ = {"kategori": "hata", "baslik": baslik, "ayrinti": hata or "Ayrıntı iç
 onceki = [o for o in olay.son_olaylar(24) if o.get("kategori") == "hata" and o.get("baslik") == baslik]
 kayitli = olay.kaydet(**olay_)
 
-if (ad not in SAKIN or gereken) and not onceki:
-    mailer.send(f"KresApp: {ad} HATASI",
-                (f"Sizden gereken: {gereken}\n\n" if gereken else "")
-                + f"'{ad}' işi başarısız oldu. Reklam ayarı bu adımda değişmemiş olabilir.\n\n"
-                  f"Hata: {hata or '-'}\nAyrıntı: {url}\n\nSon çıktı:\n{son}", acil=True)
-elif not kayitli:
-    mailer.send(f"KresApp: {ad} HATASI", f"Hata: {hata or '-'}\nAyrıntı: {url}\n\n{son}", acil=True)
+if ((ad not in SAKIN or gereken) and not onceki) or not kayitli:
+    mailer.acil(baslik, ne_oldu, adimlar, etki, url)

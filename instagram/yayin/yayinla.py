@@ -96,9 +96,15 @@ def main():
             if any(k in str(e) for k in ACIL_KOD) and kayit.get("acil") != gun:
                 kayit["acil"] = gun
                 try:
-                    from mailer import send
-                    send("ACİL | Instagram paylaşımları durdu (jeton ya da izin)",
-                         "Instagram'a yayın yapılamıyor: " + str(e) + "\n\nMeta jetonunun (META_ACCESS_TOKEN) yenilenmesi gerekebilir.")
+                    import mailer
+                    mailer.acil(
+                        "Instagram paylaşımları durdu",
+                        "Planlanan gönderiler Instagram'a yayınlanamıyor; Meta bağlantı izni geçersiz görünüyor.",
+                        [("Meta İşletme ayarlarında “kresapp-bot” için yeni bir erişim anahtarı oluşturun.",
+                          "https://business.facebook.com/settings/system-users", "İşletme ayarlarını aç"),
+                         "Proje sohbetinden bize haber verin; anahtarı yerine koyup bekleyen paylaşımları yeniden yayınlayalım."],
+                        "Günlük görsel, Story ve Reels paylaşımları. Bekleyenler kaybolmaz, düzelince yayınlanır.",
+                        f"https://github.com/kresapptr/KresApp/actions/runs/{os.environ.get('GITHUB_RUN_ID', '')}")
                 except Exception as e2:
                     print("e-posta gönderilemedi:", e2)
             json.dump(kayit, open(HATA, "w", encoding="utf-8"), ensure_ascii=False, indent=1)

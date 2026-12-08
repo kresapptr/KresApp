@@ -33,13 +33,37 @@ def send_html(subject, html, text):
     _gonder(subject, text, html)
 
 
+def acil(baslik, ne_oldu, adimlar=(), etki="", kayit_url="", tur="acil", deneme=False):
+    """Ayrı e-posta için ortak şablon (Mustafa, 8 Aralık: acil mailler de okunabilir olsun).
+    baslik: ne oldu, kısa. ne_oldu: tek cümle, teknik terim yok.
+    adimlar: Mustafa'nın yapacakları; metin ya da (metin, bağlantı, düğme yazısı).
+    tur: "acil" (kırmızı) ya da "adim" (turuncu, hatırlatma/onay).
+    Teknik hata metni gövdeye yazılmaz; gerekiyorsa kayit_url ile iş kaydına bağlantı verilir."""
+    import datetime as dt, rapor_html
+    simdi = dt.datetime.utcnow() + dt.timedelta(hours=3)
+    aylar = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
+    tarih = f"{simdi.day} {aylar[simdi.month - 1]} {simdi:%H:%M}"
+    konu = ("Acil: " if tur == "acil" else "Sizden bir adım gerekiyor: ") + baslik
+    if deneme:
+        konu = "[Deneme] " + konu
+    _gonder(konu, rapor_html.acil_metin(baslik, ne_oldu, adimlar, etki, kayit_url),
+            rapor_html.acil(baslik, ne_oldu, adimlar, etki, kayit_url, tur, tarih))
+
+
 def send(subject, body, acil=None, kategori="reklam"):
+    """Eski arayüz. Acil değilse sabah raporuna olay olarak yazar; acilse ham metni göstermeden
+    ortak acil şablonla gönderir (ayrıntı yalnızca düz metin kısmında kalır)."""
     if acil is None:
-        acil = "HATA" in subject.upper()
-    baslik = subject.replace("KresApp reklam: ", "").replace("KresApp: ", "")
+        acil = any(k in subject.upper() for k in ("HATA", "ACİL", "ACIL"))
+    baslik = subject.replace("KresApp reklam: ", "").replace("KresApp: ", "").replace("ACİL | ", "")
     if not acil:
         import olay
         if olay.kaydet(kategori, baslik, body):
             return
+        _gonder(subject, body)
+        return
     import rapor_html
-    _gonder(subject, body, rapor_html.acil(baslik, body))
+    adim = ["Bu e-postayı KresApp proje sohbetine iletin ya da “düzelt” yazın; sorunu inceleyip düzeltelim."]
+    _gonder("Acil: " + baslik,
+            rapor_html.acil_metin(baslik, "Otomatik bir işlem tamamlanamadı.", adim) + "\n\nAyrıntı:\n" + body,
+            rapor_html.acil(baslik, "Otomatik bir işlem tamamlanamadı. Reklam ayarları bu adımda değişmemiş olabilir.", adim, tarih=""))

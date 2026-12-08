@@ -38,7 +38,10 @@ def rozet(kod):
             f'color:{fg};font-size:12px;font-weight:600;line-height:16px;white-space:nowrap">{e(ad)}</span>')
 
 
-def _sayfa(onbaslik, govde, tarih=""):
+def _sayfa(onbaslik, govde, tarih="", alt=None, serit=None):
+    if alt is None:
+        alt = ("Bu e-posta KresApp reklam otomasyonu tarafından her sabah 09:00'da gönderilir.<br>"
+               "Acil bir durum olmadıkça gün içinde ayrı e-posta gelmez.")
     return f"""<!doctype html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light"><title>KresApp</title>
@@ -56,12 +59,11 @@ def _sayfa(onbaslik, govde, tarih=""):
     <td align="right" style="vertical-align:middle;font-size:13px;color:{MUTED}">{e(tarih)}</td>
   </tr></table>
 </td></tr>
-<tr><td style="background:{CARD};border-radius:16px;border:1px solid {LINE};padding:32px 28px">
+<tr><td style="background:{CARD};border-radius:16px;border:1px solid {LINE};{f"border-top:5px solid {serit};" if serit else ""}padding:32px 28px">
 {govde}
 </td></tr>
 <tr><td style="padding:20px 8px 0;font-size:12px;line-height:18px;color:{FAINT};text-align:center">
-Bu e-posta KresApp reklam otomasyonu tarafından her sabah 09:00'da gönderilir.<br>
-Acil bir durum olmadıkça gün içinde ayrı e-posta gelmez.
+{alt}
 </td></tr>
 </table></td></tr></table></body></html>"""
 
@@ -179,8 +181,57 @@ def rapor(v):
     return _sayfa(v["onbaslik"], g, v["tarih"])
 
 
-def acil(baslik, metin):
-    g = _baslik("Acil bildirim", baslik)
-    g += (f'<div style="margin-top:18px;padding:16px 18px;border-radius:12px;background:{CREAM};font-size:14px;'
-          f'line-height:22px;color:#3b3631;white-space:pre-wrap;word-break:break-word">{e(metin.strip()[:3000])}</div>')
-    return _sayfa(baslik, g)
+def _dugme(metin, url, renk):
+    return (f'<a href="{e(url)}" style="display:inline-block;margin-top:10px;padding:10px 16px;border-radius:10px;'
+            f'background:{renk};color:#ffffff;font-size:14px;font-weight:700;text-decoration:none">{e(metin)} &rarr;</a>')
+
+
+TUR = {  # (üst etiket, vurgu rengi, açık zemin, koyu metin)
+    "acil": ("Acil", "#d92d20", "#fdecea", "#7a1a12"),
+    "adim": ("Sizden bir adım gerekiyor", "#e06a00", "#fff4e6", "#5c3300"),
+}
+
+
+def acil(baslik, ne_oldu, adimlar=(), etki="", kayit_url="", tur="acil", tarih=""):
+    """Acil e-posta: sabah raporundan bilerek farklı, sade ve hızlı okunur (Mustafa, 8 Aralık).
+    Kart/tablo yok: renkli şerit, büyük başlık, 1-2 kısa cümle, büyük numaralı adımlar, tek büyük düğme.
+    adimlar: metin ya da (metin, bağlantı, düğme yazısı). İlk bağlantılı adım büyük düğme olur.
+    Teknik hata metni yok; gerekirse en altta küçük 'iş kaydı' bağlantısı."""
+    etiket, renk, _, _ = TUR.get(tur, TUR["acil"])
+    norm = [((a,) if isinstance(a, str) else tuple(a)) + (None, None) for a in adimlar]
+    dugme = next(((a[1], a[2] or "Hemen aç") for a in norm if a[1]), None)
+    adim_html = "".join(
+        f'<tr><td width="40" style="vertical-align:top;padding:0 0 16px;font-size:22px;line-height:28px;font-weight:800;color:{renk}">{n}.</td>'
+        f'<td style="vertical-align:top;padding:0 0 16px;font-size:19px;line-height:28px;color:{INK}">{e(a[0])}</td></tr>'
+        for n, a in enumerate(norm, 1))
+    govde = f"""<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><title>{e(baslik)}</title></head>
+<body style="margin:0;padding:0;background:#ffffff;-webkit-text-size-adjust:100%">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0">{e(ne_oldu)}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#ffffff">
+<tr><td style="background:{renk};padding:14px 20px;font-family:{FONT};font-size:15px;font-weight:800;letter-spacing:1px;color:#ffffff;text-transform:uppercase">
+  &#9888;&nbsp; {e(etiket)}<span style="float:right;font-weight:600;letter-spacing:0;text-transform:none;opacity:0.9">{e(tarih)}</span></td></tr>
+<tr><td align="center" style="padding:32px 20px 40px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;font-family:{FONT};color:{INK}">
+<tr><td style="font-size:32px;line-height:38px;font-weight:800;letter-spacing:-0.6px">{e(baslik)}</td></tr>
+<tr><td style="padding-top:14px;font-size:19px;line-height:29px;color:#3b3631">{e(ne_oldu)}{(" " + e(etki)) if etki else ""}</td></tr>
+{f'<tr><td style="padding-top:30px;font-size:14px;font-weight:800;letter-spacing:0.8px;text-transform:uppercase;color:{MUTED}">Ne yapmalısınız</td></tr><tr><td style="padding-top:14px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">{adim_html}</table></td></tr>' if norm else ''}
+{f'<tr><td style="padding-top:12px"><a href="{e(dugme[0])}" style="display:block;padding:18px 20px;border-radius:12px;background:{renk};color:#ffffff;font-size:19px;font-weight:800;text-align:center;text-decoration:none">{e(dugme[1])}</a></td></tr>' if dugme else ''}
+<tr><td style="padding-top:36px;font-size:13px;line-height:20px;color:{FAINT}">KresApp otomasyonu. Bu e-posta yalnızca acil durumlarda ayrıca gönderilir; diğer haberler her sabah 09:00 raporundadır.{f' <a href="{e(kayit_url)}" style="color:{FAINT}">İş kaydı</a>' if kayit_url else ''}</td></tr>
+</table></td></tr></table></body></html>"""
+    return govde
+
+
+def acil_metin(baslik, ne_oldu, adimlar=(), etki="", kayit_url=""):
+    t = [baslik, "", ne_oldu]
+    if etki:
+        t += ["", "Ne etkileniyor: " + etki]
+    if adimlar:
+        t += ["", "Sizden gereken:"]
+        for i, a in enumerate(adimlar, 1):
+            a = (a,) if isinstance(a, str) else a
+            t.append(f"{i}. {a[0]}" + (f" ({a[1]})" if len(a) > 1 and a[1] else ""))
+    if kayit_url:
+        t += ["", "İş kaydı: " + kayit_url]
+    return "\n".join(t)
