@@ -18,6 +18,8 @@ RAW = "https://raw.githubusercontent.com/kresapptr/KresApp/main/"
 TZ = ZoneInfo("Europe/Istanbul")
 KUYRUK = os.path.join(D, "kuyruk.json")
 BITEN = os.path.join(D, "yayinlandi.json")
+HATA = os.path.join(D, "hatalar.json")
+ACIL_KOD = ("(code 190/", "(code 10/", "(code 200/")  # jeton geçersiz ya da izin yok
 VIDEO = (".mp4", ".mov")
 
 
@@ -86,11 +88,20 @@ def main():
         except MetaError as e:
             hata += 1
             print("HATA:", o["id"], e)
-            try:
-                from mailer import send
-                send("Instagram paylaşımı yayınlanamadı: " + o["id"], str(e))
-            except Exception as e2:
-                print("e-posta gönderilemedi:", e2)
+            # Tek tek e-posta atılmaz: hata sabah e-postasının Instagram bölümünde görünür.
+            # Ayrı e-posta yalnızca acil durumda (jeton geçersiz / izin yok), günde en çok bir kez.
+            kayit = json.load(open(HATA, encoding="utf-8")) if os.path.exists(HATA) else {"hatalar": []}
+            kayit["hatalar"] = kayit["hatalar"][-50:] + [{"id": o["id"], "zaman": simdi.isoformat(timespec="seconds"), "hata": str(e)[:300]}]
+            gun = simdi.strftime("%Y-%m-%d")
+            if any(k in str(e) for k in ACIL_KOD) and kayit.get("acil") != gun:
+                kayit["acil"] = gun
+                try:
+                    from mailer import send
+                    send("ACİL | Instagram paylaşımları durdu (jeton ya da izin)",
+                         "Instagram'a yayın yapılamıyor: " + str(e) + "\n\nMeta jetonunun (META_ACCESS_TOKEN) yenilenmesi gerekebilir.")
+                except Exception as e2:
+                    print("e-posta gönderilemedi:", e2)
+            json.dump(kayit, open(HATA, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     sys.exit(1 if hata else 0)
 
 

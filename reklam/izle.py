@@ -236,6 +236,27 @@ def rapor_verisi():
         else:
             degisiklik.append(oge)
 
+    # Instagram bölümü: "Düzenli Instagram paylaşımları" işinin özeti (instagram/yayin/ozet.py)
+    try:
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "instagram", "yayin"))
+        from ozet import instagram_bolumu
+        onceki = None
+        for l in instagram_bolumu():
+            if not l.strip() or l.strip() == "INSTAGRAM":
+                continue
+            if l.startswith("  - ") and onceki is not None:
+                onceki["ayrinti"] += ("<br>" if onceki["ayrinti"] else "") + rapor_html.e(l[4:])
+                continue
+            oge = {"baslik": l.replace("Haber: ", "").strip(), "ayrinti": ""}
+            if l.startswith("YAYINLANAMAYAN"):
+                oge["baslik"] = "Instagram'da yayınlanamayan paylaşım: " + l.split(":", 1)[-1].strip()
+                uyarilar.append(oge)
+            else:
+                ig.append(oge)
+            onceki = oge
+    except Exception as e:
+        ig.append({"baslik": "Instagram bilgisi alınamadı", "ayrinti": rapor_html.e(str(e)[:120])})
+
     kalan = max(0.0, toplam_butce - harcama)
     kalan_gun = max(1, (bitis.date() - simdi.date()).days + 1) if bitis else 0
     oran = 100 * harcama / toplam_butce if toplam_butce else 0
