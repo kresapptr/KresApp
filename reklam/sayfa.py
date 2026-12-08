@@ -31,8 +31,16 @@ def main():
         except MetaError as e:
             print(edge, "okunamadı:", e)
     if not pages:
-        print("SONUÇ: portföyde sayfa yok")
-        return
+        promo = get("act_3043099432729872/promote_pages", fields="id,name").get("data", [])
+        if not promo:
+            print("SONUÇ: sayfa yok")
+            return
+        print("Portföyde değil, reklam hesabında görünüyor:", promo[0])
+        try:
+            print("Portföye alma:", post(f"{BUSINESS_ID}/owned_pages", page_id=promo[0]["id"]))
+        except MetaError as e:
+            print("Portföye alınamadı:", e)
+        pages = [dict(promo[0], _edge="promote")]
     page = next((p for p in pages if "kres" in (p.get("name", "") + p.get("username", "")).lower()), pages[0])
     pid = page["id"]
     ig = (page.get("instagram_business_account") or {}).get("id")
