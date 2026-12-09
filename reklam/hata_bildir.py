@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import mailer, olay
 
 # Hatası reklamın yayınını/bütçesini doğrudan etkilemeyen işler: yalnızca sabah raporuna
-SAKIN = {"Reklam kitleleri (yeniden hedefleme + benzer kitle)", "Reklam analizi (salt okuma)",
+SAKIN = {"Reklam kitleleri (yeniden hedefleme + benzer kitle)", "Reklam analizi (salt okuma)", "Reklam durum özeti (salt okuma)",
          "Reklam hedef seçenekleri (yalnız okuma)", "Pixel kontrol (salt okunur)", "Reklam hesap durumu"}
 
 ad = os.environ.get("GITHUB_WORKFLOW", "iş akışı")
