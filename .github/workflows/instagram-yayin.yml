@@ -1,12 +1,9 @@
 name: Instagram yayın
 on:
   schedule:
-    # Türkiye saati: 10:00, 12:30, 19:00, 19:15 (birkaç dakika sonra, gecikme payıyla)
-    - cron: "2 7 * * *"
-    - cron: "32 9 * * *"
-    - cron: "2 16 * * *"
-    - cron: "17 16 * * *"
-    - cron: "47 17 * * *"   # kaçan olursa telafi
+    # GitHub zamanlanmış işleri bir saate kadar geciktirebiliyor (9 Aralık'ta 10:02 çalışması hiç başlamadı).
+    # Bu yüzden 09:00-21:59 (Türkiye) arasında 10 dakikada bir çalışır; yayinla.py yalnızca zamanı geleni yayınlar.
+    - cron: "*/10 6-18 * * *"
   workflow_dispatch:
 permissions:
   contents: write
