@@ -1,0 +1,30 @@
+name: Reklam linkleri /basla
+on:
+  workflow_dispatch:
+    inputs:
+      kuru:
+        description: "1 = yalnızca ne yapılacağını yaz"
+        default: "0"
+  push:
+    branches: [main]
+    paths: ["reklam/basla.py"]
+permissions:
+  contents: write
+concurrency: reklam-basla
+env:
+  GITHUB_TOKEN: ${{ github.token }}
+jobs:
+  basla:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: set -o pipefail; python3 reklam/basla.py 2>&1 | tee -a /tmp/cikti.log
+        env:
+          KURU: ${{ github.event.inputs.kuru || '1' }}
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+      - name: Hata e-postası
+        if: failure()
+        run: python3 reklam/hata_bildir.py
+        env:
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}

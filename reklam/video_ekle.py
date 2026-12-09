@@ -8,7 +8,7 @@ NAME = os.environ.get("REKLAM_ADI", "D-video-tek-uygulama")
 DIR = os.environ.get("REKLAM_KLASOR", "reklam-02")
 ROOT = pathlib.Path(__file__).resolve().parent.parent / "instagram" / DIR
 RAW = f"https://raw.githubusercontent.com/kresapptr/KresApp/main/instagram/{DIR}/"
-UTM = "https://kres.app/?utm_source=instagram&utm_medium=paid_social&utm_campaign=deneme_14gun_aralik26&utm_content={}#signup"
+UTM = "https://kres.app/basla/?utm_source=instagram&utm_medium=paid_social&utm_campaign=deneme_14gun_aralik26&utm_content={}"
 TITLE = "14 gün ücretsiz deneyin"
 DESC = "Kredi kartı gerekmez."
 BODY = os.environ.get("REKLAM_METIN") or ("WhatsApp grupları, Excel tabloları, dekont fotoğrafları, kâğıt yoklama… Anaokulunuzu ve kreşinizi tek uygulamadan yönetin.\n\n"

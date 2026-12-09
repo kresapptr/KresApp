@@ -7,7 +7,7 @@ import mailer
 ROOT = pathlib.Path(__file__).resolve().parent.parent / "instagram" / "reklam-01"
 BUDGET_TL = 1000
 DAYS = 14
-UTM = "https://kres.app/?utm_source=instagram&utm_medium=paid_social&utm_campaign=deneme_14gun_aralik26&utm_content={}#signup"
+UTM = "https://kres.app/basla/?utm_source=instagram&utm_medium=paid_social&utm_campaign=deneme_14gun_aralik26&utm_content={}"
 TITLE = "14 gün ücretsiz deneyin"
 DESC = "Kredi kartı gerekmez."
 ADS = [
