@@ -71,5 +71,14 @@
    "Kendi vergi numaranızla kesilir, PDF alıcıya gider",
    "Otomatik kesim siz açana kadar kapalı"
   ]
+ },
+ {
+  "ad": "1210",
+  "baslik": "\"Bugün ne yedi?\" <span>Cevabı uygulamada.</span>",
+  "maddeler": [
+   "Ayın menüsünü Excel ile tek seferde yükleyin",
+   "Veli günün menüsünü telefonunda görür",
+   "Menü eklenince veliye bildirim gider"
+  ]
  }
 ]

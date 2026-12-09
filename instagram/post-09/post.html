@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=block" rel="stylesheet">
+<style>
+:root{--ink:#1a1714;--soft:#5b544c;--paper:#fdf8f0;--paper2:#f7efe3;--line:#e9dfcf;--brand:#1869F2;--orange:#FF7A00;--green:#1F9D55;--pink:#FF4D6D;--cyan:#00B3C6}
+*{box-sizing:border-box;margin:0}
+body{background:#888;font-family:'Plus Jakarta Sans',sans-serif;color:var(--ink)}
+.s{width:1080px;height:1350px;position:relative;overflow:hidden;padding:88px 84px;background:var(--paper);
+ background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:54px 54px;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:16px;font:800 44px 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em}
+.brand img{width:68px;height:68px}.brand b{color:var(--orange)}
+.pg{position:absolute;top:100px;right:84px;font-weight:800;font-size:24px;color:var(--soft);letter-spacing:.08em}
+.kicker{margin-top:120px;font-size:27px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+h1{margin-top:22px;font:800 118px/1.0 'Bricolage Grotesque',sans-serif;letter-spacing:-.04em}
+h2{margin-top:22px;font:800 92px/1.02 'Bricolage Grotesque',sans-serif;letter-spacing:-.035em}
+h1 span,h2 span{color:var(--brand)} h2 span.p{color:var(--pink)} h2 span.o{color:var(--orange)}
+.lead{margin-top:36px;font-size:38px;line-height:1.35;font-weight:600;color:var(--soft);max-width:860px}
+.chips{margin-top:52px;display:flex;flex-wrap:wrap;gap:16px}
+.chip{padding:16px 26px;border:2.5px solid var(--ink);border-radius:18px;background:#fff;font-size:32px;font-weight:700}
+.list{margin-top:56px;display:flex;flex-direction:column;gap:22px}
+.row{display:flex;align-items:center;gap:26px;padding:26px 30px;background:#fff;border:2.5px solid var(--ink);border-radius:24px;box-shadow:7px 7px 0 var(--ink)}
+.dot{flex:none;width:68px;height:68px;border-radius:50%;display:grid;place-items:center}
+.dot svg{width:36px;height:36px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.row b{display:block;font:800 38px 'Bricolage Grotesque',sans-serif;letter-spacing:-.01em}
+.row i{display:block;font-style:normal;font-size:27px;font-weight:600;color:var(--soft);margin-top:4px}
+.foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between}
+.cta{display:inline-flex;padding:22px 34px;background:var(--orange);color:#fff;border:2.5px solid var(--ink);border-radius:20px;box-shadow:7px 7px 0 var(--ink);font-size:36px;font-weight:800}
+.swipe{font-size:28px;font-weight:800;color:var(--soft)}
+.url{font:800 40px 'Bricolage Grotesque',sans-serif}
+.dark{background:var(--ink);background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:54px 54px;color:#fff}
+.dark .kicker,.dark .lead,.dark .pg{color:rgba(255,255,255,.65)} .dark .cta{box-shadow:7px 7px 0 rgba(255,255,255,.25);border-color:#fff}
+.dark h2 span{color:#72A6F9}
+.steps{margin-top:56px;display:flex;flex-direction:column;gap:26px}
+.step{display:flex;gap:26px;align-items:center;font-size:38px;font-weight:700}
+.n{flex:none;width:72px;height:72px;border-radius:50%;border:2.5px solid #fff;display:grid;place-items:center;font:800 36px 'Bricolage Grotesque',sans-serif}
+.banks{margin-top:34px;font-size:27px;font-weight:700;color:var(--soft);line-height:1.5}
+.menu{margin-top:48px;background:#fff;border:2.5px solid var(--ink);border-radius:28px;box-shadow:9px 9px 0 var(--ink);overflow:hidden}
+.mh{display:flex;justify-content:space-between;align-items:center;padding:26px 32px;background:var(--ink);color:#fff;font:800 34px 'Bricolage Grotesque',sans-serif}
+.mh small{font:700 24px 'Plus Jakarta Sans',sans-serif;opacity:.7}
+.mr{display:flex;gap:24px;align-items:center;padding:26px 32px;border-top:2px solid var(--line)}
+.mr:first-of-type{border-top:0}
+.tag{flex:none;width:210px;padding:10px 0;text-align:center;border-radius:14px;color:#fff;font-size:25px;font-weight:800}
+.mr span{font-size:31px;font-weight:700;line-height:1.3}
+.q{margin-top:44px;display:flex;flex-direction:column;gap:26px}
+.qa{padding:30px 34px;background:#fff;border:2.5px solid var(--ink);border-radius:24px;box-shadow:7px 7px 0 var(--ink)}
+.qa b{display:block;font:800 40px 'Bricolage Grotesque',sans-serif;letter-spacing:-.01em}
+.qa i{display:block;font-style:normal;font-size:29px;font-weight:600;color:var(--soft);margin-top:10px;line-height:1.35}
+</style></head><body>
+<section class="s" id="s1"><div class="brand"><img src="logo.png"><span><b>Kres</b>App</span></div><div class="pg">1 / 4</div><p class="kicker">Yemek menüsü</p><h1>"Bugün <span style="color:var(--orange)">ne yedi?"</span></h1><p class="lead">Bu soru kapıda değil, velinin telefonunda cevaplanır. Aylık menüyü bir kez yükleyin, her veli günün menüsünü uygulamada görsün.</p><div class="foot"><span class="cta">Kurumlar için</span><span class="swipe">Kaydırın →</span></div></section>
+<section class="s" id="s2"><div class="brand"><img src="logo.png"><span><b>Kres</b>App</span></div><div class="pg">2 / 4</div><p class="kicker">Velinin gördüğü</p><h2>Günün menüsü <span>tek ekranda.</span></h2><div class="menu"><div class="mh">Perşembe<small>Günün menüsü</small></div><div class="mr"><div class="tag" style="background:var(--orange)">Kahvaltı</div><span>Peynir, zeytin, haşlanmış yumurta, süt</span></div><div class="mr"><div class="tag" style="background:var(--green)">Öğle</div><span>Mercimek çorbası, tavuklu pilav, yoğurt</span></div><div class="mr"><div class="tag" style="background:var(--brand)">Ara öğün</div><span>Mevsim meyvesi, ev yapımı kurabiye</span></div></div><div class="foot"><span class="url">Menü eklenince veliye bildirim gider</span><span class="swipe">→</span></div></section>
+<section class="s" id="s3"><div class="brand"><img src="logo.png"><span><b>Kres</b>App</span></div><div class="pg">3 / 4</div><p class="kicker">Sık sorulanlar</p><h2>Sizin için <span class="p">ne değişir?</span></h2><div class="q"><div class="qa"><b>Menüyü her gün mü gireceğim?</b><i>Hayır. Ayın menüsünü Excel şablonuyla tek seferde yüklersiniz.</i></div><div class="qa"><b>Menü değişirse?</b><i>Düzeltip yeniden yüklersiniz, aynı günün kaydı güncellenir.</i></div><div class="qa"><b>Çocuk ne kadar yedi?</b><i>Öğretmen işaretler, veli günlük raporda görür.</i></div></div><div class="foot"><span class="url">Menü, alerji ve porsiyon takibi</span><span class="swipe">→</span></div></section>
+<section class="s dark" id="s4"><div class="brand"><img src="logo.png"><span><b>Kres</b>App</span></div><div class="pg">4 / 4</div><p class="kicker">Hemen başlayın</p><h2>14 gün <span>ücretsiz</span> deneyin.</h2><div class="steps"><div class="step"><span class="n">1</span>kres.app adresinden hesabınızı açın</div><div class="step"><span class="n">2</span>Ayın menüsünü Excel ile yükleyin</div><div class="step"><span class="n">3</span>Veliler menüyü uygulamada görsün</div></div><p class="lead">Kredi kartı gerekmez.</p><div class="foot"><span class="cta">kres.app</span><span class="swipe" style="color:rgba(255,255,255,.65)">Link profilde</span></div></section>
+</body></html>

@@ -46,6 +46,44 @@
     ]
   },
   {
+    "id": "1210-post-09",
+    "zaman": "2026-12-10T10:00",
+    "tur": "POST",
+    "medya": [
+      "instagram/post-09/kresapp-post9-1.jpg",
+      "instagram/post-09/kresapp-post9-2.jpg",
+      "instagram/post-09/kresapp-post9-3.jpg",
+      "instagram/post-09/kresapp-post9-4.jpg"
+    ],
+    "metin": "\"Bugün ne yedi?\" sorusunun cevabı artık velinin telefonunda.\n\nAnaokulu ve kreşlerde menüyü her gün panoya asmak, tek tek mesajla göndermek zorunda değilsiniz. KresApp'te ayın menüsünü Excel şablonuyla tek seferde yüklersiniz; kahvaltı, öğle yemeği ve ara öğün gün gün velinin uygulamasında görünür. Menü eklendiğinde veliye bildirim gider.\n\nMenü değişirse dosyayı düzeltip yeniden yüklemeniz yeterli, aynı günün kaydı güncellenir. Öğretmen çocuğun ne kadar yediğini işaretler, veli bunu günlük raporda görür.\n\nKurumlar için 14 gün ücretsiz, kredi kartı gerekmez. Link profilde.\n\n#anaokulu #kreş #anaokuluvekreş #yemekmenüsü #okulöncesi #kresapp"
+  },
+  {
+    "id": "1210-story-gorsel",
+    "zaman": "2026-12-10T12:30",
+    "tur": "STORY",
+    "medya": [
+      "instagram/story/kresapp-story-1210.jpg"
+    ]
+  },
+  {
+    "id": "1210-reel-mesajlasma",
+    "zaman": "2026-12-10T19:00",
+    "tur": "REEL",
+    "medya": [
+      "instagram/reel-07/kresapp-reel-07.mp4"
+    ],
+    "kapak": "instagram/reel-07/kresapp-reel-07-kapak.jpg",
+    "metin": "Veli mesajları öğretmenin kişisel telefonuna mı geliyor?\n\nKresApp'te öğretmen ve veli uygulama içinden yazışır, kişisel numaralar paylaşılmaz. Birebir ve grup sohbetleri, sesli notlar tek yerde. Kimin kime yazabileceğini roller belirler: veli çocuğunun öğretmenlerine ve kurum yönetimine yazar.\n\nAnaokulu ve kreşler için 14 gün ücretsiz, kredi kartı gerekmez. Link profilde.\n\n#anaokulu #kreş #anaokuluvekreş #veliiletişimi #okulöncesi #kresapp"
+  },
+  {
+    "id": "1210-story-video",
+    "zaman": "2026-12-10T19:15",
+    "tur": "STORY",
+    "medya": [
+      "instagram/reel-07/kresapp-reel-07.mp4"
+    ]
+  },
+  {
     "id": "0105-reklam-06",
     "zaman": "2027-01-05T19:00",
     "tur": "REEL",

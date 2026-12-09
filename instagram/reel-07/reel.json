@@ -1,0 +1,79 @@
+{
+ "konu": "Mesajlaşma ve sesli notlar",
+ "scenes": [
+  {
+   "dur": 4.6,
+   "kick": "Sorun",
+   "h1": "Veli mesajları <span class='o'>kişisel telefonda mı?</span>",
+   "lead": "Öğretmenin numarası her velide, mesajlar mesai dışında da geliyor.",
+   "leadTop": 560,
+   "imgs": [
+    {
+     "src": "s-home.png",
+     "left": 280,
+     "top": 900,
+     "width": 520,
+     "rot": 3
+    }
+   ]
+  },
+  {
+   "dur": 4.8,
+   "kick": "Çözüm",
+   "h1": "Hepsi <span>tek sohbette.</span>",
+   "lead": "Öğretmen ve veli uygulama içinden birebir yazışır, numara paylaşılmaz.",
+   "leadTop": 480,
+   "imgs": [
+    {
+     "src": "s-sohbet.png",
+     "left": 280,
+     "top": 760,
+     "width": 520,
+     "rot": -3
+    }
+   ],
+   "chips": [
+    {
+     "text": "Birebir ve grup",
+     "left": 120,
+     "top": 1560,
+     "rot": -2,
+     "color": "var(--orange)"
+    },
+    {
+     "text": "Sesli notlar",
+     "left": 620,
+     "top": 1640,
+     "rot": 2
+    }
+   ]
+  },
+  {
+   "dur": 4.6,
+   "kick": "Kurallar sizde",
+   "h1": "Kim kime yazar, <span class='g'>roller belirler.</span>",
+   "lead": "Veli çocuğunun öğretmenlerine ve kurum yönetimine yazar.",
+   "leadTop": 570,
+   "imgs": [
+    {
+     "src": "s-panel.png",
+     "cls": "mon",
+     "left": 60,
+     "top": 920,
+     "width": 960,
+     "rot": -2,
+     "zoom": 1.04
+    }
+   ]
+  }
+ ],
+ "ctaTitle": "İletişim <span>tek uygulamada.</span>",
+ "mods": [
+  "Mesajlaşma",
+  "Sesli not",
+  "Görüşme",
+  "Duyuru",
+  "Günlük rapor"
+ ],
+ "ctaDur": 5.6
+}
