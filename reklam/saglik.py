@@ -24,7 +24,7 @@ def hesap():
     a["account_status_ad"] = STATUS.get(a.get("account_status"))
     return a
 dene("HESAP", hesap)
-dene("PORTFOY", lambda: get(BUSINESS_ID, fields="name,verification_status,vertical,created_time,is_disabled_for_integrity_reasons"))
+dene("PORTFOY", lambda: get(BUSINESS_ID, fields="name,verification_status,vertical,created_time"))
 def jeton():
     d = get("debug_token", input_token=TOKEN).get("data", {})
     e = d.get("expires_at")
@@ -33,7 +33,8 @@ def jeton():
             "data_access_expires_at": d.get("data_access_expires_at"), "scopes": d.get("scopes")}
 dene("JETON", jeton)
 dene("PIXEL", lambda: get(PIXEL, fields="name,is_unavailable,last_fired_time,data_use_setting,automatic_matching_fields,first_party_cookie_status,enable_automatic_matching"))
-dene("DOMAINLER", lambda: get(f"{BUSINESS_ID}/owned_domains", fields="domain_name,verification_status"))
+dene("PIXEL_SAATLIK", lambda: [{"saat": x.get("start_time"), "toplam": sum(int(d.get("count",0)) for d in x.get("data",[]))} for x in get(f"{PIXEL}/stats", aggregation="event", start_time=int(time.time())-36*3600).get("data", [])][-36:])
+dene("HESAP_ODEME", lambda: {k: (v if k!="funding_source_details" else bool(v)) for k,v in get(AD_ACCOUNT, fields="funding_source,funding_source_details,next_bill_date,amount_spent").items() if k!="funding_source"})
 dene("SAYFA", lambda: get(PAGE, fields="name,is_published,verification_status,can_post,has_transitioned_to_new_page_experience"))
 dene("IG", lambda: get(IG_USER_ID, fields="username,followers_count,media_count"))
 dene("LEADGEN_TOS", lambda: get(PAGE, fields="leadgen_tos_accepted"))
