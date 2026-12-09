@@ -75,6 +75,11 @@ def main():
         if simdi - z > timedelta(hours=12):
             print("atlandı (12 saatten eski):", o["id"])
             continue
+        # Dakikada bir çalıştığı için: aynı öğe 3 kez hata verdiyse o gün yeniden deneme.
+        if os.path.exists(HATA):
+            onceki = json.load(open(HATA, encoding="utf-8")).get("hatalar", [])
+            if sum(1 for h in onceki if h["id"] == o["id"]) >= 3:
+                continue
         print("yayınlanıyor:", o["id"], o["tur"], o["zaman"], flush=True)
         if kuru:
             continue

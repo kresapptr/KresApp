@@ -1,13 +1,16 @@
 name: Instagram yayın
 on:
   schedule:
-    # GitHub zamanlanmış işleri bir saate kadar geciktirebiliyor (9 Aralık'ta 10:02 çalışması hiç başlamadı).
-    # Bu yüzden 09:00-21:59 (Türkiye) arasında 10 dakikada bir çalışır; yayinla.py yalnızca zamanı geleni yayınlar.
-    - cron: "*/10 6-18 * * *"
+    # GitHub zamanlanmış işleri 1-2 saat geciktiriyor (9 Aralık: 12:30 hikâyesi 13:19'da, 19:00 Reels 19:56'da çıktı).
+    # Çözüm: iş bir kez başlayınca 2,5 saat boyunca dakikada bir kuyruğa bakar; sıradaki çalışma onu devralır.
+    # Böylece paylaşım, saati geldikten en geç bir dakika sonra yayınlanır.
+    - cron: "*/10 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
-concurrency: instagram-yayin
+concurrency:
+  group: instagram-yayin
+  cancel-in-progress: false
 env:
   GITHUB_TOKEN: ${{ github.token }}
 jobs:
@@ -15,17 +18,27 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: set -o pipefail; python3 instagram/yayin/yayinla.py 2>&1 | tee -a /tmp/cikti.log
-        env:
-          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
-          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
-      - if: always()
+      - name: Dakikada bir kuyruğa bak (2,5 saat)
         run: |
           git config user.name "kresapp-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add instagram/yayin/yayinlandi.json 2>/dev/null || true
-          git add instagram/yayin/hatalar.json 2>/dev/null || true
-          git diff --cached --quiet || (git commit -q -m "Instagram: yayınlananlar güncellendi" && git pull -q --rebase && git push -q)
+          bitis=$(( $(date +%s) + 9000 ))
+          while :; do
+            saat=$(TZ=Europe/Istanbul date +%H%M)
+            if [ "$saat" -ge 0630 ] && [ "$saat" -le 2200 ]; then
+              git pull -q --rebase || true
+              python3 instagram/yayin/yayinla.py 2>&1 | tee -a /tmp/cikti.log || true
+              git add instagram/yayin/yayinlandi.json instagram/yayin/hatalar.json 2>/dev/null || true
+              git diff --cached --quiet || (git commit -q -m "Instagram: yayınlananlar güncellendi" && git pull -q --rebase && git push -q) || true
+            else
+              break
+            fi
+            [ "$(date +%s)" -ge "$bitis" ] && break
+            sleep 60
+          done
+        env:
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
       - name: Hata e-postası
         if: failure()
         run: python3 reklam/hata_bildir.py
