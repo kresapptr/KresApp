@@ -74,11 +74,11 @@ def main():
     check_page()
     camp = [c for c in get_all(f"{AD_ACCOUNT}/campaigns", fields="id,name,effective_status")
             if c["name"] == CAMPAIGN_NAME and c["effective_status"] not in ("DELETED", "ARCHIVED")][0]
-    ads = get_all(f"{camp['id']}/ads", fields="id,name,effective_status,creative{id}")
+    ads = get_all(f"{camp['id']}/ads", fields="id,name,status,effective_status,creative{id}")
     done, moved, skipped = {}, 0, 0
     for a in ads:
-        if a["effective_status"] in ("DELETED", "ARCHIVED"):
-            continue
+        if a["status"] != "ACTIVE" or a["effective_status"] in ("DELETED", "ARCHIVED", "ADSET_PAUSED", "CAMPAIGN_PAUSED"):
+            continue  # duraklatılmış eski reklamlar olduğu gibi kalır
         base = a["name"].split(" | ")[0]
         url = NEW.format(base)
         old = a["creative"]["id"]
