@@ -80,5 +80,14 @@
    "Veli günün menüsünü telefonunda görür",
    "Menü eklenince veliye bildirim gider"
   ]
+ },
+ {
+  "ad": "1211",
+  "baslik": "Gezi izni hâlâ <span>çantada mı?</span>",
+  "maddeler": [
+   "Fotoğraf, gezi ve etkinlik izinleri onay formuyla toplanır",
+   "Kimin neye onay verdiği tek listede görünür",
+   "Kayıtlar saklanır, sorulduğunda hazırdır"
+  ]
  }
 ]

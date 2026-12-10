@@ -1,0 +1,61 @@
+{
+ "konu": "Yönetim paneli, müdürün masasından",
+ "intro": {
+  "kick": "Yönetici için",
+  "h2": "Bütün okul <span>tek ekranda.</span>"
+ },
+ "scenes": [
+  {
+   "dur": 4.6,
+   "kick": "Sabah",
+   "h1": "Kim geldi, <span>kim gelmedi?</span>",
+   "lead": "Veli kartını okutur, yoklama panelinize kendiliğinden düşer.",
+   "leadTop": 560,
+   "imgs": [
+    {
+     "src": "s-panel.png",
+     "cls": "mon",
+     "left": 60,
+     "top": 920,
+     "width": 960,
+     "rot": -2,
+     "zoom": 1.04
+    }
+   ]
+  },
+  {
+   "dur": 4.6,
+   "kick": "Ay sonu",
+   "h1": "Kim ödedi, <span class='o'>kim ödemedi?</span>",
+   "lead": "Banka havaleleri aidatla eşleşir, geciken veliye hatırlatma gider.",
+   "leadTop": 560,
+   "imgs": [
+    {
+     "src": "s-banka.png",
+     "left": 280,
+     "top": 930,
+     "width": 520,
+     "rot": 3
+    }
+   ],
+   "chips": [
+    {
+     "text": "Elle takip yok",
+     "left": 120,
+     "top": 1680,
+     "rot": -2,
+     "color": "var(--orange)"
+    }
+   ]
+  }
+ ],
+ "ctaTitle": "Anaokulunuz ve kreşiniz <span>tek panelde.</span>",
+ "mods": [
+  "Yoklama",
+  "Aidat",
+  "Duyuru",
+  "Günlük rapor",
+  "Mesajlaşma"
+ ],
+ "ctaDur": 5.6
+}
