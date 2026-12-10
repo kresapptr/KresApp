@@ -135,7 +135,7 @@ def kapsayici(o):
     return post(ig, media_type="CAROUSEL", children=",".join(cocuk), caption=metin)["id"]
 
 
-def deneme():
+def durum_denemesi():
     """Durum kaydı GitHub'a yazılabiliyor mu ve eski sha reddediliyor mu?"""
     b, sha = durum_oku(BITEN, {})
     yeni = durum_yaz(BITEN, b, sha, "Instagram: durum kaydı denemesi")
@@ -151,7 +151,7 @@ def deneme():
 
 def main():
     if "--deneme" in sys.argv:
-        return deneme()
+        return durum_denemesi()
     kuru = "--kuru" in sys.argv
     kuyruk = json.load(open(KUYRUK, encoding="utf-8"))
     biten, sha = durum_oku(BITEN, {})
