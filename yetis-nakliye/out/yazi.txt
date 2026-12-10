@@ -1,0 +1,12 @@
+## yetis-nakliye/out/ses-James.mp3
+0.00-1.72  İstanbul'da taşımanız mı var?
+2.52-5.00  Yetiş nakliye her ilçede yanınızda.
+5.56-7.36  Siz arayın, biz yetişelim.
+7.80-12.32  0544-280-2853
+## yetis-nakliye/out/ses-Noah.mp3
+0.00-1.80  İstanbul'da taşımanız mı var?
+2.44-3.44  Yetiş nakliye.
+3.92-5.24  Her ilçede yanınızda.
+5.84-6.84  Siz arayın.
+7.28-8.28  Biz yetişelim.
+8.84-14.56  0544-280-2853
