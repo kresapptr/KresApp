@@ -1,0 +1,34 @@
+name: Bagimsiz seslendirme yazisi
+on:
+  push:
+    branches: [bagimsiz-video]
+    paths: [".github/workflows/bagimsiz-yazi.yml"]
+permissions:
+  contents: write
+jobs:
+  yazi:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: bagimsiz-video
+      - run: pip install -q faster-whisper
+      - run: |
+          python3 - <<'PY'
+          from faster_whisper import WhisperModel
+          import glob
+          m = WhisperModel("medium", device="cpu", compute_type="int8")
+          out = []
+          for f in sorted(glob.glob("yetis-nakliye/out/ses-*.mp3")):
+              segs, _ = m.transcribe(f, language="tr", word_timestamps=True)
+              out.append("## " + f)
+              for s in segs:
+                  out.append(f"{s.start:.2f}-{s.end:.2f} {s.text}")
+          open("yetis-nakliye/out/yazi.txt", "w").write("\n".join(out) + "\n")
+          print("\n".join(out))
+          PY
+      - run: |
+          git config user.name "kresapp-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -f yetis-nakliye/out/yazi.txt
+          git commit -m "yazi" && git push
