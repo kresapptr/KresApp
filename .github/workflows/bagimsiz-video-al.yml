@@ -1,0 +1,32 @@
+name: Bagimsiz video ciktisini al
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        required: true
+      ad:
+        required: true
+        default: yetis-nakliye
+permissions:
+  contents: write
+  actions: read
+jobs:
+  al:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: bagimsiz-video
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.ad }}
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+          path: ${{ inputs.ad }}/out
+      - run: |
+          ls -la ${{ inputs.ad }}/out
+          git config user.name "kresapp-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -f ${{ inputs.ad }}/out
+          git commit -m "cikti: ${{ inputs.ad }}" || echo "degisiklik yok"
+          git push
