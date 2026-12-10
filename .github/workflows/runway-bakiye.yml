@@ -1,0 +1,16 @@
+name: Runway API bakiyesi (salt okuma)
+on:
+  push:
+    branches: [runway-bakiye]
+jobs:
+  bakiye:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Bakiye
+        env:
+          RUNWAY_API_KEY: ${{ secrets.RUNWAY_API_KEY }}
+        run: |
+          curl -sS https://api.dev.runwayml.com/v1/organization \
+            -H "Authorization: Bearer $RUNWAY_API_KEY" \
+            -H "X-Runway-Version: 2024-11-06" \
+          | python3 -c 'import json,sys; d=json.load(sys.stdin); print("creditBalance:", d.get("creditBalance")); print("keys:", list(d.keys()))'
