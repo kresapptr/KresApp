@@ -20,16 +20,19 @@ jobs:
       - uses: actions/checkout@v4
       - name: Dakikada bir kuyruğa bak (2,5 saat)
         run: |
-          git config user.name "kresapp-bot"
-          git config user.email "actions@users.noreply.github.com"
+          # Durum (yayinlandi.json, hatalar.json) yayinla.py içinde GitHub API ile okunur ve yazılır;
+          # burada git commit yapılmaz. 10 Aralık'ta commit sessizce başarısız olduğu için aynı
+          # paylaşım üç kez çıkmıştı. Kayıt yazılamazsa betik 3 ile çıkar ve çalışma durur.
           bitis=$(( $(date +%s) + 9000 ))
           while :; do
             saat=$(TZ=Europe/Istanbul date +%H%M)
             if [ "$saat" -ge 0630 ] && [ "$saat" -le 2200 ]; then
-              git pull -q --rebase || true
-              python3 instagram/yayin/yayinla.py 2>&1 | tee -a /tmp/cikti.log || true
-              git add instagram/yayin/yayinlandi.json instagram/yayin/hatalar.json 2>/dev/null || true
-              git diff --cached --quiet || (git commit -q -m "Instagram: yayınlananlar güncellendi" && git pull -q --rebase && git push -q) || true
+              git fetch -q origin main && git reset -q --hard origin/main || true
+              set +e
+              python3 instagram/yayin/yayinla.py 2>&1 | tee -a /tmp/cikti.log
+              kod=${PIPESTATUS[0]}
+              set -e
+              if [ "$kod" -ge 2 ]; then echo "yayinla.py $kod ile çıktı, çalışma durduruluyor"; exit 1; fi
             else
               break
             fi
