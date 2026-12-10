@@ -1,12 +1,11 @@
 name: Bagimsiz video ciktisini al
 on:
-  workflow_dispatch:
-    inputs:
-      run_id:
-        required: true
-      ad:
-        required: true
-        default: yetis-nakliye
+  push:
+    branches: [bagimsiz-video]
+    paths: [".github/workflows/bagimsiz-video-al.yml"]
+env:
+  RUN_ID: "48511195678"
+  AD: yetis-nakliye
 permissions:
   contents: write
   actions: read
@@ -19,14 +18,14 @@ jobs:
           ref: bagimsiz-video
       - uses: actions/download-artifact@v4
         with:
-          name: ${{ inputs.ad }}
-          run-id: ${{ inputs.run_id }}
+          name: ${{ env.AD }}
+          run-id: ${{ env.RUN_ID }}
           github-token: ${{ github.token }}
-          path: ${{ inputs.ad }}/out
+          path: ${{ env.AD }}/out
       - run: |
-          ls -la ${{ inputs.ad }}/out
+          ls -la ${{ env.AD }}/out
           git config user.name "kresapp-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add -f ${{ inputs.ad }}/out
-          git commit -m "cikti: ${{ inputs.ad }}" || echo "degisiklik yok"
+          git add -f ${{ env.AD }}/out
+          git commit -m "cikti: ${{ env.AD }}" || echo "degisiklik yok"
           git push
