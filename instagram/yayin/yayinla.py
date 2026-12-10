@@ -11,6 +11,7 @@ Aynı paylaşımın iki kez çıkmaması için (10 Aralık 2026'da üç kopya ç
 3. Gönderi ve Reels için Instagram'da aynı açıklamayla son paylaşım var mı diye bakılır.
 Kullanım: yayinla.py            zamanı gelenleri yayınla
           yayinla.py --kuru     yalnızca ne yayınlanacağını yaz
+          yayinla.py --deneme   durum kaydının GitHub'a yazılabildiğini sına
 """
 import base64, json, os, sys, time, urllib.error, urllib.request
 from datetime import datetime, timedelta
@@ -41,7 +42,7 @@ def _gh(method, yol, govde=None):
     req = urllib.request.Request(
         f"https://api.github.com/repos/{REPO}/contents/{yol}" + ("?ref=main" if method == "GET" else ""),
         data=json.dumps(govde).encode() if govde else None, method=method,
-        headers={"Authorization": f"Bearer {GH_TOKEN}", "Accept": "application/vnd.github+json"})
+        headers={"Authorization": f"Bearer {GH_TOKEN}", "Accept": "application/vnd.github+json", "Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.loads(r.read().decode())
 
@@ -134,7 +135,23 @@ def kapsayici(o):
     return post(ig, media_type="CAROUSEL", children=",".join(cocuk), caption=metin)["id"]
 
 
+def deneme():
+    """Durum kaydı GitHub'a yazılabiliyor mu ve eski sha reddediliyor mu?"""
+    b, sha = durum_oku(BITEN, {})
+    yeni = durum_yaz(BITEN, b, sha, "Instagram: durum kaydı denemesi")
+    print("okundu:", len(b), "kayıt; yazıldı:", yeni)
+    try:
+        durum_yaz(BITEN, b, "0" * 40, "eski sha")
+        print("HATA: eski sha kabul edildi")
+        sys.exit(3)
+    except DurumHatasi:
+        print("eski sha reddedildi (beklenen)")
+    print("hatalar:", len(durum_oku(HATA, {"hatalar": []})[0].get("hatalar", [])))
+
+
 def main():
+    if "--deneme" in sys.argv:
+        return deneme()
     kuru = "--kuru" in sys.argv
     kuyruk = json.load(open(KUYRUK, encoding="utf-8"))
     biten, sha = durum_oku(BITEN, {})
