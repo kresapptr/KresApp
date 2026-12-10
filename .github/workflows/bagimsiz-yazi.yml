@@ -20,7 +20,10 @@ jobs:
           m = WhisperModel("medium", device="cpu", compute_type="int8")
           out = []
           for f in sorted(glob.glob("yetis-nakliye/out/ses-*.mp3")):
-              segs, _ = m.transcribe(f, language="tr", word_timestamps=True)
+              import subprocess, numpy as np
+              raw = subprocess.run(["ffmpeg","-v","error","-i",f,"-f","s16le","-ac","1","-ar","16000","-"],capture_output=True,check=True).stdout
+              audio = np.frombuffer(raw, np.int16).astype(np.float32) / 32768.0
+              segs, _ = m.transcribe(audio, language="tr")
               out.append("## " + f)
               for s in segs:
                   out.append(f"{s.start:.2f}-{s.end:.2f} {s.text}")
