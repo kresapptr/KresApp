@@ -1,0 +1,19 @@
+name: Instagram yinelenenleri temizle
+on:
+  workflow_dispatch:
+    inputs:
+      sil:
+        description: "Silinecek medya kimlikleri (boşlukla ayrılmış); boşsa yalnızca listeler"
+        required: false
+        default: ""
+permissions:
+  contents: read
+jobs:
+  temizle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 instagram/yayin/temizle.py $SIL
+        env:
+          SIL: ${{ inputs.sil }}
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
