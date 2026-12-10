@@ -1,0 +1,16 @@
+{
+ "deneme": 1,
+ "klip": {
+  "ad": "sahne",
+  "model": "gen4.5",
+  "sure": 10,
+  "oran": "720:1280",
+  "prompt": "Vertical realistic commercial footage. A clean white delivery van with bold red stripes drives slowly along a sunny Istanbul street and pulls up at the curb; the blue Bosphorus and the city skyline are visible in the background. Two professional movers in matching red uniforms carry a sofa wrapped in a grey moving blanket and several cardboard boxes into the open back of the van, working carefully and confidently. The camera smoothly pushes forward toward the van. Bright natural daylight, vivid but natural colors, smooth stable motion, high-end advertising look. No text, no letters, no logos, no writing on the van or anywhere."
+ },
+ "seslendirme": {
+  "model": "eleven_multilingual_v2",
+  "metin": "İstanbul'da taşımanız mı var? Yetiş Nakliye, her ilçede yanınızda. Siz arayın, biz yetişelim. Sıfır beş yüz kırk dört, iki yüz seksen, yirmi sekiz, elli üç.",
+  "sesler": ["James", "Noah", "Mark", "Benjamin", "Leslie"],
+  "adet": 2
+ }
+}
