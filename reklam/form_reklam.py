@@ -8,7 +8,7 @@ PAGE_ID = "1506468325882247"
 FORM_ID = "1176089431737259"
 CAMP = "KresApp | Anında form | Aralık 26 (API)"
 MAIN_ADSET = "120250464046690320"
-KAYNAK = ["F2-video-sunucu-2", "I-video-sunucu-cikis", "H-video-sunucu-aidat"]
+KAYNAK = ["F2-video-sunucu-2", "I-video-sunucu-cikis", "H-video-sunucu-aidat", "J-video-servis"]
 BUTCE = float(os.environ.get("FORM_BUTCE_TL", "2750"))
 BITIS = os.environ.get("BITIS", "2026-12-31T23:59:00+0300")
 ON = os.environ.get("AKTIFLESTIR") == "1"

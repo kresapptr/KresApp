@@ -1,0 +1,233 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=block" rel="stylesheet">
+<!-- KresApp reklam videosu 08: "Servis takibi". İçerik 4:5 kırpım için y=285..1635 güvenli alanında.
+     Metinler uygulamanın kendi metinleri: "Seferi başlat", "Sabah turu: evden okula", "Servis yola çıktı",
+     "<güzergâh> servisi sabah turuna başladı", "Son konum: ...", "Bindi / Gelmedi / Veli Aldı". -->
+<style>
+:root{--ink:#1a1714;--soft:#5b544c;--paper:#fdf8f0;--line:#e9dfcf;--brand:#1869F2;--orange:#FF7A00;--green:#1F9D55;--red:#E5484D}
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:'Plus Jakarta Sans',sans-serif;color:var(--ink);background:var(--ink)}
+#bg{position:absolute;inset:-60px;background:var(--paper);background-image:linear-gradient(var(--line) 1.5px,transparent 1.5px),linear-gradient(90deg,var(--line) 1.5px,transparent 1.5px);background-size:60px 60px;opacity:0}
+#dark{position:absolute;inset:0;background:var(--ink)}
+.sc{position:absolute;inset:0;opacity:0}
+h1{position:absolute;left:70px;right:70px;font:800 116px/1.0 'Bricolage Grotesque',sans-serif;letter-spacing:-.045em}
+h1 span{color:var(--brand)} h1 span.o{color:var(--orange)} h1 span.g{color:var(--green)}
+.kick{position:absolute;left:74px;display:inline-flex;align-items:center;gap:14px;font-size:32px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.kick i{width:18px;height:18px;border-radius:50%;background:var(--orange)}
+.chip{position:absolute;display:inline-flex;align-items:center;gap:14px;padding:20px 30px;border-radius:22px;background:#fff;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);font-size:34px;font-weight:800;white-space:nowrap}
+.chip svg{width:40px;height:40px;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.bub{position:absolute;padding:22px 34px;border-radius:30px 30px 30px 8px;font-size:46px;font-weight:800;white-space:nowrap;color:var(--ink);background:#DCF8C6;box-shadow:0 6px 0 rgba(0,0,0,.35)}
+.bub small{display:block;font-size:24px;font-weight:700;color:#3d6b38;margin-bottom:4px}
+.brand{display:flex;align-items:center;gap:22px;font:800 84px 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em}
+.brand img{width:130px;height:130px}.brand b{color:var(--orange)}
+.cta{display:flex;align-items:center;justify-content:center;gap:20px;padding:36px 40px;background:var(--orange);color:#fff;border:3px solid var(--ink);border-radius:30px;box-shadow:8px 8px 0 var(--ink);font:800 64px 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em}
+.cta svg{width:60px;height:60px;fill:none;stroke:#fff;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.url{display:inline-block;padding:16px 36px;border-radius:999px;background:var(--ink);color:#fff;font:800 56px 'Bricolage Grotesque',sans-serif}
+.tick{position:absolute;left:70px;right:70px;top:300px;display:flex;gap:10px}
+.tick b{flex:1;height:10px;border-radius:5px;background:rgba(26,23,20,.12);overflow:hidden;position:relative}
+.tick b i{position:absolute;inset:0;background:var(--orange);transform-origin:left;transform:scaleX(0)}
+/* telefon */
+.phone{position:absolute;left:600px;top:640px;width:420px;height:850px;border-radius:58px;background:#111;padding:16px;box-shadow:12px 16px 0 rgba(26,23,20,.9)}
+.scr{position:relative;width:100%;height:100%;border-radius:44px;overflow:hidden;background:#F4F6FA;font-size:22px}
+.notch{position:absolute;left:50%;top:12px;width:120px;height:32px;margin-left:-60px;border-radius:20px;background:#111;z-index:5}
+.sb{height:62px;padding:20px 30px 0;display:flex;justify-content:space-between;font-weight:800;font-size:20px}
+.ab{padding:8px 26px 18px;font:800 34px 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em;display:flex;align-items:center;gap:12px}
+.ab svg{width:34px;height:34px;fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.card{margin:0 18px 16px;padding:22px;border-radius:24px;background:#fff;box-shadow:0 2px 0 #e3e7ef}
+.lbl{font-size:18px;font-weight:700;color:#7a8394;text-transform:uppercase;letter-spacing:.06em}
+.big{font:800 30px 'Bricolage Grotesque',sans-serif;margin-top:6px}
+.btn{margin-top:20px;height:78px;border-radius:20px;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;gap:12px;font-size:28px;font-weight:800;position:relative;overflow:hidden}
+.btn svg{width:30px;height:30px;fill:#fff}
+.run{position:absolute;inset:0;background:var(--green);display:flex;align-items:center;justify-content:center;gap:12px;opacity:0}
+.run i{width:16px;height:16px;border-radius:50%;background:#fff}
+.ripple{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px;border-radius:50%;background:rgba(255,255,255,.55);opacity:0}
+.finger{position:absolute;width:86px;height:86px;border-radius:50%;background:rgba(26,23,20,.25);border:4px solid rgba(255,255,255,.9);opacity:0;z-index:6}
+.row{display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:2px solid #eef1f6}
+.row:last-child{border:0}
+.av{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:24px;color:#fff}
+.nm{flex:1;font-weight:800;font-size:24px}.nm small{display:block;font-size:17px;color:#7a8394;font-weight:700}
+.pill{padding:10px 18px;border-radius:999px;font-size:20px;font-weight:800}
+.p-ok{background:#DDF5E7;color:#13703C}.p-no{background:#FDE4E4;color:#B4232A}.p-pu{background:#FFEBD6;color:#B04F00}
+/* kilit ekranı */
+.lock{position:absolute;inset:0;background:linear-gradient(160deg,#1d3f8f,#0d1b3d 70%);color:#fff;text-align:center}
+.lock .tm{margin-top:120px;font:700 120px 'Bricolage Grotesque',sans-serif;letter-spacing:-.03em}
+.lock .dt{font-size:24px;font-weight:700;opacity:.8}
+.nt{position:absolute;left:16px;right:16px;top:380px;padding:20px 22px;border-radius:28px;background:rgba(255,255,255,.92);color:var(--ink);text-align:left;display:flex;gap:16px}
+.nt img{width:56px;height:56px;border-radius:14px;background:#fff}
+.nt b{font-size:22px}.nt p{font-size:21px;font-weight:600;color:#3b4252;margin-top:4px;line-height:1.3}
+.nt .ap{display:flex;justify-content:space-between;font-size:17px;font-weight:700;color:#6b7280;margin-bottom:4px}
+/* harita */
+.map{position:absolute;inset:0}
+.mtop{position:absolute;left:16px;right:16px;top:70px;padding:18px 22px;border-radius:22px;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.12);display:flex;align-items:center;gap:14px;font-weight:800;font-size:24px}
+.mtop i{width:16px;height:16px;border-radius:50%;background:var(--green);box-shadow:0 0 0 6px rgba(31,157,85,.2)}
+.mbot{position:absolute;left:16px;right:16px;bottom:20px;padding:20px 22px;border-radius:22px;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.bus{position:absolute;left:0;top:0;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--orange);border:5px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;offset-rotate:0deg;offset-path:path('M 70 700 L 70 560 Q 70 520 110 520 L 240 520 Q 280 520 280 480 L 280 340 Q 280 300 320 300 L 380 300')}
+.bus svg{width:34px;height:34px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.school{position:absolute;left:348px;top:262px;width:56px;height:56px;border-radius:16px;background:var(--brand);border:4px solid #fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.school svg{width:30px;height:30px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+</style></head><body>
+<div id="bg"></div>
+<div id="dark"></div>
+
+<!-- 1 kanca: sabah mesaj yağmuru -->
+<div class="sc" id="s1">
+ <h1 id="s1h" style="top:330px;color:#fff">Her sabah <span class="o">aynı soru:</span></h1>
+ <div class="bub" id="m1" style="left:70px;top:700px"><small>Veli · 07:41</small>Servis nerede?</div>
+ <div class="bub" id="m2" style="left:430px;top:880px"><small>Veli · 07:42</small>Servis geldi mi?</div>
+ <div class="bub" id="m3" style="left:110px;top:1060px"><small>Veli · 07:42</small>Kaç dakika kaldı?</div>
+ <div class="bub" id="m4" style="left:400px;top:1240px"><small>Veli · 07:43</small>Servis çıktı mı?</div>
+ <div class="bub" id="m5" style="left:150px;top:1420px"><small>Veli · 07:43</small>Servis nerede?</div>
+</div>
+
+<!-- 2 çözüm -->
+<div class="sc" id="s2" style="text-align:center">
+ <div id="s2b" style="position:absolute;left:0;right:0;top:470px;display:flex;justify-content:center"><div class="brand"><img src="logo.png"><span><b>Kres</b>App</span></div></div>
+ <h1 id="s2h" style="top:720px;text-align:center">Servis takibi <span>artık KresApp'te.</span></h1>
+ <p id="s2l" style="position:absolute;left:90px;right:90px;top:1110px;font-size:42px;line-height:1.35;font-weight:700;color:var(--soft)">Anaokulunuz ve kreşiniz için sefer, servis konumu ve biniş kaydı tek uygulamada.</p>
+</div>
+
+<div id="tk" class="tick" style="opacity:0"><b><i></i></b><b><i></i></b><b><i></i></b><b><i></i></b></div>
+
+<!-- 3 sefer başlar -->
+<div class="sc" id="s3">
+ <p class="kick" id="s3k" style="top:350px"><i></i>Şoför ya da öğretmen</p>
+ <h1 id="s3h" style="top:410px;font-size:104px">Sefer <span>tek dokunuşla</span> başlar.</h1>
+ <div class="phone" id="s3p"><div class="scr"><div class="notch"></div>
+  <div class="sb"><span>07:40</span><span>●●●</span></div>
+  <div class="ab"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16M8 21v-4M16 21v-4"/></svg>Servisim</div>
+  <div class="card"><div class="lbl">Güzergâh</div><div class="big">Sarı Servis</div>
+   <div style="margin-top:14px;font-size:21px;font-weight:700;color:#5b6474">12 öğrenci · 9 durak</div></div>
+  <div class="card"><div class="lbl">Hangi sefer?</div>
+   <div style="margin-top:12px;display:flex;gap:10px"><div style="flex:1;padding:16px 10px;border-radius:16px;border:3px solid var(--brand);background:#EAF1FE;text-align:center;font-weight:800;font-size:20px">Sabah turu</div><div style="flex:1;padding:16px 10px;border-radius:16px;border:2px solid #dfe4ec;text-align:center;font-weight:800;font-size:20px;color:#7a8394">Akşam turu</div></div>
+   <div style="margin-top:12px;font-size:19px;font-weight:700;color:#5b6474">Sabah turu: evden okula</div>
+   <div class="btn" id="s3btn"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg>Seferi başlat<div class="ripple" id="s3rip"></div><div class="run" id="s3run"><i></i>Sefer sürüyor</div></div>
+  </div>
+  <div class="finger" id="s3f" style="left:170px;top:560px"></div>
+ </div></div>
+ <div class="chip" id="s3c" style="left:70px;top:1000px"><svg viewBox="0 0 24 24" stroke="#1869F2"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>Konum yalnızca</div>
+ <div class="chip" id="s3d" style="left:70px;top:1120px">sefer sürerken</div>
+ <div class="chip" id="s3e" style="left:70px;top:1240px;background:#FFF1E2">paylaşılır</div>
+</div>
+
+<!-- 4 bildirim -->
+<div class="sc" id="s4">
+ <p class="kick" id="s4k" style="top:350px"><i></i>Bildirim</p>
+ <h1 id="s4h" style="top:410px;right:430px;font-size:104px">Veli <span class="o">haberdar.</span></h1>
+ <div class="phone" id="s4p"><div class="scr"><div class="notch"></div>
+  <div class="lock"><div class="tm">07:42</div><div class="dt">Perşembe, 11 Aralık</div>
+   <div class="nt" id="s4n"><img src="logo.png"><div style="flex:1"><div class="ap"><span>KRESAPP</span><span>şimdi</span></div><b>Servis yola çıktı</b><p>Sarı Servis servisi sabah turuna başladı</p></div></div>
+  </div>
+ </div></div>
+ <div class="chip" id="s4c" style="left:70px;top:1000px"><svg viewBox="0 0 24 24" stroke="#FF7A00"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>Kendiliğinden gider</div>
+ <div class="chip" id="s4d" style="left:70px;top:1120px;background:#FFF1E2">Telefon trafiği biter</div>
+</div>
+
+<!-- 5 harita -->
+<div class="sc" id="s5">
+ <p class="kick" id="s5k" style="top:350px"><i></i>Servis konumu</p>
+ <h1 id="s5h" style="top:410px;right:430px;font-size:104px">Servis nerede, <span class="g">veli görür.</span></h1>
+ <div class="phone" id="s5p"><div class="scr" style="background:#EEF0E6"><div class="notch"></div>
+  <svg class="map" viewBox="0 0 388 818" width="388" height="818">
+   <rect x="0" y="0" width="388" height="818" fill="#EEF0E6"/>
+   <rect x="150" y="600" width="110" height="90" rx="14" fill="#CFE8C6"/>
+   <rect x="20" y="120" width="120" height="120" rx="14" fill="#CFE8C6"/>
+   <path d="M0 380 H388 M0 650 H388 M210 0 V818 M330 0 V818" stroke="#fff" stroke-width="18"/>
+   <path d="M0 520 H388 M70 0 V818 M280 140 V818 M0 300 H388" stroke="#fff" stroke-width="26"/>
+   <path d="M 70 700 L 70 560 Q 70 520 110 520 L 240 520 Q 280 520 280 480 L 280 340 Q 280 300 320 300 L 380 300" fill="none" stroke="#1869F2" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 16" opacity=".8"/>
+  </svg>
+  <div class="school"><svg viewBox="0 0 24 24"><path d="M3 10 12 4l9 6M5 10v10h14V10M10 20v-5h4v5"/></svg></div>
+  <div class="bus" id="s5bus"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="13" rx="3"/><path d="M5 11h14M8.5 20v-3M15.5 20v-3"/></svg></div>
+  <div class="mtop"><i></i>Sarı Servis yolda</div>
+  <div class="mbot"><div class="lbl">Sabah turu</div><div class="big" style="font-size:27px">Son konum: <span id="ago">8 sn önce</span></div></div>
+ </div></div>
+ <div class="chip" id="s5c" style="left:70px;top:1060px"><svg viewBox="0 0 24 24" stroke="#1F9D55"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>Aracın son konumu</div>
+ <div class="chip" id="s5d" style="left:70px;top:1180px">Haritada, anında</div>
+</div>
+
+<!-- 6 biniş kaydı -->
+<div class="sc" id="s6">
+ <p class="kick" id="s6k" style="top:350px"><i></i>Biniş kaydı</p>
+ <h1 id="s6h" style="top:410px;right:430px;font-size:104px">Kim bindi, <span>kayıtta.</span></h1>
+ <div class="phone" id="s6p"><div class="scr"><div class="notch"></div>
+  <div class="sb"><span>08:05</span><span>●●●</span></div>
+  <div class="ab"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16M8 21v-4M16 21v-4"/></svg>Sarı Servis</div>
+  <div class="card" style="padding:8px 22px">
+   <div class="row"><div class="av" style="background:#1869F2">E</div><div class="nm">Elif<small>1. durak</small></div><span class="pill p-ok" id="r1">Bindi</span></div>
+   <div class="row"><div class="av" style="background:#FF7A00">K</div><div class="nm">Kerem<small>2. durak</small></div><span class="pill p-ok" id="r2">Bindi</span></div>
+   <div class="row"><div class="av" style="background:#7C3AED">Z</div><div class="nm">Zeynep<small>3. durak</small></div><span class="pill p-pu" id="r3">Veli Aldı</span></div>
+   <div class="row"><div class="av" style="background:#BE185D">A</div><div class="nm">Arda<small>4. durak</small></div><span class="pill p-no" id="r4">Gelmedi</span></div>
+   <div class="row"><div class="av" style="background:#1F9D55">D</div><div class="nm">Deniz<small>5. durak</small></div><span class="pill p-ok" id="r5">Bindi</span></div>
+  </div>
+ </div></div>
+ <div class="chip" id="s6c" style="left:70px;top:1000px"><svg viewBox="0 0 24 24" stroke="#1F9D55"><circle cx="12" cy="12" r="9.5"/><path d="m7.5 12.5 3 3 6-6.5"/></svg>Bindi</div>
+ <div class="chip" id="s6d" style="left:70px;top:1120px">Gelmedi</div>
+ <div class="chip" id="s6e" style="left:70px;top:1240px;background:#FFF1E2">Veli Aldı</div>
+</div>
+
+<!-- 7 kapanış -->
+<div class="sc" id="s7" style="text-align:center">
+ <div id="s7b" style="position:absolute;left:0;right:0;top:330px;display:flex;justify-content:center"><div class="brand" style="font-size:64px"><img src="logo.png" style="width:100px;height:100px"><span><b>Kres</b>App</span></div></div>
+ <h1 id="s7h" style="top:500px;text-align:center;font-size:124px">14 gün <span class="o">ücretsiz</span> deneyin.</h1>
+ <div id="s7c" style="position:absolute;left:80px;right:80px;top:920px">
+  <div class="cta">Hemen başlayın<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+  <p style="margin-top:34px;font-size:40px;font-weight:700;color:var(--soft)">Servis takibi dahil · Kredi kartı gerekmez</p>
+  <p style="margin-top:14px;font-size:40px;font-weight:700;color:var(--soft)">Anaokulu ve kreş yöneticileri için</p>
+  <div style="margin-top:46px"><span class="url">kres.app</span></div>
+ </div>
+</div>
+
+<script>
+const DUR=18.5;
+const T=[[0,2.8],[2.8,4.6],[4.6,7.2],[7.2,9.6],[9.6,12.0],[12.0,14.4],[14.4,DUR]];
+const EO='cubic-bezier(.2,.8,.2,1)', POP='cubic-bezier(.3,1.6,.5,1)';
+function A(sel,frames,start,dur,o={}){document.querySelectorAll(sel).forEach(el=>el.animate(frames,{delay:start*1000,duration:dur*1000,fill:o.fill||'both',easing:o.e||EO}))}
+const up=(sel,s,d=.5,dy=60)=>A(sel,[{opacity:0,transform:`translateY(${dy}px)`},{opacity:1,transform:'none'}],s,d);
+const pop=(sel,s,r=0)=>A(sel,[{opacity:0,transform:'scale(.5)'},{opacity:1,transform:`rotate(${r}deg)`}],s,.4,{e:POP});
+const phoneIn=(sel,s,r)=>A(sel,[{opacity:0,transform:`translateY(320px) rotate(${r*2}deg)`},{opacity:1,transform:`rotate(${r}deg)`}],s,.7);
+T.forEach(([a,b],i)=>{const s='#s'+(i+1);A(s,[{opacity:0},{opacity:1}],a,i==0?.01:.25,{e:'linear'});if(i<6)A(s,[{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-30px)'}],b-.3,.3,{fill:'forwards',e:'ease-in'});});
+A('#dark',[{opacity:1},{opacity:0}],2.65,.3,{fill:'forwards',e:'linear'});
+A('#bg',[{opacity:0},{opacity:1}],2.65,.3,{e:'linear'});
+A('#bg',[{transform:'translate(0,0)'},{transform:'translate(60px,60px)'}],0,DUR,{e:'linear'});
+// 1 kanca
+A('#s1h',[{opacity:0,transform:'scale(1.12)'},{opacity:1,transform:'none'}],0,.35);
+[['#m1',-3],['#m2',2],['#m3',-2],['#m4',3],['#m5',-2]].forEach(([m,r],i)=>{pop(m,.35+i*.24,r);});
+['#m1','#m2','#m3','#m4','#m5'].forEach((m,i)=>A(m,[{opacity:1},{opacity:0,transform:`translate(${[200,-150,180,-180,160][i]}px,${[300,160,20,-120,-260][i]}px) scale(.2)`}],2.4,.35,{fill:'forwards',e:'ease-in'}));
+// 2 çözüm
+let t=T[1][0];
+A('#s2b',[{opacity:0,transform:'scale(.3) rotate(-20deg)'},{opacity:1,transform:'none'}],t+.05,.5,{e:POP});
+up('#s2h',t+.3);up('#s2l',t+.6,.5,40);
+// ilerleme
+A('#tk',[{opacity:0},{opacity:1}],T[2][0],.25,{e:'linear'});A('#tk',[{opacity:1},{opacity:0}],T[6][0]-.3,.3,{fill:'forwards',e:'linear'});
+document.querySelectorAll('#tk b i').forEach((el,i)=>el.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{delay:T[2+i][0]*1000,duration:2400,fill:'both',easing:'linear'}));
+// 3 sefer
+t=T[2][0];up('#s3k',t+.1);up('#s3h',t+.2);phoneIn('#s3p',t+.3,3);
+A('#s3f',[{opacity:0,transform:'translate(80px,120px)'},{opacity:1,transform:'none'}],t+.9,.35);
+A('#s3f',[{transform:'none'},{transform:'scale(.82)'},{transform:'none'}],t+1.25,.25,{fill:'forwards'});
+A('#s3f',[{opacity:1},{opacity:0}],t+1.6,.25,{fill:'forwards'});
+A('#s3rip',[{opacity:.9,transform:'scale(1)'},{opacity:0,transform:'scale(14)'}],t+1.3,.5,{fill:'forwards',e:'ease-out'});
+A('#s3run',[{opacity:0},{opacity:1}],t+1.45,.2,{e:'linear'});
+A('#s3run i',[{opacity:1},{opacity:.2},{opacity:1}],t+1.6,.8,{fill:'forwards',e:'ease-in-out'});
+pop('#s3c',t+1.5,-2);pop('#s3d',t+1.7,1);pop('#s3e',t+1.9,-1);
+// 4 bildirim
+t=T[3][0];up('#s4k',t+.1);up('#s4h',t+.2);phoneIn('#s4p',t+.3,-3);
+A('#s4n',[{opacity:0,transform:'translateY(-200px)'},{opacity:1,transform:'none'}],t+.9,.5,{e:POP});
+pop('#s4c',t+1.3,-2);pop('#s4d',t+1.55,1);
+// 5 harita
+t=T[4][0];up('#s5k',t+.1);up('#s5h',t+.2);phoneIn('#s5p',t+.3,3);
+A('#s5bus',[{offsetDistance:'0%'},{offsetDistance:'78%'}],t+.6,1.9,{fill:'forwards',e:'ease-in-out'});
+A('#s5bus',[{boxShadow:'0 0 0 0 rgba(255,122,0,.5)'},{boxShadow:'0 0 0 26px rgba(255,122,0,0)'}],t+.7,.9,{fill:'forwards'});
+pop('#s5c',t+1.0,-2);pop('#s5d',t+1.25,1);
+// 6 biniş
+t=T[5][0];up('#s6k',t+.1);up('#s6h',t+.2);phoneIn('#s6p',t+.3,-3);
+['#r1','#r2','#r3','#r4','#r5'].forEach((r,i)=>pop(r,t+.8+i*.15));
+pop('#s6c',t+1.0,-2);pop('#s6d',t+1.2,1);pop('#s6e',t+1.4,-1);
+// 7 kapanış
+t=T[6][0];up('#s7b',t+.1);
+A('#s7h',[{opacity:0,transform:'scale(1.15)'},{opacity:1,transform:'none'}],t+.25,.45);
+A('#s7c',[{opacity:0,transform:'translateY(80px) scale(.9)'},{opacity:1,transform:'none'}],t+.7,.6,{e:'cubic-bezier(.3,1.4,.5,1)'});
+[1.6,2.9].forEach(d=>A('#s7c .cta',[{transform:'none'},{transform:'scale(1.05)'},{transform:'none'}],t+d,1.0,{fill:'forwards',e:'ease-in-out'}));
+document.getAnimations().forEach(a=>a.pause());
+window.seek=ms=>document.getAnimations().forEach(a=>a.currentTime=ms);
+window.DUR=DUR;
+</script>
+</body></html>
