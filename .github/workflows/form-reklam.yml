@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       aktiflestir: {description: "1 = yayında tut, 0 = durdur", default: "1"}
-      butce: {description: "Toplam bütçe TL", default: "2750"}
+      butce: {description: "Toplam bütçe TL (boş = dokunma)", default: ""}
   push:
     branches: [main]
     paths: ["reklam/form_reklam.py"]
@@ -21,7 +21,7 @@ jobs:
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           AKTIFLESTIR: ${{ inputs.aktiflestir || '1' }}
-          FORM_BUTCE_TL: ${{ inputs.butce || '2750' }}
+          FORM_BUTCE_TL: ${{ inputs.butce || '' }}
       - name: Hata e-postası
         if: failure()
         run: python3 reklam/hata_bildir.py
