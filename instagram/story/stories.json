@@ -89,5 +89,23 @@
    "Kimin neye onay verdiği tek listede görünür",
    "Kayıtlar saklanır, sorulduğunda hazırdır"
   ]
+ },
+ {
+  "ad": "1213",
+  "baslik": "Veliyi aramak için <span>numara şart değil.</span>",
+  "maddeler": [
+   "Sohbetten sesli ya da görüntülü arayın",
+   "Kişisel numaralar paylaşılmaz",
+   "Kim kimi arar, yetkiler belirler"
+  ]
+ },
+ {
+  "ad": "1214",
+  "baslik": "Denemeden önce <span>3 soru, 3 cevap.</span>",
+  "maddeler": [
+   "Kayıtlarınızı Excel ile tek seferde aktarın",
+   "Deneme bitince verileriniz silinmez",
+   "Veliler uygulamayı ücretsiz kullanır"
+  ]
  }
 ]

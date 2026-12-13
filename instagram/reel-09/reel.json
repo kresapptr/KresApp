@@ -1,0 +1,77 @@
+{
+ "konu": "Kartlı geçiş: çıkış saati",
+ "scenes": [
+  {
+   "dur": 4.8,
+   "kick": "Çıkış saati",
+   "h1": "Çocuğu kim aldı, <span class='o'>saat kaçta?</span>",
+   "lead": "Kapıda defter tutmadan, kimseye sormadan bilin.",
+   "leadTop": 560,
+   "imgs": [
+    {
+     "src": "s-pano.png",
+     "cls": "mon",
+     "left": 60,
+     "top": 900,
+     "width": 960,
+     "rot": -2,
+     "zoom": 1.04
+    }
+   ]
+  },
+  {
+   "dur": 5.0,
+   "kick": "Kapıda",
+   "h1": "Veli kartını <span>terminale okutur.</span>",
+   "lead": "Ekranda çocuk ve veli fotoğraflarıyla yan yana görünür.",
+   "leadTop": 560,
+   "imgs": [
+    {
+     "src": "terminal-liste.png",
+     "cls": "mon",
+     "left": 60,
+     "top": 900,
+     "width": 960,
+     "rot": 2,
+     "zoom": 1.04
+    }
+   ],
+   "chips": [
+    {
+     "text": "Tanınmayan kart geçemez",
+     "left": 250,
+     "top": 1560,
+     "color": "var(--orange)"
+    }
+   ]
+  },
+  {
+   "dur": 5.0,
+   "kick": "Panelde",
+   "h1": "Her geçiş <span class='g'>kayıt altında.</span>",
+   "lead": "Veli, kapı ve saat bilgisi listede. Yoklama kendiliğinden işlenir.",
+   "leadTop": 560,
+   "imgs": [
+    {
+     "src": "s-gecis.png",
+     "left": 50,
+     "top": 900,
+     "width": 980,
+     "rot": 0,
+     "zoom": 1.35,
+     "origin": "35% 70%",
+     "drift": 0
+    }
+   ]
+  }
+ ],
+ "ctaTitle": "Giriş çıkış <span>tek kayıtta.</span>",
+ "mods": [
+  "Veli kartı",
+  "Kapı ekranı",
+  "Yoklama",
+  "Geçiş kayıtları",
+  "Excel'e aktar"
+ ],
+ "ctaDur": 5.6
+}

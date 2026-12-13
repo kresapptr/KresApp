@@ -1,0 +1,73 @@
+{
+ "konu": "Okul zili",
+ "scenes": [
+  {
+   "dur": 4.6,
+   "kick": "Çıkış saati",
+   "h1": "Kapıda <span class='o'>bekleyen veliler mi var?</span>",
+   "lead": "Veli gelir, sınıfa haber gider, çocuk hazırlanana kadar herkes bekler.",
+   "leadTop": 680,
+   "imgs": [
+    {
+     "src": "s-home.png",
+     "left": 280,
+     "top": 1000,
+     "width": 520,
+     "rot": 3
+    }
+   ]
+  },
+  {
+   "dur": 5.0,
+   "kick": "Okul zili",
+   "h1": "Veli yoldayken <span>\"Geliyorum\" der.</span>",
+   "lead": "Sınıf öğretmenine bildirim gider, çocuk hazırlanır.",
+   "leadTop": 570,
+   "imgs": [
+    {
+     "src": "s-zil.png",
+     "left": 280,
+     "top": 800,
+     "width": 520,
+     "rot": -3
+    }
+   ],
+   "chips": [
+    {
+     "text": "Kapıya gelince \"Geldim\"",
+     "left": 110,
+     "top": 1600,
+     "rot": -2,
+     "color": "var(--orange)"
+    }
+   ]
+  },
+  {
+   "dur": 4.8,
+   "kick": "Sınıfta",
+   "h1": "Çocuk hazır, <span class='g'>sınıf bölünmez.</span>",
+   "lead": "Öğretmen günün isteklerini tek listede görür, teslim ettiğini listeden düşer.",
+   "leadTop": 570,
+   "imgs": [
+    {
+     "src": "s-anons.png",
+     "cls": "mon",
+     "left": 60,
+     "top": 920,
+     "width": 960,
+     "rot": 2,
+     "zoom": 1.04
+    }
+   ]
+  }
+ ],
+ "ctaTitle": "Çıkış saati <span>sakin geçsin.</span>",
+ "mods": [
+  "Okul zili",
+  "Bildirim",
+  "Çıkış listesi",
+  "Veli kartı",
+  "Yoklama"
+ ],
+ "ctaDur": 5.6
+}
