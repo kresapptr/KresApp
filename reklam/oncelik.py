@@ -10,14 +10,16 @@ import sys
 from meta import AD_ACCOUNT, CAMPAIGN_NAME, post, get_all
 import mailer
 
-KEYS = ("sunucu", "servis")  # 11 Aralık: servis takibi reklamı da öncelikli
+KEYS = ("sunucu", "servis", "banka")  # 11 Aralık: servis; 13 Aralık: banka eşleşmesi reklamı
 
 def oncelikli(name):
     return any(k in name for k in KEYS)
 # eski reklam -> yerine geçen; yenisi yayına girince eskisi duraklatılır
 # 29 Kasım: "anaokulu ve kreş" düzeltmesi; eski metinli sunuculu reklamlar düzeltilmişi yayına girince durur
 REPLACED = {"E-video-sunucu": "E3-video-sunucu", "E2-video-sunucu": "E3-video-sunucu",
-            "F-video-sunucu-2": "F2-video-sunucu-2", "G-video-sunucu-3": "G2-video-sunucu-3"}
+            "F-video-sunucu-2": "F2-video-sunucu-2", "G-video-sunucu-3": "G2-video-sunucu-3",
+            # 13 Aralık: zayıf aidat reklamının yerine banka eşleşmesi videosu
+            "H-video-sunucu-aidat": "K-video-banka-aidat"}
 
 
 def base(n):

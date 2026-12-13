@@ -17,9 +17,9 @@ jobs:
         env:
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
-          REKLAM_ADI: J-video-servis
-          REKLAM_KLASOR: reklam-08
-          REKLAM_METIN: "Her sabah \"Servis nerede?\" mesajlarına mı cevap yetiştiriyorsunuz?\n\nKresApp'te şoför ya da öğretmen seferi tek dokunuşla başlatır, velilere \"Servis yola çıktı\" bildirimi kendiliğinden gider. Sefer sürerken veli servisin son konumunu haritada görür, kimin bindiği kayda geçer. Anaokulu ve kreş yöneticileri için 14 gün ücretsiz, kredi kartı gerekmez."
+          REKLAM_ADI: K-video-banka-aidat
+          REKLAM_KLASOR: reklam-09
+          REKLAM_METIN: "Her ay \"Dekontu attım\", \"Aidatı yatırdım\" mesajlarıyla mı uğraşıyorsunuz?\n\nKresApp anaokulunuzun ve kreşinizin banka hesabıyla eşleşir. Veli havaleyi yapar, ödeme referans koduyla ya da gönderen adıyla doğru öğrenciye kendiliğinden işlenir, veliye \"Ödeme Alındı\" bildirimi gider. Tüm bankalarla çalışır: 18 bankada hareketler otomatik çekilir, diğerlerinde ekstre dosyasını yüklemeniz yeterli. Anaokulu ve kreş yöneticileri için 14 gün ücretsiz, kredi kartı gerekmez."
       - name: Hata e-postası
         if: failure()
         run: python3 reklam/hata_bildir.py
