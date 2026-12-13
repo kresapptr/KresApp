@@ -20,7 +20,7 @@ jobs:
         env:
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
-          AYLIK_BUTCE_TL: "5000"
+          AYLIK_BUTCE_TL: "1000"   # Mustafa, 14 Aralık: Ocak 2027'den itibaren aylık 1000 TL
           KURU: ${{ inputs.kuru || '0' }}
           ZORLA: ${{ inputs.zorla || '0' }}
       - name: Hata e-postası
