@@ -1,6 +1,6 @@
 """Velileri dışarıda bırakır (Mustafa, 14 Aralık: "velileri hedeflemesin, sadece yönetici çalışan").
 - Yönetici ve form setleri: (anaokulu/kreş ilgi alanı) VE (okul öncesi iş unvanı YA DA Eğitim sektörü).
-- Tüm setler: 0-5 yaş çocuğu olan ebeveynler HARİÇ.
+- Ebeveyn (aile durumu) hedeflemesi kaldırılır.
 KURU=1 yalnızca tahmini kitleyi yazar. Kişisel veri yok."""
 import copy, json, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
@@ -29,13 +29,11 @@ def tahmin(t):
         return f"tahmin alınamadı ({str(e)[:80]})"
 
 
-for s in setler:
+# Meta detaylı hedefleme hariç tutmasını artık kabul etmiyor (code 100/3858492); veliler VE koşuluyla elenir.
+for s in (yon, form):
     t = copy.deepcopy(s["targeting"])
-    if s is form or s is yon:
-        t["flexible_spec"] = [{"interests": ILGI}, IS]
-    ex = t.get("exclusions") or {}
-    ex["family_statuses"] = EBEVEYN
-    t["exclusions"] = ex
+    t["flexible_spec"] = [{"interests": ILGI}, IS]
+    t.pop("exclusions", None)
     print(f"\n-- {s['name']} | {s['effective_status']}")
     print("  önce :", tahmin(s["targeting"]))
     print("  sonra:", tahmin(t))
