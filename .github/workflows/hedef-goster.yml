@@ -1,0 +1,13 @@
+name: Reklam hedeflemesi (salt okuma)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  goster:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 reklam/hedef_goster.py
+        env:
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
