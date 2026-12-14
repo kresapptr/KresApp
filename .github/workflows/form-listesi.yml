@@ -1,0 +1,14 @@
+name: Formu dolduranlar listesi (e-posta)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  liste:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 reklam/form_listesi.py
+        env:
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
