@@ -1,221 +1,259 @@
 [
-  {
-    "id": "deneme-story-1208",
-    "zaman": "2026-12-08T19:35",
-    "tur": "STORY",
-    "medya": [
-      "instagram/story/kresapp-story-1129.jpg"
-    ]
-  },
-  {
-    "id": "1209-post-08",
-    "zaman": "2026-12-09T10:00",
-    "tur": "POST",
-    "medya": [
-      "instagram/post-08/kresapp-post8-1.jpg",
-      "instagram/post-08/kresapp-post8-2.jpg",
-      "instagram/post-08/kresapp-post8-3.jpg",
-      "instagram/post-08/kresapp-post8-4.jpg"
-    ],
-    "metin": "Ödeme kapandı, fatura velinin e-postasında.\n\nAnaokulu ve kreşlerde ay sonu fatura mesaisi bitiyor. KresApp'te bir aidat ödendi olarak kapandığında, banka eşleşmesiyle ya da elden tahsilatla, e-Arşiv fatura kurumunuzun kendi e-fatura hesabından ve kendi vergi numaranızla kesilir. PDF alıcının e-postasına gider.\n\nAlıcı bilgisi bir kez girilir: öğrencinin ilk faturasını siz kesersiniz, sonraki aylarda KresApp aynı alıcıyla kendisi keser. KDV oranını aidat türüne göre bir kez tanımlarsınız. Otomatik kesim siz açana kadar kapalıdır; dilerseniz toplu fatura keser, PDF'i yeniden gönderir, hatalı faturayı iptal edersiniz.\n\nKurumlar için 14 gün ücretsiz, kredi kartı gerekmez. Link profilde.\n\n#anaokulu #kreş #anaokuluvekreş #earşivfatura #aidattakibi #okulöncesi #kresapp"
-  },
-  {
-    "id": "1209-story-gorsel",
-    "zaman": "2026-12-09T12:30",
-    "tur": "STORY",
-    "medya": [
-      "instagram/story/kresapp-story-1206.jpg"
-    ]
-  },
-  {
-    "id": "1209-reel-gunluk-rapor",
-    "zaman": "2026-12-09T19:00",
-    "tur": "REEL",
-    "medya": [
-      "instagram/reel-ai-01/kresapp-reel-ai-01.mp4"
-    ],
-    "kapak": "instagram/reel-ai-01/kresapp-reel-ai-01-kapak.jpg",
-    "metin": "Veliler gün boyu yanınızda.\n\nÖğretmen günün anını tek dokunuşla paylaşır. Veli işteyken bile çocuğunun gününü görür: günlük rapor, fotoğraflar ve mesajlar tek uygulamada. Akşam kapıda soru değil, sarılma olur.\n\nKurumlar için 14 gün ücretsiz, kredi kartı gerekmez. Link profilde.\n\nBu videodaki görüntüler yapay zekâ ile üretilmiştir.\n\n#anaokulu #kreş #anaokuluvekreş #günlükrapor #okulöncesi #kresapp"
-  },
-  {
-    "id": "1209-story-video",
-    "zaman": "2026-12-09T19:15",
-    "tur": "STORY",
-    "medya": [
-      "instagram/reel-ai-01/kresapp-reel-ai-01.mp4"
-    ]
-  },
-  {
-    "id": "1210-post-09",
-    "zaman": "2026-12-10T10:00",
-    "tur": "POST",
-    "medya": [
-      "instagram/post-09/kresapp-post9-1.jpg",
-      "instagram/post-09/kresapp-post9-2.jpg",
-      "instagram/post-09/kresapp-post9-3.jpg",
-      "instagram/post-09/kresapp-post9-4.jpg"
-    ],
-    "metin": "\"Bugün ne yedi?\" sorusunun cevabı artık velinin telefonunda.\n\nAnaokulu ve kreşlerde menüyü her gün panoya asmak, tek tek mesajla göndermek zorunda değilsiniz. KresApp'te ayın menüsünü Excel şablonuyla tek seferde yüklersiniz; kahvaltı, öğle yemeği ve ara öğün gün gün velinin uygulamasında görünür. Menü eklendiğinde veliye bildirim gider.\n\nMenü değişirse dosyayı düzeltip yeniden yüklemeniz yeterli, aynı günün kaydı güncellenir. Öğretmen çocuğun ne kadar yediğini işaretler, veli bunu günlük raporda görür.\n\nKurumlar için 14 gün ücretsiz, kredi kartı gerekmez. Link profilde.\n\n#anaokulu #kreş #anaokuluvekreş #yemekmenüsü #okulöncesi #kresapp"
-  },
-  {
-    "id": "1210-story-gorsel",
-    "zaman": "2026-12-10T12:30",
-    "tur": "STORY",
-    "medya": [
-      "instagram/story/kresapp-story-1210.jpg"
-    ]
-  },
-  {
-    "id": "1210-reel-mesajlasma",
-    "zaman": "2026-12-10T19:00",
-    "tur": "REEL",
-    "medya": [
-      "instagram/reel-07/kresapp-reel-07.mp4"
-    ],
-    "kapak": "instagram/reel-07/kresapp-reel-07-kapak.jpg",
-    "metin": "Veli mesajları öğretmenin kişisel telefonuna mı geliyor?\n\nKresApp'te öğretmen ve veli uygulama içinden yazışır, kişisel numaralar paylaşılmaz. Birebir ve grup sohbetleri, sesli notlar tek yerde. Kimin kime yazabileceğini roller belirler: veli çocuğunun öğretmenlerine ve kurum yönetimine yazar.\n\nAnaokulu ve kreşler için 14 gün ücretsiz, kredi kartı gerekmez. Link profilde.\n\n#anaokulu #kreş #anaokuluvekreş #veliiletişimi #okulöncesi #kresapp"
-  },
-  {
-    "id": "1210-story-video",
-    "zaman": "2026-12-10T19:15",
-    "tur": "STORY",
-    "medya": [
-      "instagram/reel-07/kresapp-reel-07.mp4"
-    ]
-  },
-  {
-    "id": "1211-post-10",
-    "zaman": "2026-12-11T10:00",
-    "tur": "POST",
-    "medya": [
-      "instagram/post-10/kresapp-post10-1.jpg",
-      "instagram/post-10/kresapp-post10-2.jpg",
-      "instagram/post-10/kresapp-post10-3.jpg",
-      "instagram/post-10/kresapp-post10-4.jpg"
-    ],
-    "metin": "Gezi izni hâlâ çantada mı gidip geliyor?\n\nKâğıt form eve gider, bazen geri gelmez. Gezi sabahı kimin izni var, kimin yok, tek tek aramak zorunda kalırsınız.\n\nKresApp'te fotoğraf, gezi ve etkinlik izinleri açık rıza onay formlarıyla toplanır. Kimin neye onay verdiği kayıt altında tutulur. Fotoğraf paylaşımı veli açık rızasına bağlıdır; izin vermeyen velilerin çocukları paylaşımların dışında tutulur.\n\nKurumlar için 14 gün ücretsiz, kredi kartı gerekmez. Link profilde.\n\n#anaokulu #kreş #anaokuluvekreş #onayformu #okulöncesi #kresapp"
-  },
-  {
-    "id": "1211-story-gorsel",
-    "zaman": "2026-12-11T12:30",
-    "tur": "STORY",
-    "medya": [
-      "instagram/story/kresapp-story-1211.jpg"
-    ]
-  },
-  {
-    "id": "1211-reel-yonetim",
-    "zaman": "2026-12-11T19:00",
-    "tur": "REEL",
-    "medya": [
-      "instagram/reel-08/kresapp-reel-08.mp4"
-    ],
-    "kapak": "instagram/reel-08/kresapp-reel-08-kapak.jpg",
-    "metin": "Kim geldi, kim gelmedi? Kim ödedi, kim ödemedi?\n\nBu soruların cevabı için sınıf sınıf dolaşmanız, defter karıştırmanız gerekmiyor. KresApp'te yoklama, aidat, duyuru, günlük rapor ve mesajlaşma tek panelde. Banka havaleleri aidatla kendiliğinden eşleşir, elle takip kalmaz.\n\nAnaokulu ve kreş yöneticileri için 14 gün ücretsiz, kredi kartı gerekmez. Link profilde.\n\nBu videodaki görüntüler yapay zekâ ile üretilmiştir.\n\n#anaokulu #kreş #anaokuluvekreş #okulyönetimi #okulöncesi #kresapp"
-  },
-  {
-    "id": "1211-story-video",
-    "zaman": "2026-12-11T19:15",
-    "tur": "STORY",
-    "medya": [
-      "instagram/reel-08/kresapp-reel-08.mp4"
-    ]
-  },
-  {
-    "id": "1213-post-11",
-    "zaman": "2026-12-13T12:25",
-    "tur": "POST",
-    "medya": [
-      "instagram/post-11/kresapp-post11-1.jpg",
-      "instagram/post-11/kresapp-post11-2.jpg",
-      "instagram/post-11/kresapp-post11-3.jpg",
-      "instagram/post-11/kresapp-post11-4.jpg"
-    ],
-    "metin": "Veliyi aramak için öğretmenin kişisel numarası şart mı?\n\nKresApp'te veli ve öğretmen birebir sohbet ekranından sesli ya da görüntülü görüşür. Kişisel telefon numaraları paylaşılmaz, görüşme KresApp hesabı üzerinden kurulur. Gelen arama telefonda normal bir arama gibi çalar, cevapsız arama bildirim olarak düşer.\n\nKim kimi arayabilir, mesajlaşmadaki yetkilerle aynıdır: öğretmen kendi sınıfının velilerini, veli çocuğunun öğretmenlerini ve kurum yönetimini arar.\n\nKurumlar için 14 gün ücretsiz, kredi kartı gerekmez. Link profilde.\n\n#anaokulu #kreş #anaokuluvekreş #veliiletişimi #okulöncesi #kresapp"
-  },
-  {
-    "id": "1213-story-gorsel",
-    "zaman": "2026-12-13T12:55",
-    "tur": "STORY",
-    "medya": [
-      "instagram/story/kresapp-story-1213.jpg"
-    ]
-  },
-  {
-    "id": "1213-reel-kartligecis",
-    "zaman": "2026-12-13T19:00",
-    "tur": "REEL",
-    "medya": [
-      "instagram/reel-09/kresapp-reel-09.mp4"
-    ],
-    "kapak": "instagram/reel-09/kresapp-reel-09-kapak.jpg",
-    "metin": "Çıkış saatinde çocuğu kim aldı, saat kaçta çıktı?\n\nKresApp'te veli kartını kapıdaki terminale okutur. Ekranda çocuk ve veli fotoğraflarıyla yan yana görünür, tanınmayan kart geçemez. Her geçiş veli, kapı ve saat bilgisiyle panele yazılır, yoklama kendiliğinden işlenir.\n\nAnaokulu ve kreşler için 14 gün ücretsiz, kredi kartı gerekmez. Link profilde.\n\n#anaokulu #kreş #anaokuluvekreş #kartlıgeçiş #okulöncesi #kresapp"
-  },
-  {
-    "id": "1213-story-video",
-    "zaman": "2026-12-13T19:15",
-    "tur": "STORY",
-    "medya": [
-      "instagram/reel-09/kresapp-reel-09.mp4"
-    ]
-  },
-  {
-    "id": "1214-post-12",
-    "zaman": "2026-12-14T10:00",
-    "tur": "POST",
-    "medya": [
-      "instagram/post-12/kresapp-post12-1.jpg",
-      "instagram/post-12/kresapp-post12-2.jpg",
-      "instagram/post-12/kresapp-post12-3.jpg",
-      "instagram/post-12/kresapp-post12-4.jpg",
-      "instagram/post-12/kresapp-post12-5.jpg"
-    ],
-    "metin": "Yeni bir sisteme geçmeden önce en çok sorulan üç soru.\n\nMevcut kayıtlarımı taşıyabilir miyim? Evet, öğrenci, sınıf ve veli bilgilerinizi Excel ile tek seferde aktarırsınız.\n\nDeneme bitince verilerim silinir mi? Hayır, verileriniz silinmez, hesabınız salt-okunur moda geçer.\n\nVeliler ücret öder mi? Hayır, veliler mobil uygulamayı ücretsiz indirir ve kullanır.\n\nAnaokulu ve kreşler için 14 gün ücretsiz, kredi kartı gerekmez. Link profilde.\n\n#anaokulu #kreş #anaokuluvekreş #okulyönetimi #okulöncesi #kresapp"
-  },
-  {
-    "id": "1214-story-gorsel",
-    "zaman": "2026-12-14T12:30",
-    "tur": "STORY",
-    "medya": [
-      "instagram/story/kresapp-story-1214.jpg"
-    ]
-  },
-  {
-    "id": "1214-reel-okulzili",
-    "zaman": "2026-12-14T19:00",
-    "tur": "REEL",
-    "medya": [
-      "instagram/reel-10/kresapp-reel-10.mp4"
-    ],
-    "kapak": "instagram/reel-10/kresapp-reel-10-kapak.jpg",
-    "metin": "Çıkış saatinde kapıda bekleyen veliler mi var?\n\nKresApp'in okul zili özelliğinde veli yoldayken \"Geliyorum\", kapıya gelince \"Geldim\" der. Sınıf öğretmenine bildirim gider, çocuk hazırlanır. Öğretmen günün isteklerini tek listede görür, teslim ettiği çocuğu tek dokunuşla listeden düşer.\n\nKurumlar için 14 gün ücretsiz, kredi kartı gerekmez. Link profilde.\n\n#anaokulu #kreş #anaokuluvekreş #okulzili #okulöncesi #kresapp"
-  },
-  {
-    "id": "1214-story-video",
-    "zaman": "2026-12-14T19:15",
-    "tur": "STORY",
-    "medya": [
-      "instagram/reel-10/kresapp-reel-10.mp4"
-    ]
-  },
-  {
-    "id": "0105-reklam-06",
-    "zaman": "2027-01-05T19:00",
-    "tur": "REEL",
-    "medya": [
-      "instagram/reklam-06/kresapp-reklam-06-9x16.mp4"
-    ],
-    "kapak": "instagram/reklam-06/kresapp-reklam-06-kapak.jpg",
-    "metin": "Ay sonunda kim aidatını ödedi, kim ödemedi, hâlâ tek tek mi kontrol ediyorsunuz?\n\nKresApp'te banka havaleleri aidatla kendiliğinden eşleşir, geciken veliye hatırlatma otomatik gider. Anaokulunuzu ve kreşinizi tek ekrandan yönetin.\n\nKurumlar için 14 gün ücretsiz, kredi kartı gerekmez. Link profilde.\n\nBu videodaki görüntüler yapay zekâ ile üretilmiştir.\n\n#anaokulu #kreş #anaokuluvekreş #aidattakibi #okulöncesi #kresapp"
-  },
-  {
-    "id": "0108-reklam-07",
-    "zaman": "2027-01-08T19:00",
-    "tur": "REEL",
-    "medya": [
-      "instagram/reklam-07/kresapp-reklam-07-9x16.mp4"
-    ],
-    "kapak": "instagram/reklam-07/kresapp-reklam-07-kapak.jpg",
-    "metin": "Akşam çıkışta çocuğu kim aldı, saat kaçta çıktı? Bunu anında bilmek ister misiniz?\n\nKresApp'te veli kartını kapıdaki terminale okutur, öğretmenin ekranına çocuğun adı düşer, çıkış kendiliğinden kaydedilir.\n\nAnaokulu ve kreş yöneticileri için 14 gün ücretsiz, kredi kartı gerekmez. Link profilde.\n\nBu videodaki görüntüler yapay zekâ ile üretilmiştir.\n\n#anaokulu #kreş #anaokuluvekreş #kartlıgeçiş #okulöncesi #kresapp"
-  }
+ {
+  "id": "deneme-story-1208",
+  "zaman": "2026-12-08T19:35",
+  "tur": "STORY",
+  "medya": [
+   "instagram/story/kresapp-story-1129.jpg"
+  ]
+ },
+ {
+  "id": "1209-post-08",
+  "zaman": "2026-12-09T10:00",
+  "tur": "POST",
+  "medya": [
+   "instagram/post-08/kresapp-post8-1.jpg",
+   "instagram/post-08/kresapp-post8-2.jpg",
+   "instagram/post-08/kresapp-post8-3.jpg",
+   "instagram/post-08/kresapp-post8-4.jpg"
+  ],
+  "metin": "Ödeme kapandı, fatura velinin e-postasında.\n\nAnaokulu ve kreşlerde ay sonu fatura mesaisi bitiyor. KresApp'te bir aidat ödendi olarak kapandığında, banka eşleşmesiyle ya da elden tahsilatla, e-Arşiv fatura kurumunuzun kendi e-fatura hesabından ve kendi vergi numaranızla kesilir. PDF alıcının e-postasına gider.\n\nAlıcı bilgisi bir kez girilir: öğrencinin ilk faturasını siz kesersiniz, sonraki aylarda KresApp aynı alıcıyla kendisi keser. KDV oranını aidat türüne göre bir kez tanımlarsınız. Otomatik kesim siz açana kadar kapalıdır; dilerseniz toplu fatura keser, PDF'i yeniden gönderir, hatalı faturayı iptal edersiniz.\n\nKurumlar için 14 gün ücretsiz, kredi kartı gerekmez. Link profilde.\n\n#anaokulu #kreş #anaokuluvekreş #earşivfatura #aidattakibi #okulöncesi #kresapp"
+ },
+ {
+  "id": "1209-story-gorsel",
+  "zaman": "2026-12-09T12:30",
+  "tur": "STORY",
+  "medya": [
+   "instagram/story/kresapp-story-1206.jpg"
+  ]
+ },
+ {
+  "id": "1209-reel-gunluk-rapor",
+  "zaman": "2026-12-09T19:00",
+  "tur": "REEL",
+  "medya": [
+   "instagram/reel-ai-01/kresapp-reel-ai-01.mp4"
+  ],
+  "kapak": "instagram/reel-ai-01/kresapp-reel-ai-01-kapak.jpg",
+  "metin": "Veliler gün boyu yanınızda.\n\nÖğretmen günün anını tek dokunuşla paylaşır. Veli işteyken bile çocuğunun gününü görür: günlük rapor, fotoğraflar ve mesajlar tek uygulamada. Akşam kapıda soru değil, sarılma olur.\n\nKurumlar için 14 gün ücretsiz, kredi kartı gerekmez. Link profilde.\n\nBu videodaki görüntüler yapay zekâ ile üretilmiştir.\n\n#anaokulu #kreş #anaokuluvekreş #günlükrapor #okulöncesi #kresapp"
+ },
+ {
+  "id": "1209-story-video",
+  "zaman": "2026-12-09T19:15",
+  "tur": "STORY",
+  "medya": [
+   "instagram/reel-ai-01/kresapp-reel-ai-01.mp4"
+  ]
+ },
+ {
+  "id": "1210-post-09",
+  "zaman": "2026-12-10T10:00",
+  "tur": "POST",
+  "medya": [
+   "instagram/post-09/kresapp-post9-1.jpg",
+   "instagram/post-09/kresapp-post9-2.jpg",
+   "instagram/post-09/kresapp-post9-3.jpg",
+   "instagram/post-09/kresapp-post9-4.jpg"
+  ],
+  "metin": "\"Bugün ne yedi?\" sorusunun cevabı artık velinin telefonunda.\n\nAnaokulu ve kreşlerde menüyü her gün panoya asmak, tek tek mesajla göndermek zorunda değilsiniz. KresApp'te ayın menüsünü Excel şablonuyla tek seferde yüklersiniz; kahvaltı, öğle yemeği ve ara öğün gün gün velinin uygulamasında görünür. Menü eklendiğinde veliye bildirim gider.\n\nMenü değişirse dosyayı düzeltip yeniden yüklemeniz yeterli, aynı günün kaydı güncellenir. Öğretmen çocuğun ne kadar yediğini işaretler, veli bunu günlük raporda görür.\n\nKurumlar için 14 gün ücretsiz, kredi kartı gerekmez. Link profilde.\n\n#anaokulu #kreş #anaokuluvekreş #yemekmenüsü #okulöncesi #kresapp"
+ },
+ {
+  "id": "1210-story-gorsel",
+  "zaman": "2026-12-10T12:30",
+  "tur": "STORY",
+  "medya": [
+   "instagram/story/kresapp-story-1210.jpg"
+  ]
+ },
+ {
+  "id": "1210-reel-mesajlasma",
+  "zaman": "2026-12-10T19:00",
+  "tur": "REEL",
+  "medya": [
+   "instagram/reel-07/kresapp-reel-07.mp4"
+  ],
+  "kapak": "instagram/reel-07/kresapp-reel-07-kapak.jpg",
+  "metin": "Veli mesajları öğretmenin kişisel telefonuna mı geliyor?\n\nKresApp'te öğretmen ve veli uygulama içinden yazışır, kişisel numaralar paylaşılmaz. Birebir ve grup sohbetleri, sesli notlar tek yerde. Kimin kime yazabileceğini roller belirler: veli çocuğunun öğretmenlerine ve kurum yönetimine yazar.\n\nAnaokulu ve kreşler için 14 gün ücretsiz, kredi kartı gerekmez. Link profilde.\n\n#anaokulu #kreş #anaokuluvekreş #veliiletişimi #okulöncesi #kresapp"
+ },
+ {
+  "id": "1210-story-video",
+  "zaman": "2026-12-10T19:15",
+  "tur": "STORY",
+  "medya": [
+   "instagram/reel-07/kresapp-reel-07.mp4"
+  ]
+ },
+ {
+  "id": "1211-post-10",
+  "zaman": "2026-12-11T10:00",
+  "tur": "POST",
+  "medya": [
+   "instagram/post-10/kresapp-post10-1.jpg",
+   "instagram/post-10/kresapp-post10-2.jpg",
+   "instagram/post-10/kresapp-post10-3.jpg",
+   "instagram/post-10/kresapp-post10-4.jpg"
+  ],
+  "metin": "Gezi izni hâlâ çantada mı gidip geliyor?\n\nKâğıt form eve gider, bazen geri gelmez. Gezi sabahı kimin izni var, kimin yok, tek tek aramak zorunda kalırsınız.\n\nKresApp'te fotoğraf, gezi ve etkinlik izinleri açık rıza onay formlarıyla toplanır. Kimin neye onay verdiği kayıt altında tutulur. Fotoğraf paylaşımı veli açık rızasına bağlıdır; izin vermeyen velilerin çocukları paylaşımların dışında tutulur.\n\nKurumlar için 14 gün ücretsiz, kredi kartı gerekmez. Link profilde.\n\n#anaokulu #kreş #anaokuluvekreş #onayformu #okulöncesi #kresapp"
+ },
+ {
+  "id": "1211-story-gorsel",
+  "zaman": "2026-12-11T12:30",
+  "tur": "STORY",
+  "medya": [
+   "instagram/story/kresapp-story-1211.jpg"
+  ]
+ },
+ {
+  "id": "1211-reel-yonetim",
+  "zaman": "2026-12-11T19:00",
+  "tur": "REEL",
+  "medya": [
+   "instagram/reel-08/kresapp-reel-08.mp4"
+  ],
+  "kapak": "instagram/reel-08/kresapp-reel-08-kapak.jpg",
+  "metin": "Kim geldi, kim gelmedi? Kim ödedi, kim ödemedi?\n\nBu soruların cevabı için sınıf sınıf dolaşmanız, defter karıştırmanız gerekmiyor. KresApp'te yoklama, aidat, duyuru, günlük rapor ve mesajlaşma tek panelde. Banka havaleleri aidatla kendiliğinden eşleşir, elle takip kalmaz.\n\nAnaokulu ve kreş yöneticileri için 14 gün ücretsiz, kredi kartı gerekmez. Link profilde.\n\nBu videodaki görüntüler yapay zekâ ile üretilmiştir.\n\n#anaokulu #kreş #anaokuluvekreş #okulyönetimi #okulöncesi #kresapp"
+ },
+ {
+  "id": "1211-story-video",
+  "zaman": "2026-12-11T19:15",
+  "tur": "STORY",
+  "medya": [
+   "instagram/reel-08/kresapp-reel-08.mp4"
+  ]
+ },
+ {
+  "id": "1213-post-11",
+  "zaman": "2026-12-13T12:25",
+  "tur": "POST",
+  "medya": [
+   "instagram/post-11/kresapp-post11-1.jpg",
+   "instagram/post-11/kresapp-post11-2.jpg",
+   "instagram/post-11/kresapp-post11-3.jpg",
+   "instagram/post-11/kresapp-post11-4.jpg"
+  ],
+  "metin": "Veliyi aramak için öğretmenin kişisel numarası şart mı?\n\nKresApp'te veli ve öğretmen birebir sohbet ekranından sesli ya da görüntülü görüşür. Kişisel telefon numaraları paylaşılmaz, görüşme KresApp hesabı üzerinden kurulur. Gelen arama telefonda normal bir arama gibi çalar, cevapsız arama bildirim olarak düşer.\n\nKim kimi arayabilir, mesajlaşmadaki yetkilerle aynıdır: öğretmen kendi sınıfının velilerini, veli çocuğunun öğretmenlerini ve kurum yönetimini arar.\n\nKurumlar için 14 gün ücretsiz, kredi kartı gerekmez. Link profilde.\n\n#anaokulu #kreş #anaokuluvekreş #veliiletişimi #okulöncesi #kresapp"
+ },
+ {
+  "id": "1213-story-gorsel",
+  "zaman": "2026-12-13T12:55",
+  "tur": "STORY",
+  "medya": [
+   "instagram/story/kresapp-story-1213.jpg"
+  ]
+ },
+ {
+  "id": "1213-reel-kartligecis",
+  "zaman": "2026-12-13T19:00",
+  "tur": "REEL",
+  "medya": [
+   "instagram/reel-09/kresapp-reel-09.mp4"
+  ],
+  "kapak": "instagram/reel-09/kresapp-reel-09-kapak.jpg",
+  "metin": "Çıkış saatinde çocuğu kim aldı, saat kaçta çıktı?\n\nKresApp'te veli kartını kapıdaki terminale okutur. Ekranda çocuk ve veli fotoğraflarıyla yan yana görünür, tanınmayan kart geçemez. Her geçiş veli, kapı ve saat bilgisiyle panele yazılır, yoklama kendiliğinden işlenir.\n\nAnaokulu ve kreşler için 14 gün ücretsiz, kredi kartı gerekmez. Link profilde.\n\n#anaokulu #kreş #anaokuluvekreş #kartlıgeçiş #okulöncesi #kresapp"
+ },
+ {
+  "id": "1213-story-video",
+  "zaman": "2026-12-13T19:15",
+  "tur": "STORY",
+  "medya": [
+   "instagram/reel-09/kresapp-reel-09.mp4"
+  ]
+ },
+ {
+  "id": "1214-post-12",
+  "zaman": "2026-12-14T10:00",
+  "tur": "POST",
+  "medya": [
+   "instagram/post-12/kresapp-post12-1.jpg",
+   "instagram/post-12/kresapp-post12-2.jpg",
+   "instagram/post-12/kresapp-post12-3.jpg",
+   "instagram/post-12/kresapp-post12-4.jpg",
+   "instagram/post-12/kresapp-post12-5.jpg"
+  ],
+  "metin": "Yeni bir sisteme geçmeden önce en çok sorulan üç soru.\n\nMevcut kayıtlarımı taşıyabilir miyim? Evet, öğrenci, sınıf ve veli bilgilerinizi Excel ile tek seferde aktarırsınız.\n\nDeneme bitince verilerim silinir mi? Hayır, verileriniz silinmez, hesabınız salt-okunur moda geçer.\n\nVeliler ücret öder mi? Hayır, veliler mobil uygulamayı ücretsiz indirir ve kullanır.\n\nAnaokulu ve kreşler için 14 gün ücretsiz, kredi kartı gerekmez. Link profilde.\n\n#anaokulu #kreş #anaokuluvekreş #okulyönetimi #okulöncesi #kresapp"
+ },
+ {
+  "id": "1214-story-gorsel",
+  "zaman": "2026-12-14T12:30",
+  "tur": "STORY",
+  "medya": [
+   "instagram/story/kresapp-story-1214.jpg"
+  ]
+ },
+ {
+  "id": "1214-reel-okulzili",
+  "zaman": "2026-12-14T19:00",
+  "tur": "REEL",
+  "medya": [
+   "instagram/reel-10/kresapp-reel-10.mp4"
+  ],
+  "kapak": "instagram/reel-10/kresapp-reel-10-kapak.jpg",
+  "metin": "Çıkış saatinde kapıda bekleyen veliler mi var?\n\nKresApp'in okul zili özelliğinde veli yoldayken \"Geliyorum\", kapıya gelince \"Geldim\" der. Sınıf öğretmenine bildirim gider, çocuk hazırlanır. Öğretmen günün isteklerini tek listede görür, teslim ettiği çocuğu tek dokunuşla listeden düşer.\n\nKurumlar için 14 gün ücretsiz, kredi kartı gerekmez. Link profilde.\n\n#anaokulu #kreş #anaokuluvekreş #okulzili #okulöncesi #kresapp"
+ },
+ {
+  "id": "1214-story-video",
+  "zaman": "2026-12-14T19:15",
+  "tur": "STORY",
+  "medya": [
+   "instagram/reel-10/kresapp-reel-10.mp4"
+  ]
+ },
+ {
+  "id": "1215-post-13",
+  "zaman": "2026-12-15T10:00",
+  "tur": "POST",
+  "medya": [
+   "instagram/post-13/kresapp-post13-1.jpg",
+   "instagram/post-13/kresapp-post13-2.jpg",
+   "instagram/post-13/kresapp-post13-3.jpg",
+   "instagram/post-13/kresapp-post13-4.jpg"
+  ],
+  "metin": "Havale geldi, peki kimin aidatı?\n\nKresApp'te kurumunuzun kendi banka hesabı panele bağlanır. Veli EFT, havale ya da FAST ile öder, hesap hareketleri otomatik çekilir.\n\nVeli açıklamaya referans kodunu yazdıysa ödeme doğrudan öğrencinin aidatıyla eşleşir ve aidat kapanır. Kod yazılmadıysa isim benzerliğinden aday eşleşme önerilir, eşleşmeyenler mutabakat kuyruğunda sizi bekler. Vadesi yaklaşan aidat için veliye hatırlatma gider.\n\nDekont toplamak ve tek tek işaretlemek gerekmez.\n\nKurumlar için 14 gün ücretsiz, kredi kartı gerekmez. Link profilde.\n\n#anaokulu #kreş #anaokuluvekreş #aidattakibi #okulöncesi #kresapp"
+ },
+ {
+  "id": "1215-story-gorsel",
+  "zaman": "2026-12-15T12:30",
+  "tur": "STORY",
+  "medya": [
+   "instagram/story/kresapp-story-1215.jpg"
+  ]
+ },
+ {
+  "id": "1215-reel-veligunu",
+  "zaman": "2026-12-15T19:00",
+  "tur": "REEL",
+  "medya": [
+   "instagram/reel-11/kresapp-reel-11.mp4"
+  ],
+  "kapak": "instagram/reel-11/kresapp-reel-11-kapak.jpg",
+  "metin": "Veli gözünden bir gün: duyurular ve etkinlikler ana ekranda durur, günün kareleri galeride yalnızca yetkili veliye açılır, akşam gün raporu beslenme, uyku ve ruh halini tek ekranda gösterir.\n\nVeli gün içinde aramak zorunda kalmaz, öğretmen de kapıda aynı soruları tek tek yanıtlamaz.\n\nKurumlar için 14 gün ücretsiz, kredi kartı gerekmez. Link profilde.\n\n#anaokulu #kreş #anaokuluvekreş #veliiletişimi #okulöncesi #kresapp"
+ },
+ {
+  "id": "1215-story-video",
+  "zaman": "2026-12-15T19:15",
+  "tur": "STORY",
+  "medya": [
+   "instagram/reel-11/kresapp-reel-11.mp4"
+  ]
+ },
+ {
+  "id": "0105-reklam-06",
+  "zaman": "2027-01-05T19:00",
+  "tur": "REEL",
+  "medya": [
+   "instagram/reklam-06/kresapp-reklam-06-9x16.mp4"
+  ],
+  "kapak": "instagram/reklam-06/kresapp-reklam-06-kapak.jpg",
+  "metin": "Ay sonunda kim aidatını ödedi, kim ödemedi, hâlâ tek tek mi kontrol ediyorsunuz?\n\nKresApp'te banka havaleleri aidatla kendiliğinden eşleşir, geciken veliye hatırlatma otomatik gider. Anaokulunuzu ve kreşinizi tek ekrandan yönetin.\n\nKurumlar için 14 gün ücretsiz, kredi kartı gerekmez. Link profilde.\n\nBu videodaki görüntüler yapay zekâ ile üretilmiştir.\n\n#anaokulu #kreş #anaokuluvekreş #aidattakibi #okulöncesi #kresapp"
+ },
+ {
+  "id": "0108-reklam-07",
+  "zaman": "2027-01-08T19:00",
+  "tur": "REEL",
+  "medya": [
+   "instagram/reklam-07/kresapp-reklam-07-9x16.mp4"
+  ],
+  "kapak": "instagram/reklam-07/kresapp-reklam-07-kapak.jpg",
+  "metin": "Akşam çıkışta çocuğu kim aldı, saat kaçta çıktı? Bunu anında bilmek ister misiniz?\n\nKresApp'te veli kartını kapıdaki terminale okutur, öğretmenin ekranına çocuğun adı düşer, çıkış kendiliğinden kaydedilir.\n\nAnaokulu ve kreş yöneticileri için 14 gün ücretsiz, kredi kartı gerekmez. Link profilde.\n\nBu videodaki görüntüler yapay zekâ ile üretilmiştir.\n\n#anaokulu #kreş #anaokuluvekreş #kartlıgeçiş #okulöncesi #kresapp"
+ }
 ]

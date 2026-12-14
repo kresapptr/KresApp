@@ -107,5 +107,14 @@
    "Deneme bitince verileriniz silinmez",
    "Veliler uygulamayı ücretsiz kullanır"
   ]
+ },
+ {
+  "ad": "1215",
+  "baslik": "Havale geldi. <span>Kimin aidatı?</span>",
+  "maddeler": [
+   "Hesap hareketleri kendiliğinden çekilir",
+   "Referans koduyla doğru öğrenciye eşleşir",
+   "Eşleşmeyenler mutabakat kuyruğunda bekler"
+  ]
  }
 ]

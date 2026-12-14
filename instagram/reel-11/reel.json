@@ -1,0 +1,71 @@
+{
+ "konu": "Veli gözünden bir gün",
+ "scenes": [
+  {
+   "dur": 4.6,
+   "kick": "Veli gözünden",
+   "h1": "Gün içinde <span class='o'>telefona ne düşer?</span>",
+   "lead": "Duyuru, etkinlik ve günün özeti velinin ana ekranında durur.",
+   "leadTop": 570,
+   "imgs": [
+    {
+     "src": "s-home.png",
+     "left": 280,
+     "top": 860,
+     "width": 520,
+     "rot": 3
+    }
+   ]
+  },
+  {
+   "dur": 4.8,
+   "kick": "Öğlen",
+   "h1": "Günün kareleri <span>galeride.</span>",
+   "lead": "Öğretmen sınıfta çeker, fotoğraflar izinli velilere ulaşır.",
+   "leadTop": 570,
+   "imgs": [
+    {
+     "src": "s-galeri.png",
+     "left": 280,
+     "top": 860,
+     "width": 520,
+     "rot": -3
+    }
+   ],
+   "chips": [
+    {
+     "text": "Yalnızca yetkili veli görür",
+     "left": 250,
+     "top": 1680,
+     "rot": -2,
+     "color": "var(--orange)"
+    }
+   ]
+  },
+  {
+   "dur": 4.8,
+   "kick": "Akşam",
+   "h1": "Gün raporu <span class='g'>hazır.</span>",
+   "lead": "Beslenme, uyku ve ruh hali tek ekranda. Kapıda sormaya gerek kalmaz.",
+   "leadTop": 480,
+   "imgs": [
+    {
+     "src": "s-rapor.png",
+     "left": 280,
+     "top": 800,
+     "width": 520,
+     "rot": 3
+    }
+   ]
+  }
+ ],
+ "ctaTitle": "Veliler <span>günü kaçırmasın.</span>",
+ "mods": [
+  "Duyurular",
+  "Galeri",
+  "Gün raporu",
+  "Bildirim",
+  "Mesajlaşma"
+ ],
+ "ctaDur": 5.6
+}
