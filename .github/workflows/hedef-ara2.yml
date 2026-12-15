@@ -1,0 +1,13 @@
+name: Hedefleme seçenekleri ara (salt okuma)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ara:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 reklam/hedef_ara2.py
+        env:
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
