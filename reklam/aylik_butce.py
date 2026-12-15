@@ -109,6 +109,14 @@ def main():
     if yarin.day != 1 and not ZORLA:
         print("Bugün ayın son günü değil, çıkılıyor.")
         return
+    if get(FORM_CAMP, fields="status").get("status") == "PAUSED":
+        # Mustafa, 15 Aralık: form reklamları durduruldu. Yeni ay bütçesini kendiliğinden açmasın;
+        # sabah mailine not düşer, karar Mustafa'nın.
+        import mailer
+        mailer.send("KresApp reklam: yeni ay bütçesi uygulanmadı",
+                    "Anında form kampanyası durdurulmuş olduğu için yeni ayın bütçesi otomatik dağıtılmadı. "
+                    "Ana kampanya olduğu gibi duruyor; yeni ay için nasıl ilerleneceğini yazmanız yeterli.")
+        return
     ay_bas = yarin if yarin.day == 1 else (now.date().replace(day=1) + dt.timedelta(days=32)).replace(day=1)
     son_gun = calendar.monthrange(ay_bas.year, ay_bas.month)[1]
     bitis = f"{ay_bas.year}-{ay_bas.month:02d}-{son_gun}T23:59:00+0300"
@@ -176,6 +184,10 @@ def dagit():
     if main_c.get("status") == "PAUSED":
         # tek kampanya dönemi (ana kampanya duraklatılmış): bölünecek bir şey yok, sessiz geç
         print("Ana kampanya yayında değil; yeniden dağıtım yapılmadı.")
+        return
+    if get(FORM_CAMP, fields="status").get("status") == "PAUSED":
+        # Mustafa, 15 Aralık: form reklamları durduruldu; bütçe forma kaydırılmaz
+        print("Anında form kampanyası durdurulmuş; yeniden dağıtım yapılmadı.")
         return
     form_c = get(FORM_SET, fields="id,effective_status,lifetime_budget")
     mid = main_c["id"]
