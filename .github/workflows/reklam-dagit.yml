@@ -1,7 +1,8 @@
 name: Reklam bütçesi yeniden dağıtım
 on:
-  schedule:
-    - cron: "30 5 * * 1,4"   # Pazartesi ve Perşembe 08:30 TR, sabah raporundan önce
+  # schedule: (kapalı)
+    # Mustafa 15 Aralık: form kapalı, 1 Ocak'tan reklam kapalı. Zamanlama kapatıldı.
+    # - cron: "30 5 * * 1,4"   # Pazartesi ve Perşembe 08:30 TR, sabah raporundan önce
   workflow_dispatch:
     inputs:
       kuru: {description: "1 = yalnızca hesapla, değiştirme", default: "1"}

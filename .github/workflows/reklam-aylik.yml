@@ -1,7 +1,8 @@
 name: Aylık reklam bütçesi
 on:
-  schedule:
-    - cron: "30 20 28-31 * *"   # 23:30 TR; betik yalnızca ayın son günü iş yapar
+  # schedule: (kapalı)
+    # Mustafa 15 Aralık: 1 Ocak'tan reklam kapalı, ikinci bir emre kadar. Zamanlama kapatıldı.
+    # - cron: "30 20 28-31 * *"   # 23:30 TR; betik yalnızca ayın son günü iş yapar
   workflow_dispatch:
     inputs:
       kuru: {description: "1 = yalnızca hesapla, değiştirme", default: "1"}

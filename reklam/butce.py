@@ -7,7 +7,8 @@ import os, sys, datetime as dt
 from meta import AD_ACCOUNT, CAMPAIGN_NAME, get, post, get_all
 import mailer
 
-BUDGET_TL = int(os.environ["TOPLAM_BUTCE_TL"])
+BUDGET_TL = int(os.environ.get("TOPLAM_BUTCE_TL") or 0)
+KALAN_TL = int(os.environ.get("KALAN_TL") or 0)  # verilirse: toplam = harcanan + kalan
 END = os.environ["BITIS"]  # ör. 2026-12-31T23:59:00+0300
 
 
@@ -21,6 +22,10 @@ def main():
     spend = float((ins or [{}])[0].get("spend", 0))
     old = int(c.get("lifetime_budget", 0)) / 100
     print(f"Kampanya {c['id']} {c['effective_status']}: bütçe {old:.0f} TL, harcanan {spend:.2f} TL")
+    global BUDGET_TL
+    if KALAN_TL:
+        BUDGET_TL = int(spend + KALAN_TL + 0.999)
+        print(f"Kalan {KALAN_TL} TL isteniyor: yeni toplam {BUDGET_TL} TL")
     if BUDGET_TL * 100 < spend * 100:
         sys.exit("Yeni bütçe harcanandan az olamaz")
     adsets = [a for a in get_all(f"{c['id']}/adsets", fields="id,name,effective_status,end_time")
