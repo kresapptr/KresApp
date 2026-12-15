@@ -1,0 +1,73 @@
+{
+ "konu": "Kurulum 3 adım",
+ "scenes": [
+  {
+   "dur": 4.6,
+   "kick": "1. adım",
+   "h1": "Hesabınızı <span>açın.</span>",
+   "lead": "Sınıflarınızı ve öğretmenlerinizi ekleyin. Kurulum ücretsiz.",
+   "leadTop": 570,
+   "imgs": [
+    {
+     "src": "s-panel.png",
+     "cls": "mon",
+     "left": 60,
+     "top": 920,
+     "width": 960,
+     "rot": 2,
+     "zoom": 1.04
+    }
+   ]
+  },
+  {
+   "dur": 4.8,
+   "kick": "2. adım",
+   "h1": "Velilerinizi <span class='o'>davet edin.</span>",
+   "lead": "Veli numarasıyla davet edilir, ücretsiz mobil uygulamaya giriş yapar.",
+   "leadTop": 570,
+   "imgs": [
+    {
+     "src": "s-home.png",
+     "left": 280,
+     "top": 860,
+     "width": 520,
+     "rot": -3
+    }
+   ]
+  },
+  {
+   "dur": 4.8,
+   "kick": "3. adım",
+   "h1": "Günü <span class='g'>paylaşın.</span>",
+   "lead": "Yoklama, yemek, uyku ve fotoğraf. Veliler bildirimi anlık alır.",
+   "leadTop": 480,
+   "imgs": [
+    {
+     "src": "s-rapor.png",
+     "left": 280,
+     "top": 800,
+     "width": 520,
+     "rot": 3
+    }
+   ],
+   "chips": [
+    {
+     "text": "Ekibiniz 30 dakikada hazır",
+     "left": 230,
+     "top": 1680,
+     "rot": -2,
+     "color": "var(--orange)"
+    }
+   ]
+  }
+ ],
+ "ctaTitle": "3 adımda <span>başlayın.</span>",
+ "mods": [
+  "Yoklama",
+  "Yemek",
+  "Gün raporu",
+  "Galeri",
+  "Mesajlaşma"
+ ],
+ "ctaDur": 5.6
+}

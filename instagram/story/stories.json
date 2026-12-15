@@ -116,5 +116,14 @@
    "Referans koduyla doğru öğrenciye eşleşir",
    "Eşleşmeyenler mutabakat kuyruğunda bekler"
   ]
+ },
+ {
+  "ad": "1216",
+  "baslik": "Çocukların verisi <span>kimde duruyor?</span>",
+  "maddeler": [
+   "Veriler güvenli sunucularda şifreli saklanır",
+   "Müdür, öğretmen ve veli yalnızca yetkili olduğunu görür",
+   "Veri kurumunuzundur, dilediğinizde dışa aktarırsınız"
+  ]
  }
 ]
