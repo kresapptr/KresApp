@@ -22,3 +22,19 @@ for ad in (izle.CAMPAIGN_NAME, izle.FORM_CAMP):
             if t.get(k):
                 print(f"  {k}:", [x.get("name") for x in t[k]])
         print("  advantage audience:", (t.get("targeting_automation") or {}).get("advantage_audience"))
+
+# Kimlere ulaştı: toplu kırılım (kişisel veri yok). Daraltma 14 Aralık'ta yapıldı.
+from meta import get
+c = izle.kampanya(izle.CAMPAIGN_NAME)
+for s in get_all(f"{c['id']}/adsets", fields="id,name,effective_status"):
+    if s["effective_status"] != "ACTIVE":
+        continue
+    for etiket, q in (("14 Aralık'tan beri", {"time_range": json.dumps({"since": "2026-12-14", "until": "2026-12-15"})}),
+                      ("tüm zaman", {"date_preset": "maximum"})):
+        for bd in ("age", "gender", "region"):
+            rows = get(f"{s['id']}/insights", breakdowns=bd, fields="impressions,reach,inline_link_clicks,spend",
+                       limit=100, **q).get("data", [])
+            rows.sort(key=lambda r: -int(r.get("impressions", 0)))
+            top = ", ".join(f"{r.get(bd)}: {r.get('impressions')} gös/{r.get('inline_link_clicks', 0)} tık/{float(r.get('spend', 0)):.0f}TL"
+                            for r in rows[:8])
+            print(f"KIRILIM | {s['name'][:40]} | {etiket} | {bd} | {top}")
