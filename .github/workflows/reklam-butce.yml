@@ -19,7 +19,7 @@ jobs:
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           KALAN_TL: "1000"   # Mustafa 15 Aralık: 31 Aralık'a kadar kalan 1000 TL, 1 Ocak'tan kapalı
-          DURAKLAT_SET: "sayfa yöneticileri,Benzer kitle"   # 15 Aralık: 1000 TL 3 set için Meta alt sınırının altında
+          DURAKLAT_SET: "sayfa yöneticileri,Benzer kitle,Yeniden hedefleme"   # 15 Aralık: 1000 TL 3 set için Meta alt sınırının altında
           BITIS: "2026-12-31T23:59:00+0300"
       - name: Hata e-postası
         if: failure()

@@ -1,0 +1,18 @@
+name: Hedefleme: özel ve devlet okul öncesi yöneticileri
+on:
+  workflow_dispatch:
+    inputs:
+      kuru:
+        description: "1 = yalnızca tahmin, 0 = uygula"
+        default: "1"
+permissions:
+  contents: read
+jobs:
+  genislet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 reklam/hedef_genislet.py
+        env:
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          KURU: ${{ inputs.kuru }}
