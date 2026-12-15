@@ -148,7 +148,7 @@ def rapor_verisi():
             continue
         sets = get_all(f"{c['id']}/adsets", fields="id,name,start_time,end_time,effective_status,lifetime_budget")
         butce = int(c.get("lifetime_budget") or 0) / 100 or sum(int(s.get("lifetime_budget") or 0) for s in sets) / 100
-        toplam_butce += butce
+        harcama_once = harcama
         if c is ana and sets:
             baslangic = dt.datetime.fromisoformat(re.sub(r"([+-]\d\d)(\d\d)$", r"\1:\2", sets[0]["start_time"]))
             yas = (dt.datetime.now(dt.timezone.utc) - baslangic).days
@@ -179,12 +179,15 @@ def rapor_verisi():
             reklamlar.append({"ad": reklam_adi(a["name"]), "yer": yer, "durum": durum_kodu(a["effective_status"]),
                               "ziyaret": int(r.get("inline_link_clicks", 0)), "sonuc": sonuc, "harcama": sp,
                               "_puan": ld * 3 + k * 5 + z * 0.1})
+        # durdurulmuş kampanyanın kalan bütçesi harcanmayacak: yalnız harcananı say
+        toplam_butce += butce if c["effective_status"] == "ACTIVE" else (harcama - harcama_once)
         if c is ana:
             dun_ziyaret += act(dun, ("landing_page_view",))
             otomatik_duraklat(by_ad, ads, yas)
         else:
             dun_lead += act(dun, ("lead",))
-        if c["effective_status"] != "ACTIVE" and bitis and bitis > simdi:
+        # 15 Aralık: anında form Mustafa'nın isteğiyle kapalı, uyarma
+        if c is ana and c["effective_status"] != "ACTIVE" and bitis and bitis > simdi:
             gerekenler.append(f"<b>{rapor_html.e(yer_ana)}</b> kampanyası şu an yayında değil. "
                               "Bilerek durdurulmadıysa haber verin.")
 
