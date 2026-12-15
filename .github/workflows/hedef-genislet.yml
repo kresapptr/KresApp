@@ -1,4 +1,4 @@
-name: Hedefleme: özel ve devlet okul öncesi yöneticileri
+name: "Hedefleme: özel ve devlet okul öncesi yöneticileri"
 on:
   workflow_dispatch:
     inputs:
