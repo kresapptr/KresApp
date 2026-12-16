@@ -275,6 +275,44 @@
   ]
  },
  {
+  "id": "1217-post-15",
+  "zaman": "2026-12-17T10:00",
+  "tur": "POST",
+  "medya": [
+   "instagram/post-15/kresapp-post15-1.jpg",
+   "instagram/post-15/kresapp-post15-2.jpg",
+   "instagram/post-15/kresapp-post15-3.jpg",
+   "instagram/post-15/kresapp-post15-4.jpg"
+  ],
+  "metin": "\"Bugün yedi mi, uyudu mu?\" sorusu artık telefonla sorulmuyor.\n\nÖğretmen gün içinde işaretler, veli bildirimi anında alır:\n\nYemek: menü, alerji, porsiyon\nUyku: başlangıç, bitiş, süre\nSağlık: ateş, ilaç, ruh hali\nGelişim: boy ve kilo grafikleri, notlar\n\nGün sonunda telefon trafiği biter, öğretmen sınıfına, veli işine odaklanır.\n\nKurumlar için 14 gün ücretsiz, kredi kartı gerekmez. Link profilde.\n\n#anaokulu #kreş #anaokuluvekreş #günlüktakip #okulöncesi #kresapp"
+ },
+ {
+  "id": "1217-story-gorsel",
+  "zaman": "2026-12-17T12:30",
+  "tur": "STORY",
+  "medya": [
+   "instagram/story/kresapp-story-1217.jpg"
+  ]
+ },
+ {
+  "id": "1217-reel-geciskayitlari",
+  "zaman": "2026-12-17T19:00",
+  "tur": "REEL",
+  "medya": [
+   "instagram/reel-13/kresapp-reel-13.mp4"
+  ],
+  "kapak": "instagram/reel-13/kresapp-reel-13-kapak.jpg",
+  "metin": "Kim, ne zaman, hangi kapıdan geçti?\n\nVeli kartını okutur; giriş ve çıkış saati, kapı ve yöntem panele düşer. Geç gelenler ayrıca görünür, kayıtlar Excel'e aktarılır. Yoklama defteri tutmanız gerekmez.\n\nKurumlar için 14 gün ücretsiz, kredi kartı gerekmez. Link profilde.\n\n#anaokulu #kreş #anaokuluvekreş #yoklama #kartlıgeçiş #okulöncesi #kresapp"
+ },
+ {
+  "id": "1217-story-video",
+  "zaman": "2026-12-17T19:15",
+  "tur": "STORY",
+  "medya": [
+   "instagram/reel-13/kresapp-reel-13.mp4"
+  ]
+ },
+ {
   "id": "0105-reklam-06",
   "zaman": "2027-01-05T19:00",
   "tur": "REEL",

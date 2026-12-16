@@ -1,0 +1,77 @@
+{
+ "konu": "Geçiş kayıtları",
+ "scenes": [
+  {
+   "dur": 4.6,
+   "kick": "Yönetici sorusu",
+   "h1": "Kim, ne zaman, <span class='o'>hangi kapıdan?</span>",
+   "lead": "Yoklama defterini karıştırmadan yanıtlayın.",
+   "leadTop": 570,
+   "imgs": [
+    {
+     "src": "terminal-odak-sabah.png",
+     "cls": "mon",
+     "left": 60,
+     "top": 920,
+     "width": 960,
+     "rot": -2,
+     "zoom": 1.04
+    }
+   ]
+  },
+  {
+   "dur": 5.0,
+   "kick": "Geçiş kayıtları",
+   "h1": "Her geçiş <span>saatiyle kayıtta.</span>",
+   "lead": "Veli kartını okutur; giriş ve çıkış saati, kapı ve yöntem panele düşer.",
+   "leadTop": 570,
+   "imgs": [
+    {
+     "src": "s-gecis.png",
+     "cls": "mon",
+     "left": 60,
+     "top": 920,
+     "width": 960,
+     "rot": 2,
+     "zoom": 1.04
+    }
+   ],
+   "chips": [
+    {
+     "text": "Geç gelenler de görünür",
+     "left": 120,
+     "top": 1640,
+     "rot": -2,
+     "color": "var(--orange)"
+    }
+   ]
+  },
+  {
+   "dur": 4.8,
+   "kick": "Gün boyu",
+   "h1": "Liste <span class='g'>canlı akar.</span>",
+   "lead": "Bugün kaç geçiş oldu, son gelen kim; ekranda.",
+   "leadTop": 480,
+   "imgs": [
+    {
+     "src": "s-pano.png",
+     "cls": "mon",
+     "left": 60,
+     "top": 860,
+     "width": 960,
+     "rot": -2,
+     "zoom": 1.04
+    }
+   ]
+  }
+ ],
+ "ctaTitle": "Yoklama <span>kendiliğinden tutulsun.</span>",
+ "mods": [
+  "Yoklama",
+  "Kartlı geçiş",
+  "Geçiş kayıtları",
+  "Excel'e aktarım",
+  "Bildirim"
+ ],
+ "ctaDur": 5.6
+}
