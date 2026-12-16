@@ -168,6 +168,18 @@ def rapor(v):
         icerik = _bos("Son 24 saatte formu dolduran olmadı.")
     g += _bolum("Formu dolduranlar", icerik, "Son 24 saat. Aramak için numaraya dokunun.")
 
+    yf = v.get("yarim_formlar")
+    if yf is not None:
+        if yf:
+            satir = [[f'<div style="font-weight:600">{e(k["ad"])}</div><div style="font-size:12px;color:{MUTED}">{e(k["kurum"])}</div>',
+                      (f'<a href="tel:{e(k["tel"])}" style="color:{BLUE};text-decoration:none;white-space:nowrap">{e(k["tel"])}</a>'
+                       if k["tel"] else "-"),
+                      e(k["adim"]), e(k["zaman"])] for k in yf]
+            icerik = _tablo(["Kişi", "Telefon", "Nerede kaldı", "Saat"], satir, sag=(3,))
+        else:
+            icerik = _bos("Son 24 saatte kres.app/basla formuna yazan olmadı.")
+        g += _bolum("Formu yarıda bırakanlar", icerik, "kres.app/basla, son 24 saat. Göndermeden çıkanlar dahil.")
+
     ig = v["instagram"]
     g += _bolum("Instagram paylaşımları", _liste(ig, "#c13584") if ig else _bos("Son 24 saatte paylaşım bilgisi gelmedi."))
 

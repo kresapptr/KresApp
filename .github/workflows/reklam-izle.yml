@@ -25,6 +25,7 @@ jobs:
         env:
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          LEAD_EXPORT_TOKEN: ${{ secrets.LEAD_EXPORT_TOKEN }}
           DENEME: ${{ github.event_name == 'workflow_dispatch' && inputs.deneme || '0' }}
       - uses: actions/upload-artifact@v4
         if: always()

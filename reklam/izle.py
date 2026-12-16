@@ -104,6 +104,45 @@ def form_kisileri():
     return out
 
 
+ADIMLAR = {"typing": "yazdı, göndermedi", "submit": "butona bastı", "otp_failed": "SMS gitmedi",
+           "otp_sent": "SMS gitti, kod girilmedi", "completed": "kayıt tamamlandı"}
+
+
+def yarim_formlar():
+    """kres.app/basla formuna yazılanlar (son 24 saat). Anahtar yoksa ya da sunucuda uç yoksa None.
+    Kişisel veri yalnızca e-postaya gider, günlüğe yazılmaz."""
+    import json, urllib.request
+    tok = os.environ.get("LEAD_EXPORT_TOKEN", "").strip()
+    if not tok:
+        return None
+    req = urllib.request.Request("https://kres.app/api/onboarding/partial-leads?hours=24",
+                                 headers={"X-Lead-Export-Token": tok, "User-Agent": "kresapp-rapor"})
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            items = json.load(r).get("items", [])
+    except Exception:
+        say("Yarım kalan form kayıtları okunamadı (sunucu henüz hazır olmayabilir).")
+        return None
+    out = []
+    for it in items:
+        if not (it.get("phone") or it.get("full_name") or it.get("organization_name")):
+            continue
+        try:
+            t = dt.datetime.fromisoformat(str(it.get("updated_at", "")).replace("Z", "+00:00")).astimezone(TR)
+            zaman = f"{t:%H:%M}" if t.date() == dt.datetime.now(TR).date() else f"dün {t:%H:%M}"
+        except ValueError:
+            zaman = ""
+        adim = ADIMLAR.get(it.get("stage"), it.get("stage") or "")
+        if it.get("stage") == "otp_failed" and it.get("otp_error"):
+            adim += f" ({it['otp_error']})"
+        if it.get("in_app_browser"):
+            adim += f" · {it['in_app_browser']} tarayıcısı"
+        out.append({"ad": it.get("full_name") or "?", "kurum": it.get("organization_name") or "",
+                    "tel": it.get("phone") or "", "adim": adim, "stage": it.get("stage"), "zaman": zaman})
+    say(f"Yarım kalan form kayıtları: {len(out)}")
+    return out
+
+
 def site_kayitlari(baslangic):
     n = 0
     for row in get(f"{PIXEL}/stats", aggregation="event", start_time=int(baslangic.timestamp()),
@@ -205,6 +244,10 @@ def rapor_verisi():
         uyarilar.append({"baslik": "Formu dolduranlar okunamadı", "ayrinti": rapor_html.e(str(e)[:140])})
     if kisiler:
         gerekenler.insert(0, f"Formu dolduran <b>{len(kisiler)} kişiyi</b> arayın (telefonları aşağıda).")
+    yarim = yarim_formlar()
+    aranacak = [y for y in (yarim or []) if y["tel"] and y["stage"] != "completed"]
+    if aranacak:
+        gerekenler.insert(0, f"Formu yarıda bırakan <b>{len(aranacak)} kişiyi</b> arayın (telefonları aşağıda).")
 
     if ziyaret >= 50 and kayit == 0:
         uyarilar.append({"baslik": f"{sayi(ziyaret)} site ziyaretine rağmen hiç deneme kaydı yok",
@@ -285,7 +328,7 @@ def rapor_verisi():
         "ust": "Günlük rapor", "baslik": "Reklamlar ve paylaşımlar",
         "onbaslik": " ".join(ozet)[:140],
         "ozet": ozet, "gerekenler": gerekenler, "kpi": kpi, "reklamlar": reklamlar,
-        "form_kisiler": kisiler, "instagram": ig, "degisiklikler": degisiklik, "uyarilar": uyarilar,
+        "form_kisiler": kisiler, "yarim_formlar": yarim, "instagram": ig, "degisiklikler": degisiklik, "uyarilar": uyarilar,
         "_konu": f"{tl(dun_harcama)} harcama, {sayi(dun_ziyaret)} ziyaret, {sayi(dun_lead)} form",
     }
 
@@ -296,6 +339,9 @@ def duz_metin(v):
         s += ["Sizden gerekenler:"] + [" - " + re.sub("<[^>]+>", "", x) for x in v["gerekenler"]] + [""]
     s += [f"{k['etiket']}: {k['deger']} ({k['alt']})" for k in v["kpi"]] + [""]
     s += [f"{k['ad']} | {k['tel']} | {k['kurum']} | {k['zaman']}" for k in v["form_kisiler"]]
+    if v.get("yarim_formlar"):
+        s += ["", "Formu yarıda bırakanlar:"]
+        s += [f"{k['ad']} | {k['tel']} | {k['kurum']} | {k['adim']} | {k['zaman']}" for k in v["yarim_formlar"]]
     return "\n".join(s)
 
 
