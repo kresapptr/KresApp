@@ -1,0 +1,13 @@
+name: Reklamları durdur
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  durdur:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 reklam/durdur.py
+        env:
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
