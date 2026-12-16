@@ -35,27 +35,57 @@ for q in ["Kreş", "Anaokulu", "Erken çocukluk eğitimi", "Montessori eğitimi"
             ilgi[r["id"]] = r["name"]
 print("İLGİ:", list(ilgi.values()))
 
-unvan = {}
-for q in UNVAN_ARA:
-    for r in ara(type="adworkposition", q=q, limit=10):
-        ad = r.get("name", "")
-        isaret = any(k in ad.lower() for k in KARAR) and "öğretmen" not in ad.lower() and "teacher" not in ad.lower()
-        print(f"unvan:{q} | {r.get('id')} | {ad} | {r.get('audience_size_upper_bound','')} | {'SEÇ' if isaret else '-'}")
-        if isaret:
-            unvan[r["id"]] = ad
-print("\nSEÇİLEN UNVANLAR:", list(unvan.values()))
-
+# Arama sonuçlarından elle seçildi (16 Aralık): sahip, kurucu, genel müdür, okul / anaokulu müdürü.
+UNVAN = {
+    "148545535161973": "Genel Müdür", "102030369875723": "Şirket Sahibi - (Genel Müdür)",
+    "140504132646838": "işletme müdürü", "149571285058030": "Genel Müdür Yardımcısı",
+    "678699565558418": "ŞİRKET SAHİBİ,KURUCU", "197853656906759": "Kurucusu-Sahibi",
+    "187253447972831": "şirket sahibi-yönetici", "1469590693279116": "İşletme Sahibi - İşveren",
+    "138050029568986": "Owner and Founder", "125701090809960": "Founder/Manager",
+    "137375286297831": "Founder & Principal", "110722838955052": "Owner", "120048014707803": "Owner-operator",
+    "109288035760640": "Business Owner", "1559104057693301": "Preschool Director",
+    "106622896044549": "Vice-principal", "621597494652947": "Assistant Principal",
+    "1637754126444386": "K-12 School Principal", "1562586333979670": "Elementary School Principal",
+}
 taban = {"geo_locations": {"countries": ["TR"], "location_types": ["home", "recent"]}, "age_min": 28, "age_max": 62,
+         "publisher_platforms": ["instagram"], "instagram_positions": ["stream", "story", "reels", "profile_feed"],
          "targeting_automation": {"advantage_audience": 0}}
 I = {"interests": [{"id": k, "name": v} for k, v in ilgi.items()]}
-U = {"work_positions": [{"id": k, "name": v} for k, v in unvan.items()]}
-E = {"industries": [{"id": "6012", "name": "Education and Libraries"}]}
-YON = ("Business page admins", "Instagram Business Profile Admins")
-B = {"behaviors": [{"id": r["id"], "name": r["name"]} for r in ara(type="adTargetingCategory", **{"class": "behaviors"}, locale="en_US", limit=500)
-                   if r.get("name") in YON]}
-print("DAVRANIŞ:", [b["name"] for b in B["behaviors"]])
-for ad, fs in [("A: ilgi VE karar verici unvan", [I, U]),
-               ("B: ilgi VE unvan VE eğitim sektörü", [I, U, E]),
-               ("C: ilgi VE işletme sayfası/IG işletme yöneticisi", [I, B]),
-               ("D: ilgi VE (unvan YA DA sayfa yöneticisi)", [I, {**U, **B}])]:
-    print(f"{ad}: {tahmin({**taban, 'flexible_spec': fs})}")
+U = {"work_positions": [{"id": k, "name": v} for k, v in UNVAN.items()]}
+HEDEF = {**taban, "flexible_spec": [I, U]}
+print("Hedef: (anaokulu/kreş ilgi alanı) VE (sahip/kurucu/müdür unvanı), 28-62 yaş, Türkiye, Instagram")
+print("Tahmini kitle:", tahmin(HEDEF))
+
+# ---- Kurulum: yalnızca KURU=0 ile. Her şey DURAKLATILMIŞ kurulur, harcama olmaz.
+import datetime as dt
+from meta import post, get_all
+KURU = os.environ.get("KURU", "1") == "1"
+AD = "KresApp | Karar vericiler | /basla (API)"
+BUTCE = int(os.environ.get("BUTCE_TL", "3000"))
+BITIS = os.environ.get("BITIS", "2027-01-10T23:59:00+0300")
+KAYNAK = ["F2-video-sunucu-2", "E3-video-sunucu", "J-video-servis"]
+
+mevcut = [c for c in get_all(f"{AD_ACCOUNT}/campaigns", fields="id,name,effective_status", limit=100) if c["name"] == AD]
+reklamlar = get_all(f"{AD_ACCOUNT}/ads", fields="id,name,creative{id},effective_status", limit=300)
+kreatif = {}
+for k in KAYNAK:
+    aday = [a for a in reklamlar if a["name"].split(" |")[0].strip() == k and "basla" in a["name"]]
+    if aday:
+        kreatif[k] = aday[0]["creative"]["id"]
+print("Kreatifler:", {k: ("var" if v else "yok") for k, v in kreatif.items()}, "| eksik:", [k for k in KAYNAK if k not in kreatif])
+print("Mevcut kampanya:", [(c["id"], c["effective_status"]) for c in mevcut] or "yok")
+
+if KURU:
+    print("KURU: kurulum yapılmadı")
+elif mevcut:
+    print("Kampanya zaten var, yeniden kurulmadı")
+else:
+    camp = post(f"{AD_ACCOUNT}/campaigns", name=AD, objective="OUTCOME_TRAFFIC", special_ad_categories=[],
+                status="PAUSED", buying_type="AUCTION", lifetime_budget=BUTCE * 100,
+                bid_strategy="LOWEST_COST_WITHOUT_CAP")["id"]
+    adset = post(f"{AD_ACCOUNT}/adsets", name="Anaokulu ve kreş karar vericileri | TR 28-62 | IG", campaign_id=camp,
+                 billing_event="IMPRESSIONS", optimization_goal="LANDING_PAGE_VIEWS", destination_type="WEBSITE",
+                 targeting=HEDEF, status="PAUSED", end_time=BITIS)["id"]
+    for k, cid in kreatif.items():
+        post(f"{AD_ACCOUNT}/ads", name=f"{k} | karar", adset_id=adset, creative={"creative_id": cid}, status="PAUSED")
+    print(f"KURULDU (DURAKLATILMIŞ): kampanya {camp}, set {adset}, {len(kreatif)} reklam, bütçe {BUTCE} TL, bitiş {BITIS}")

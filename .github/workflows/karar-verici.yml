@@ -1,6 +1,13 @@
 name: Karar verici hedefleme (salt okuma)
 on:
   workflow_dispatch:
+    inputs:
+      kuru:
+        description: "1 = yalnızca göster, 0 = DURAKLATILMIŞ kur"
+        default: "1"
+      butce:
+        description: "Toplam bütçe TL"
+        default: "3000"
   push:
     branches: [main]
     paths: ["reklam/karar_verici.py", ".github/workflows/karar-verici.yml"]
@@ -14,3 +21,5 @@ jobs:
       - run: python3 reklam/karar_verici.py
         env:
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          KURU: ${{ github.event.inputs.kuru || '1' }}
+          BUTCE_TL: ${{ github.event.inputs.butce || '3000' }}
