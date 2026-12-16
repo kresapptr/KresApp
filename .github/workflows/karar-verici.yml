@@ -1,0 +1,16 @@
+name: Karar verici hedefleme (salt okuma)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["reklam/karar_verici.py", ".github/workflows/karar-verici.yml"]
+permissions:
+  contents: read
+jobs:
+  kur:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 reklam/karar_verici.py
+        env:
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
