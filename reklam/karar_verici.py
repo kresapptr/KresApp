@@ -66,10 +66,12 @@ BITIS = os.environ.get("BITIS", "2027-01-10T23:59:00+0300")
 KAYNAK = ["F2-video-sunucu-2", "E3-video-sunucu", "J-video-servis"]
 
 mevcut = [c for c in get_all(f"{AD_ACCOUNT}/campaigns", fields="id,name,effective_status", limit=100) if c["name"] == AD]
-reklamlar = get_all(f"{AD_ACCOUNT}/ads", fields="id,name,creative{id},effective_status", limit=300)
+reklamlar = get_all(f"{AD_ACCOUNT}/ads", fields="id,name,creative,effective_status", limit=300)
+print("Reklam adları:", sorted({a["name"] for a in reklamlar}))
 kreatif = {}
 for k in KAYNAK:
-    aday = [a for a in reklamlar if a["name"].split(" |")[0].strip() == k and "basla" in a["name"]]
+    aday = [a for a in reklamlar if a["name"].split("|")[0].strip() == k]
+    aday.sort(key=lambda a: ("basla" not in a["name"], "form" in a["name"], "sayfa" in a["name"]))
     if aday:
         kreatif[k] = aday[0]["creative"]["id"]
 print("Kreatifler:", {k: ("var" if v else "yok") for k, v in kreatif.items()}, "| eksik:", [k for k in KAYNAK if k not in kreatif])
