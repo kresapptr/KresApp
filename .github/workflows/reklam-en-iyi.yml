@@ -1,0 +1,16 @@
+name: Reklam kreatif karşılaştırma (salt okuma)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["reklam/en_iyi.py", ".github/workflows/reklam-en-iyi.yml"]
+permissions:
+  contents: read
+jobs:
+  en-iyi:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 reklam/en_iyi.py
+        env:
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
