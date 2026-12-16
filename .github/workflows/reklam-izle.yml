@@ -27,12 +27,6 @@ jobs:
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           LEAD_EXPORT_TOKEN: ${{ secrets.LEAD_EXPORT_TOKEN }}
           DENEME: ${{ github.event_name == 'workflow_dispatch' && inputs.deneme || '0' }}
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: rapor
-          path: /tmp/rapor.html
-          if-no-files-found: ignore
       - name: Hata e-postası
         if: failure()
         run: python3 reklam/hata_bildir.py
