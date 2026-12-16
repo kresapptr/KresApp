@@ -81,6 +81,15 @@ if KURU:
     print("KURU: kurulum yapılmadı")
 elif mevcut:
     print("Kampanya zaten var, yeniden kurulmadı")
+    if os.environ.get("AKTIFLESTIR") == "1":
+        c = mevcut[0]["id"]
+        for a in get_all(f"{c}/ads", fields="id,name"):
+            post(a["id"], status="ACTIVE")
+        for s_ in get_all(f"{c}/adsets", fields="id"):
+            post(s_["id"], status="ACTIVE")
+        post(c, status="ACTIVE")
+        print("YAYINA ALINDI:", [(x["name"], x["effective_status"]) for x in
+                                get_all(f"{c}/ads", fields="name,effective_status")])
 else:
     camp = post(f"{AD_ACCOUNT}/campaigns", name=AD, objective="OUTCOME_TRAFFIC", special_ad_categories=[],
                 status="PAUSED", buying_type="AUCTION", lifetime_budget=BUTCE * 100,

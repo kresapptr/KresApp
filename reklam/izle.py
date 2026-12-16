@@ -17,6 +17,7 @@ GONDERIM = dt.time(9, 0)
 MIN_DAYS, MIN_IMPR, MIN_CTR = 3, 1500, 0.5   # otomatik duraklatma kuralı
 TOKEN_WARN_DAYS = 7
 FORM_CAMP = "KresApp | Anında form | Aralık 26 (API)"
+KARAR_CAMP = "KresApp | Karar vericiler | /basla (API)"
 FORM_ID = "1176089431737259"
 FORM_PAGE = "1506468325882247"
 PIXEL = "1673143057494621"
@@ -177,12 +178,12 @@ def rapor_verisi():
     if j:
         gerekenler.append(rapor_html.e(j))
 
-    ana, form = kampanya(CAMPAIGN_NAME), kampanya(FORM_CAMP)
+    ana, form, karar = kampanya(CAMPAIGN_NAME), kampanya(FORM_CAMP), kampanya(KARAR_CAMP)
     reklamlar, toplam_butce, harcama, dun_harcama = [], 0.0, 0.0, 0.0
     ziyaret = dun_ziyaret = tik = kayit_reklam = lead = dun_lead = 0
     bitis, baslangic, yas = None, None, 0
 
-    for c, yer_ana in ((ana, "Site reklamı"), (form, "Anında form")):
+    for c, yer_ana in ((karar, "Karar vericiler"), (ana, "Site reklamı"), (form, "Anında form")):
         if not c:
             continue
         sets = get_all(f"{c['id']}/adsets", fields="id,name,start_time,end_time,effective_status,lifetime_budget")
@@ -220,13 +221,15 @@ def rapor_verisi():
                               "_puan": ld * 3 + k * 5 + z * 0.1})
         # durdurulmuş kampanyanın kalan bütçesi harcanmayacak: yalnız harcananı say
         toplam_butce += butce if c["effective_status"] == "ACTIVE" else (harcama - harcama_once)
-        if c is ana:
+        if c is not form:
             dun_ziyaret += act(dun, ("landing_page_view",))
+        if c is ana:
             otomatik_duraklat(by_ad, ads, yas)
         else:
             dun_lead += act(dun, ("lead",))
         # 15 Aralık: anında form Mustafa'nın isteğiyle kapalı, uyarma
-        if c is ana and c["effective_status"] != "ACTIVE" and bitis and bitis > simdi:
+        # 16 Aralık: eski site kampanyası bilerek kapalı; yayında olması gereken karar vericiler kampanyası
+        if c is karar and c["effective_status"] != "ACTIVE" and bitis and bitis > simdi:
             gerekenler.append(f"<b>{rapor_html.e(yer_ana)}</b> kampanyası şu an yayında değil. "
                               "Bilerek durdurulmadıysa haber verin.")
 
