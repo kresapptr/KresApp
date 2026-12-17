@@ -8,6 +8,9 @@ on:
       butce:
         description: "Toplam bütçe TL"
         default: "3000"
+      yalniz_yasayan:
+        description: "1 = konumu yalnızca Türkiye'de yaşayanlar yap"
+        default: "0"
       aktiflestir:
         description: "1 = kurulu kampanyayı yayına al (kuru=0 ile)"
         default: "0"
@@ -26,4 +29,5 @@ jobs:
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
           KURU: ${{ github.event.inputs.kuru || '1' }}
           BUTCE_TL: ${{ github.event.inputs.butce || '3000' }}
+          YALNIZ_YASAYAN: ${{ github.event.inputs.yalniz_yasayan || '0' }}
           AKTIFLESTIR: ${{ github.event.inputs.aktiflestir || '0' }}

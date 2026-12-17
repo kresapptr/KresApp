@@ -100,3 +100,19 @@ else:
     for k, cid in kreatif.items():
         post(f"{AD_ACCOUNT}/ads", name=f"{k} | karar", adset_id=adset, creative={"creative_id": cid}, status="PAUSED")
     print(f"KURULDU (DURAKLATILMIŞ): kampanya {camp}, set {adset}, {len(kreatif)} reklam, bütçe {BUTCE} TL, bitiş {BITIS}")
+
+# Konum: il kırılımı (toplu, kişisel veri yok) ve isteğe bağlı yalnızca "Türkiye'de yaşayanlar"
+if mevcut:
+    c = mevcut[0]["id"]
+    il = get(f"{c}/insights", date_preset="maximum", breakdowns="region", fields="impressions,inline_link_clicks").get("data", [])
+    print("İl kırılımı (gösterim, tık):", sorted([(r.get("region"), int(r.get("impressions", 0)), int(r.get("inline_link_clicks", 0))) for r in il], key=lambda x: -x[1]))
+    if os.environ.get("YALNIZ_YASAYAN") == "1":
+        for s_ in get_all(f"{c}/adsets", fields="id,targeting"):
+            t = s_["targeting"]
+            t["geo_locations"] = {"countries": ["TR"], "location_types": ["home"]}
+            try:
+                post(s_["id"], targeting=t)
+                print("Konum güncellendi: yalnızca Türkiye'de yaşayanlar")
+            except Exception as e:
+                print("Konum güncellenemedi:", str(e)[:200])
+        print("Yeni konum:", [s_["targeting"].get("geo_locations") for s_ in get_all(f"{c}/adsets", fields="targeting")])
