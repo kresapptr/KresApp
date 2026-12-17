@@ -37,3 +37,8 @@ try:
         if any(k != "PageView" for k in evs): print("gün", row.get("start_time"), evs)
 except Exception as e: print("HATA", e)
 print("pixel:", json.dumps(get(PIXEL, fields="name,last_fired_time,is_unavailable,data_use_setting,automatic_matching_fields,first_party_cookie_status"), ensure_ascii=False))
+try:
+    r = get(f"{PIXEL}/stats", aggregation="event", start_time=now - 2 * 86400, end_time=now)
+    for row in r.get("data", []):
+        print("saat", row.get("start_time"), {d["value"]: d["count"] for d in row.get("data", [])})
+except Exception as e: print("HATA", e)
