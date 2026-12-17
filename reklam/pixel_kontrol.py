@@ -11,6 +11,14 @@ for m in sorted(set(re.findall(r'(script\.js\?v=[\w.]+|i18n\.js\?v=[\w.]+)', htm
 sv = re.search(r'script\.js\?v=[\w.]+', html)
 js = fetch("https://kres.app/" + (sv.group(0) if sv else "script.js"))
 print("script.js: CompleteRegistration çağrısı", "CompleteRegistration" in js, "| create-demo", "create-demo" in js)
+try:
+    b = fetch("https://kres.app/basla/")
+    bv = re.search(r'basla\.js\?v=[\w.]+', b)
+    print("basla: sayfa", len(b), "bayt | js", bv.group(0) if bv else None)
+    bj = fetch("https://kres.app/basla/" + (bv.group(0) if bv else "basla.js"))
+    print("basla.js:", len(bj), "bayt | partial-lead", "partial-lead" in bj, "| FormStart", "FormStart" in bj)
+except Exception as e:
+    print("basla HATA", str(e)[:200])
 now = int(time.time())
 for agg in ("event", "url_by_rule", "browser_type", "device_type"):
     try:
