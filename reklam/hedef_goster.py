@@ -4,7 +4,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import izle
 from meta import get_all
 
-for ad in (izle.CAMPAIGN_NAME, izle.FORM_CAMP):
+for ad in (izle.KARAR_CAMP, izle.CAMPAIGN_NAME, izle.FORM_CAMP):
     c = izle.kampanya(ad)
     print(f"\n==== {ad}")
     for s in get_all(f"{c['id']}/adsets", fields="name,effective_status,targeting"):
@@ -22,6 +22,12 @@ for ad in (izle.CAMPAIGN_NAME, izle.FORM_CAMP):
             if t.get(k):
                 print(f"  {k}:", [x.get("name") for x in t[k]])
         print("  advantage audience:", (t.get("targeting_automation") or {}).get("advantage_audience"))
+
+from meta import get as _get
+_k = izle.kampanya(izle.KARAR_CAMP)
+if _k:
+    print("\nKarar vericiler ülke kırılımı:", [(r.get("country"), r.get("impressions")) for r in
+          _get(f"{_k['id']}/insights", date_preset="maximum", breakdowns="country", fields="impressions").get("data", [])])
 
 # Kimlere ulaştı: toplu kırılım (kişisel veri yok). Daraltma 14 Aralık'ta yapıldı.
 from meta import get
