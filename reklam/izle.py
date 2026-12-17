@@ -234,6 +234,21 @@ def rapor_verisi():
                               "Bilerek durdurulmadıysa haber verin.")
 
     reklamlar.sort(key=lambda r: -r["harcama"])
+
+    # İl dağılımı (Meta'nın konum tahmini; IP kaydı tutulmaz). Yalnız toplu sayılar.
+    iller = []
+    if karar:
+        try:
+            satirlar = get_all(f"{karar['id']}/insights", date_preset="maximum", breakdowns="region",
+                               fields="impressions,inline_link_clicks", limit=200)
+            for r in satirlar:
+                g = int(r.get("impressions", 0))
+                if g:
+                    iller.append({"il": (r.get("region") or "Bilinmiyor").replace(" Province", ""),
+                                  "gosterim": g, "tik": int(r.get("inline_link_clicks", 0))})
+            iller.sort(key=lambda x: (-x["gosterim"], x["il"]))
+        except Exception as e:
+            uyarilar.append({"baslik": "İl dağılımı okunamadı", "ayrinti": rapor_html.e(str(e)[:140])})
     try:
         site = site_kayitlari(baslangic or dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=30))
     except Exception:
@@ -331,7 +346,7 @@ def rapor_verisi():
         "ust": "Günlük rapor", "baslik": "Reklamlar ve paylaşımlar",
         "onbaslik": " ".join(ozet)[:140],
         "ozet": ozet, "gerekenler": gerekenler, "kpi": kpi, "reklamlar": reklamlar,
-        "form_kisiler": kisiler, "yarim_formlar": yarim, "instagram": ig, "degisiklikler": degisiklik, "uyarilar": uyarilar,
+        "form_kisiler": kisiler, "yarim_formlar": yarim, "iller": iller, "instagram": ig, "degisiklikler": degisiklik, "uyarilar": uyarilar,
         "_konu": f"{tl(dun_harcama)} harcama, {sayi(dun_ziyaret)} ziyaret, {sayi(dun_lead)} form",
     }
 
@@ -342,6 +357,9 @@ def duz_metin(v):
         s += ["Sizden gerekenler:"] + [" - " + re.sub("<[^>]+>", "", x) for x in v["gerekenler"]] + [""]
     s += [f"{k['etiket']}: {k['deger']} ({k['alt']})" for k in v["kpi"]] + [""]
     s += [f"{k['ad']} | {k['tel']} | {k['kurum']} | {k['zaman']}" for k in v["form_kisiler"]]
+    if v.get("iller"):
+        s += ["", "İllere göre (karar vericiler kampanyası, başından beri):"]
+        s += [f"{k['il']}: {k['gosterim']} gösterim, {k['tik']} tıklama" for k in v["iller"][:10]]
     if v.get("yarim_formlar"):
         s += ["", "Formu yarıda bırakanlar:"]
         s += [f"{k['ad']} | {k['tel']} | {k['kurum']} | {k['adim']} | {k['zaman']}" for k in v["yarim_formlar"]]

@@ -159,6 +159,16 @@ def rapor(v):
         g += _bolum("Reklamlar", _tablo(["Reklam", "Sonuç", "Harcama"], satir, sag=(1, 2)),
                     "Kampanya başından bu yana, en çok harcayandan aza")
 
+    il = v.get("iller") or []
+    if il:
+        ilk, kalan = il[:10], il[10:]
+        satir = [[f'<div style="font-weight:600">{e(k["il"])}</div>', sayi(k["gosterim"]), sayi(k["tik"])] for k in ilk]
+        if kalan:
+            satir.append([f'<div style="color:{MUTED}">Diğer {len(kalan)} il</div>',
+                          sayi(sum(k["gosterim"] for k in kalan)), sayi(sum(k["tik"] for k in kalan))])
+        g += _bolum("İllere göre", _tablo(["İl", "Gösterim", "Tıklama"], satir, sag=(1, 2)),
+                    "Karar vericiler kampanyası, başından beri. Meta'nın konum tahmini.")
+
     if v["form_kisiler"]:
         satir = [[f'<div style="font-weight:600">{e(k["ad"])}</div><div style="font-size:12px;color:{MUTED}">{e(k["kurum"])}</div>',
                   f'<a href="tel:{e(k["tel"])}" style="color:{BLUE};text-decoration:none;white-space:nowrap">{e(k["tel"])}</a>',
