@@ -18,8 +18,20 @@ for ad in (izle.KARAR_CAMP, izle.CAMPAIGN_NAME, izle.FORM_CAMP):
               f"lpv {a.get('landing_page_view',0)}, lead {a.get('lead',0)}, kayıt {a.get('offsite_conversion.fb_pixel_complete_registration',0)}")
     for s in get_all(f"{c['id']}/adsets", fields="name,effective_status,lifetime_budget,end_time"):
         print(f"  set: {s['name']} | {s['effective_status']} | {int(s.get('lifetime_budget') or 0)/100:.0f} | {s.get('end_time','')[:10]}")
-    for a in get_all(f"{c['id']}/ads", fields="name,effective_status"):
-        print(f"  reklam: {a['name']} | {a['effective_status']}")
+    for a in get_all(f"{c['id']}/ads", fields="name,effective_status,configured_status,ad_review_feedback,issues_info"):
+        print(f"  reklam: {a['name']} | {a['effective_status']} | {a.get('configured_status')}")
+        if a.get("ad_review_feedback"):
+            print(f"    İNCELEME: {a['ad_review_feedback']}")
+        if a.get("issues_info"):
+            print(f"    SORUN: {a['issues_info']}")
+    if c["name"] == izle.KARAR_CAMP:
+        for s in get_all(f"{c['id']}/adsets", fields="name,issues_info,learning_stage_info,targeting"):
+            print(f"  set ayrıntı: issues={s.get('issues_info')} learning={s.get('learning_stage_info')}")
+        r = (get(f"{c['id']}/insights", date_preset="today", fields="spend,impressions").get("data") or [{}])[0]
+        print(f"  bugün: {r}")
+acc = get(izle.AD_ACCOUNT, fields="account_status,disable_reason,amount_spent,spend_cap,balance,funding_source_details")
+print("\nHESAP:", {k: acc.get(k) for k in ("account_status", "disable_reason", "spend_cap", "balance")},
+      "| ödeme yöntemi:", (acc.get("funding_source_details") or {}).get("type"))
 v = izle.rapor_verisi()
 print("\nKPI:", [(k["etiket"], k["deger"], k.get("alt")) for k in v["kpi"]])
 print("Özet:", v["ozet"])
