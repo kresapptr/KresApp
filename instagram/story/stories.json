@@ -134,5 +134,14 @@
    "Öğretmen işaretler, veli telefonunda görür",
    "Öğle arası aramaları azalır"
   ]
+ },
+ {
+  "ad": "1218",
+  "baslik": "Birden çok şube, <span>tek hesap.</span>",
+  "maddeler": [
+   "Her şubenin verisi, kullanıcısı ve raporu ayrı",
+   "Müdür ve öğretmen yalnızca kendi şubesini görür",
+   "Şubeler arasında tek girişle geçersiniz"
+  ]
  }
 ]

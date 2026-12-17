@@ -1,0 +1,77 @@
+{
+ "konu": "Sınıf ekranı",
+ "scenes": [
+  {
+   "dur": 4.6,
+   "kick": "Çıkış saati",
+   "h1": "Veli kapıda. <span class='o'>Sınıfın haberi var mı?</span>",
+   "lead": "Öğretmenin kapıya bakmasına gerek kalmasın.",
+   "leadTop": 570,
+   "imgs": [
+    {
+     "src": "terminal-odak.png",
+     "cls": "mon",
+     "left": 60,
+     "top": 920,
+     "width": 960,
+     "rot": -2,
+     "zoom": 1.04
+    }
+   ]
+  },
+  {
+   "dur": 5.0,
+   "kick": "Sınıf ekranı",
+   "h1": "Anons <span>sınıfa düşer.</span>",
+   "lead": "Veli kartını okutur; çocuğun adı ve gelen kişi sınıftaki ekranda görünür.",
+   "leadTop": 480,
+   "imgs": [
+    {
+     "src": "s-anons.png",
+     "cls": "mon",
+     "left": 60,
+     "top": 880,
+     "width": 960,
+     "rot": 2,
+     "zoom": 1.04
+    }
+   ],
+   "chips": [
+    {
+     "text": "Sıradakiler de listede",
+     "left": 120,
+     "top": 1560,
+     "rot": -2,
+     "color": "var(--orange)"
+    }
+   ]
+  },
+  {
+   "dur": 4.8,
+   "kick": "Kurulum",
+   "h1": "Hangi ekran, <span class='g'>hangi sınıf?</span>",
+   "lead": "Her ekranda gösterilecek sınıfları siz seçersiniz.",
+   "leadTop": 570,
+   "imgs": [
+    {
+     "src": "s-pencere.png",
+     "cls": "mon",
+     "left": 60,
+     "top": 900,
+     "width": 960,
+     "rot": -2,
+     "zoom": 1.04
+    }
+   ]
+  }
+ ],
+ "ctaTitle": "Çıkış saati <span>sakin geçsin.</span>",
+ "mods": [
+  "Sınıf ekranı",
+  "Kartlı geçiş",
+  "Sesli anons",
+  "Okul zili",
+  "Bildirim"
+ ],
+ "ctaDur": 5.6
+}
