@@ -104,7 +104,7 @@ else:
 # Konum: il kırılımı (toplu, kişisel veri yok) ve isteğe bağlı yalnızca "Türkiye'de yaşayanlar"
 if mevcut:
     c = mevcut[0]["id"]
-    il = get(f"{c}/insights", date_preset="maximum", breakdowns="region", fields="impressions,inline_link_clicks").get("data", [])
+    il = get_all(f"{c}/insights", date_preset="maximum", breakdowns="region", fields="impressions,inline_link_clicks", limit=200)
     print("İl kırılımı (gösterim, tık):", sorted([(r.get("region"), int(r.get("impressions", 0)), int(r.get("inline_link_clicks", 0))) for r in il], key=lambda x: -x[1]))
     if os.environ.get("YALNIZ_YASAYAN") == "1":
         for s_ in get_all(f"{c}/adsets", fields="id,targeting"):
