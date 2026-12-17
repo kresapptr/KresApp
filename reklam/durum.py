@@ -6,7 +6,7 @@ import izle
 from meta import get, get_all
 
 F = "spend,impressions,reach,inline_link_clicks,actions"
-for ad in (izle.CAMPAIGN_NAME, izle.FORM_CAMP):
+for ad in (izle.KARAR_CAMP, izle.CAMPAIGN_NAME, izle.FORM_CAMP):
     c = izle.kampanya(ad)
     if not c:
         print("YOK:", ad); continue
@@ -27,3 +27,6 @@ print("Gerekenler:", v["gerekenler"])
 print("Uyarılar:", [u["baslik"] + " / " + str(u.get("ayrinti", ""))[:200] for u in v["uyarilar"]])
 print("Instagram:", [i["baslik"] for i in v["instagram"]])
 print("Form kişi sayısı (24s):", len(v["form_kisiler"]))
+y = izle.yarim_formlar()
+print("Yarım form (24s):", None if y is None else len(y), "| adımlar:",
+      None if y is None else sorted({x["stage"] for x in y}), "| telefonlu:", None if y is None else sum(1 for x in y if x["tel"]))
