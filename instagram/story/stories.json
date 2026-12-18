@@ -143,5 +143,14 @@
    "Müdür ve öğretmen yalnızca kendi şubesini görür",
    "Şubeler arasında tek girişle geçersiniz"
   ]
+ },
+ {
+  "ad": "1219",
+  "baslik": "Aidat ödenir, <span>fatura kendiliğinden gider.</span>",
+  "maddeler": [
+   "e-Arşiv fatura kendi vergi numaranızla kesilir",
+   "PDF alıcının e-postasına gönderilir",
+   "Otomatik kesim siz açana kadar kapalıdır"
+  ]
  }
 ]

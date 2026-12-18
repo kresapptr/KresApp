@@ -1,0 +1,71 @@
+{
+ "konu": "Görüntülü görüşme",
+ "scenes": [
+  {
+   "dur": 4.6,
+   "kick": "Veli soruyor",
+   "h1": "\"Kısa bir <span class='o'>görüşebilir miyiz?</span>\"",
+   "lead": "Randevu için okula gelmek ya da numara istemek gerekmez.",
+   "leadTop": 570,
+   "imgs": [
+    {
+     "src": "s-sohbet.png",
+     "left": 280,
+     "top": 860,
+     "width": 520,
+     "rot": 3
+    }
+   ]
+  },
+  {
+   "dur": 5.0,
+   "kick": "Sesli ve görüntülü",
+   "h1": "Arama <span>uygulamanın içinde.</span>",
+   "lead": "Öğretmen ve veli birebir görüşür, kişisel numara paylaşılmaz.",
+   "leadTop": 570,
+   "imgs": [
+    {
+     "src": "s-arama.png",
+     "left": 280,
+     "top": 860,
+     "width": 520,
+     "rot": -3
+    }
+   ],
+   "chips": [
+    {
+     "text": "Telefon kilitliyken de çalar",
+     "left": 540,
+     "top": 745,
+     "rot": 2,
+     "color": "var(--orange)"
+    }
+   ]
+  },
+  {
+   "dur": 4.6,
+   "kick": "Kurallar aynı",
+   "h1": "Kim yazabiliyorsa <span class='g'>o arayabilir.</span>",
+   "lead": "Veli çocuğunun öğretmenini ve kurum yönetimini arar.",
+   "leadTop": 570,
+   "imgs": [
+    {
+     "src": "s-home.png",
+     "left": 280,
+     "top": 860,
+     "width": 520,
+     "rot": 3
+    }
+   ]
+  }
+ ],
+ "ctaTitle": "Veliyle iletişim <span>tek uygulamada.</span>",
+ "mods": [
+  "Görüntülü görüşme",
+  "Sesli arama",
+  "Mesajlaşma",
+  "Sesli not",
+  "Duyuru"
+ ],
+ "ctaDur": 5.6
+}
