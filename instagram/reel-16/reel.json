@@ -1,0 +1,73 @@
+{
+ "konu": "Mesajlaşma: numara paylaşmadan",
+ "scenes": [
+  {
+   "dur": 4.6,
+   "kick": "Pazar akşamı",
+   "h1": "Öğretmenin numarası <span class='o'>kaç velide?</span>",
+   "lead": "Mesajlar kişisel telefona, mesai dışında da geliyor.",
+   "leadTop": 570,
+   "imgs": [
+    {
+     "src": "s-home.png",
+     "left": 280,
+     "top": 860,
+     "width": 520,
+     "rot": 3
+    }
+   ]
+  },
+  {
+   "dur": 5.0,
+   "kick": "Uygulama içinde",
+   "h1": "Yazışma <span>tek sohbette.</span>",
+   "lead": "Öğretmen ve veli birebir yazışır, numara paylaşılmaz.",
+   "leadTop": 570,
+   "imgs": [
+    {
+     "src": "s-sohbet.png",
+     "left": 280,
+     "top": 880,
+     "width": 520,
+     "rot": -3
+    }
+   ],
+   "chips": [
+    {
+     "text": "Fotoğraf ve sesli not",
+     "left": 560,
+     "top": 770,
+     "rot": 2,
+     "color": "var(--orange)"
+    }
+   ]
+  },
+  {
+   "dur": 4.6,
+   "kick": "Düzen sizde",
+   "h1": "Kim kime yazar, <span class='g'>roller belirler.</span>",
+   "lead": "Veli çocuğunun öğretmenlerine ve kurum yönetimine yazar.",
+   "leadTop": 570,
+   "imgs": [
+    {
+     "src": "s-panel.png",
+     "cls": "mon",
+     "left": 60,
+     "top": 920,
+     "width": 960,
+     "rot": -2,
+     "zoom": 1.04
+    }
+   ]
+  }
+ ],
+ "ctaTitle": "Veli iletişimi <span>kurumun çatısı altında.</span>",
+ "mods": [
+  "Mesajlaşma",
+  "Sesli not",
+  "Görüşme",
+  "Duyuru",
+  "Bildirim"
+ ],
+ "ctaDur": 5.6
+}

@@ -152,5 +152,14 @@
    "PDF alıcının e-postasına gönderilir",
    "Otomatik kesim siz açana kadar kapalıdır"
   ]
+ },
+ {
+  "ad": "1220",
+  "baslik": "Pazartesi sabahı <span>telefon çalmasın.</span>",
+  "maddeler": [
+   "Haftanın menüsünü pazar akşamı girin",
+   "Duyuruyu tüm velilere ya da tek sınıfa paylaşın",
+   "Etkinlik izinlerini onay formuyla toplayın"
+  ]
  }
 ]
