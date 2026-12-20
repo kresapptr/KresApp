@@ -161,5 +161,14 @@
    "Duyuruyu tüm velilere ya da tek sınıfa paylaşın",
    "Etkinlik izinlerini onay formuyla toplayın"
   ]
+ },
+ {
+  "ad": "1221",
+  "baslik": "Sınıf fotoğrafları <span>kurumun galerisinde.</span>",
+  "maddeler": [
+   "Öğretmen sınıfta çeker, uygulamadan yükler",
+   "Fotoğraf yalnızca izinli velilere ulaşır",
+   "Kareler şifreli saklanır, gruplarda dağılmaz"
+  ]
  }
 ]

@@ -1,0 +1,71 @@
+{
+ "konu": "Gün raporu",
+ "scenes": [
+  {
+   "dur": 4.6,
+   "kick": "Her akşam aynı soru",
+   "h1": "Bugün ne yedi, <span class='o'>uyudu mu?</span>",
+   "lead": "Veliler tek tek yazıyor, öğretmen tek tek yanıtlıyor.",
+   "leadTop": 570,
+   "imgs": [
+    {
+     "src": "s-sohbet.png",
+     "left": 280,
+     "top": 860,
+     "width": 520,
+     "rot": 3
+    }
+   ]
+  },
+  {
+   "dur": 5.0,
+   "kick": "Gün raporu",
+   "h1": "Günün özeti <span>tek ekranda.</span>",
+   "lead": "Öğretmen yemeği ve uykuyu işaretler, rapor hazır olur.",
+   "leadTop": 570,
+   "imgs": [
+    {
+     "src": "s-rapor.png",
+     "left": 280,
+     "top": 880,
+     "width": 520,
+     "rot": -3
+    }
+   ],
+   "chips": [
+    {
+     "text": "Yemek ve uyku",
+     "left": 580,
+     "top": 770,
+     "rot": 2,
+     "color": "var(--orange)"
+    }
+   ]
+  },
+  {
+   "dur": 4.6,
+   "kick": "Veli tarafında",
+   "h1": "Bildirim <span class='g'>anında gelir.</span>",
+   "lead": "Veli sormadan görür, öğretmen dersine döner.",
+   "leadTop": 570,
+   "imgs": [
+    {
+     "src": "s-home.png",
+     "left": 280,
+     "top": 880,
+     "width": 520,
+     "rot": 3
+    }
+   ]
+  }
+ ],
+ "ctaTitle": "Günün özeti <span>veliye kendiliğinden gider.</span>",
+ "mods": [
+  "Gün raporu",
+  "Yemek",
+  "Uyku",
+  "Sağlık",
+  "Bildirim"
+ ],
+ "ctaDur": 5.6
+}
