@@ -1,0 +1,73 @@
+{
+ "konu": "Okul zili: çıkış saati",
+ "scenes": [
+  {
+   "dur": 4.6,
+   "kick": "Çıkış saati",
+   "h1": "Kapıda bekleyen <span class='o'>veli kuyruğu.</span>",
+   "lead": "Öğretmen kimin geldiğini kapı çalınca öğreniyor.",
+   "leadTop": 570,
+   "imgs": [
+    {
+     "src": "s-home.png",
+     "left": 280,
+     "top": 860,
+     "width": 520,
+     "rot": 3
+    }
+   ]
+  },
+  {
+   "dur": 5.0,
+   "kick": "Okul zili",
+   "h1": "Veli yoldayken <span>haber verir.</span>",
+   "lead": "Geliyorum der, öğretmen çocuğu hazırlar. Kapıda Geldim der.",
+   "leadTop": 570,
+   "imgs": [
+    {
+     "src": "s-zil.png",
+     "left": 280,
+     "top": 880,
+     "width": 520,
+     "rot": -3
+    }
+   ],
+   "chips": [
+    {
+     "text": "Tek dokunuş",
+     "left": 600,
+     "top": 770,
+     "rot": 2,
+     "color": "var(--orange)"
+    }
+   ]
+  },
+  {
+   "dur": 4.6,
+   "kick": "Sınıfta",
+   "h1": "Sınıf <span class='g'>önceden bilir.</span>",
+   "lead": "Bildirim öğretmene anında düşer, çocuk kapıda hazır olur.",
+   "leadTop": 480,
+   "imgs": [
+    {
+     "src": "s-pano.png",
+     "cls": "mon",
+     "left": 60,
+     "top": 900,
+     "width": 960,
+     "rot": -2,
+     "zoom": 1.04
+    }
+   ]
+  }
+ ],
+ "ctaTitle": "Çıkış saati <span>beklemeden geçsin.</span>",
+ "mods": [
+  "Okul zili",
+  "Bildirim",
+  "Giriş kartı",
+  "Sınıf ekranı",
+  "Mesajlaşma"
+ ],
+ "ctaDur": 5.6
+}

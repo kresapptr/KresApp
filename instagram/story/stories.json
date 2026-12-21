@@ -170,5 +170,14 @@
    "Fotoğraf yalnızca izinli velilere ulaşır",
    "Kareler şifreli saklanır, gruplarda dağılmaz"
   ]
+ },
+ {
+  "ad": "1222",
+  "baslik": "Ateş ve ilaç <span>kayıt altında.</span>",
+  "maddeler": [
+   "Öğretmen ölçümü ve ilacı uygulamaya işler",
+   "Veli bildirimi anında alır",
+   "Sağlık notları tek yerde durur"
+  ]
  }
 ]
