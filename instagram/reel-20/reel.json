@@ -1,0 +1,73 @@
+{
+ "konu": "Yeni: olay raporu",
+ "scenes": [
+  {
+   "dur": 4.6,
+   "kick": "Gün içinde",
+   "h1": "Bahçede <span class='o'>düştü.</span>",
+   "lead": "Veliye kim, ne zaman, nasıl haber verdi?",
+   "leadTop": 480,
+   "imgs": [
+    {
+     "src": "s-sohbet.png",
+     "left": 280,
+     "top": 800,
+     "width": 520,
+     "rot": 3
+    }
+   ]
+  },
+  {
+   "dur": 5.2,
+   "kick": "Yeni özellik",
+   "h1": "Olay <span>raporu.</span>",
+   "lead": "Öğretmen ne olduğunu ve yapılan müdahaleyi yazar, fotoğraf ekler.",
+   "leadTop": 480,
+   "imgs": [
+    {
+     "src": "s-olay.png",
+     "left": 280,
+     "top": 830,
+     "width": 520,
+     "rot": -3
+    }
+   ],
+   "chips": [
+    {
+     "text": "Okudum, bilgilendirildim",
+     "left": 520,
+     "top": 730,
+     "rot": 2,
+     "color": "var(--orange)"
+    }
+   ]
+  },
+  {
+   "dur": 4.6,
+   "kick": "Kurum tarafında",
+   "h1": "Kayıt <span class='g'>kurumda kalır.</span>",
+   "lead": "Velinin onayı tarihiyle saklanır, panelden görülür.",
+   "leadTop": 480,
+   "imgs": [
+    {
+     "src": "s-panel.png",
+     "cls": "mon",
+     "left": 60,
+     "top": 900,
+     "width": 960,
+     "rot": -2,
+     "zoom": 1.04
+    }
+   ]
+  }
+ ],
+ "ctaTitle": "Bilgilendirme <span>kayıt altında.</span>",
+ "mods": [
+  "Olay raporu",
+  "Veli onayı",
+  "Sağlık takibi",
+  "Mesajlaşma",
+  "Gün raporu"
+ ],
+ "ctaDur": 5.6
+}

@@ -541,6 +541,24 @@
   ]
  },
  {
+  "id": "1224-reel-olayraporu",
+  "zaman": "2026-12-24T19:00",
+  "tur": "REEL",
+  "medya": [
+   "https://raw.githubusercontent.com/kresapptr/KresApp/main/instagram/reel-20/kresapp-reel-20.mp4"
+  ],
+  "kapak": "https://raw.githubusercontent.com/kresapptr/KresApp/main/instagram/reel-20/kresapp-reel-20-kapak.jpg",
+  "metin": "Yeni özellik: olay raporu.\n\nÇocuk bahçede düştüğünde ya da ateşi çıktığında öğretmen ne olduğunu ve yapılan müdahaleyi yazar, gerekirse fotoğraf ekler. Veli raporu okur ve \"Okudum, bilgilendirildim\" ile onaylar. Anaokulu ve kreş yönetimi için bilgilendirme kayıt altında kalır.\n\nKurumlar için 14 gün ücretsiz, kredi kartı gerekmez. Link profilde.\n\n#anaokulu #kreş #anaokuluvekreş #olayraporu #velibilgilendirme #okulöncesi #kresapp"
+ },
+ {
+  "id": "1224-story-video",
+  "zaman": "2026-12-24T19:15",
+  "tur": "STORY",
+  "medya": [
+   "https://raw.githubusercontent.com/kresapptr/KresApp/main/instagram/reel-20/kresapp-reel-20.mp4"
+  ]
+ },
+ {
   "id": "0105-reklam-06",
   "zaman": "2027-01-05T19:00",
   "tur": "REEL",
