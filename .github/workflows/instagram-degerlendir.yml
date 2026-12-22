@@ -1,0 +1,16 @@
+name: Instagram etkileşim değerlendirmesi
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - instagram/yayin/degerlendir.py
+permissions:
+  contents: read
+jobs:
+  degerlendir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 instagram/yayin/degerlendir.py
+        env:
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
