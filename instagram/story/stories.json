@@ -179,5 +179,14 @@
    "Veli bildirimi anında alır",
    "Sağlık notları tek yerde durur"
   ]
+ },
+ {
+  "ad": "1223",
+  "baslik": "Yeni: servis <span>haritada canlı.</span>",
+  "maddeler": [
+   "Veli servisin konumunu anlık görür",
+   "Servis yaklaşınca bildirim gider",
+   "Şoför seferi uygulamadan başlatır"
+  ]
  }
 ]

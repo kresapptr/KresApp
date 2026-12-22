@@ -1,0 +1,73 @@
+{
+ "konu": "Yeni: canlı servis takibi",
+ "scenes": [
+  {
+   "dur": 4.6,
+   "kick": "Her sabah",
+   "h1": "Servis <span class='o'>nerede kaldı?</span>",
+   "lead": "Veli okulu arar, okul şoförü arar.",
+   "leadTop": 480,
+   "imgs": [
+    {
+     "src": "s-home.png",
+     "left": 280,
+     "top": 800,
+     "width": 520,
+     "rot": 3
+    }
+   ]
+  },
+  {
+   "dur": 5.2,
+   "kick": "Yeni özellik",
+   "h1": "Haritada <span>canlı.</span>",
+   "lead": "Veli servisin konumunu telefonundan anlık görür.",
+   "leadTop": 480,
+   "imgs": [
+    {
+     "src": "s-servis.png",
+     "left": 280,
+     "top": 800,
+     "width": 520,
+     "rot": -3
+    }
+   ],
+   "chips": [
+    {
+     "text": "Yaklaşınca bildirim",
+     "left": 560,
+     "top": 690,
+     "rot": 2,
+     "color": "var(--orange)"
+    }
+   ]
+  },
+  {
+   "dur": 4.6,
+   "kick": "Kurum tarafında",
+   "h1": "Güzergâh ve şoför <span class='g'>panelden.</span>",
+   "lead": "Şoför seferi kendi sade uygulamasından başlatır.",
+   "leadTop": 570,
+   "imgs": [
+    {
+     "src": "s-panel.png",
+     "cls": "mon",
+     "left": 60,
+     "top": 920,
+     "width": 960,
+     "rot": -2,
+     "zoom": 1.04
+    }
+   ]
+  }
+ ],
+ "ctaTitle": "Servis telefonları <span>bitsin.</span>",
+ "mods": [
+  "Canlı konum",
+  "Servis",
+  "Bildirim",
+  "Şoför uygulaması",
+  "Yoklama"
+ ],
+ "ctaDur": 5.6
+}

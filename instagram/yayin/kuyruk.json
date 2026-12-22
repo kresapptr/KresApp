@@ -503,6 +503,44 @@
   ]
  },
  {
+  "id": "1223-post-21",
+  "zaman": "2026-12-23T10:00",
+  "tur": "POST",
+  "medya": [
+   "https://raw.githubusercontent.com/kresapptr/KresApp/main/instagram/post-21/kresapp-post21-1.jpg",
+   "https://raw.githubusercontent.com/kresapptr/KresApp/main/instagram/post-21/kresapp-post21-2.jpg",
+   "https://raw.githubusercontent.com/kresapptr/KresApp/main/instagram/post-21/kresapp-post21-3.jpg",
+   "https://raw.githubusercontent.com/kresapptr/KresApp/main/instagram/post-21/kresapp-post21-4.jpg"
+  ],
+  "metin": "Yeni özellik: canlı servis takibi.\n\nAnaokulu ve kreş servisi yoldayken veli konumu haritada anlık görür. Servis durağa yaklaşırken bildirim gider, ana sayfadaki şeritten tek dokunuşla haritaya geçilir.\n\nŞoför kendi sade uygulamasından seferi başlatır, sıradaki durağı görür, binen ve inen öğrenciyi tek dokunuşla işaretler. Güzergâh ve şoför hesabı yönetim panelinden tanımlanır.\n\nKurumlar için 14 gün ücretsiz, kredi kartı gerekmez. Link profilde.\n\n#anaokulu #kreş #anaokuluvekreş #servistakibi #okulservisi #okulöncesi #kresapp"
+ },
+ {
+  "id": "1223-story-gorsel",
+  "zaman": "2026-12-23T12:30",
+  "tur": "STORY",
+  "medya": [
+   "https://raw.githubusercontent.com/kresapptr/KresApp/main/instagram/story/kresapp-story-1223.jpg"
+  ]
+ },
+ {
+  "id": "1223-reel-servis",
+  "zaman": "2026-12-23T19:00",
+  "tur": "REEL",
+  "medya": [
+   "https://raw.githubusercontent.com/kresapptr/KresApp/main/instagram/reel-19/kresapp-reel-19.mp4"
+  ],
+  "kapak": "https://raw.githubusercontent.com/kresapptr/KresApp/main/instagram/reel-19/kresapp-reel-19-kapak.jpg",
+  "metin": "Servis nerede kaldı?\n\nYeni özellikle anaokulu ve kreş servisi haritada canlı izleniyor. Veli sormadan görür, servis yaklaşınca bildirim alır. Şoför seferi kendi uygulamasından başlatır.\n\nKurumlar için 14 gün ücretsiz, kredi kartı gerekmez. Link profilde.\n\n#anaokulu #kreş #anaokuluvekreş #servistakibi #okulservisi #okulöncesi #kresapp"
+ },
+ {
+  "id": "1223-story-video",
+  "zaman": "2026-12-23T19:15",
+  "tur": "STORY",
+  "medya": [
+   "https://raw.githubusercontent.com/kresapptr/KresApp/main/instagram/reel-19/kresapp-reel-19.mp4"
+  ]
+ },
+ {
   "id": "0105-reklam-06",
   "zaman": "2027-01-05T19:00",
   "tur": "REEL",
