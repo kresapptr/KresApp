@@ -188,5 +188,14 @@
    "Servis yaklaşınca bildirim gider",
    "Şoför seferi uygulamadan başlatır"
   ]
+ },
+ {
+  "ad": "1225",
+  "baslik": "Yeni: öğretmenle <span>görüşme randevusu.</span>",
+  "maddeler": [
+   "Öğretmen uygun saatlerini açar",
+   "Veli uygulamadan gün ve saat seçer",
+   "Yüz yüze, telefonla ya da görüntülü"
+  ]
  }
 ]

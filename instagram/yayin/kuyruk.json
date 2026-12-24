@@ -559,6 +559,26 @@
   ]
  },
  {
+  "id": "1225-post-22",
+  "zaman": "2026-12-25T10:00",
+  "tur": "POST",
+  "medya": [
+   "https://raw.githubusercontent.com/kresapptr/KresApp/main/instagram/post-22/kresapp-post22-1.jpg",
+   "https://raw.githubusercontent.com/kresapptr/KresApp/main/instagram/post-22/kresapp-post22-2.jpg",
+   "https://raw.githubusercontent.com/kresapptr/KresApp/main/instagram/post-22/kresapp-post22-3.jpg",
+   "https://raw.githubusercontent.com/kresapptr/KresApp/main/instagram/post-22/kresapp-post22-4.jpg"
+  ],
+  "metin": "Yeni özellik: veli ve öğretmen görüşme randevusu.\n\nAnaokulu ve kreşlerde görüşme saati bulmak çoğu zaman günlerce yazışma demek. Artık öğretmen uygun olduğu saatleri topluca açıyor, veli uygulamadan günü, saati ve çocuğunu seçiyor.\n\nGörüşme yüz yüze, telefonla ya da uygulama içinde görüntülü yapılabilir. Telefonla görüşmede öğretmenin numarası veliye gösterilmez. Veli randevusunu 2 saat öncesine kadar iptal edebilir, iki tarafa da hatırlatma gider.\n\nKurumlar için 14 gün ücretsiz, kredi kartı gerekmez. Link profilde.\n\n#anaokulu #kreş #anaokuluvekreş #veligörüşmesi #öğretmen #randevu #okulöncesi #kresapp"
+ },
+ {
+  "id": "1225-story-gorsel",
+  "zaman": "2026-12-25T12:30",
+  "tur": "STORY",
+  "medya": [
+   "https://raw.githubusercontent.com/kresapptr/KresApp/main/instagram/story/kresapp-story-1225.jpg"
+  ]
+ },
+ {
   "id": "0105-reklam-06",
   "zaman": "2027-01-05T19:00",
   "tur": "REEL",
