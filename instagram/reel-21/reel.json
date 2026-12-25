@@ -1,0 +1,80 @@
+{
+ "konu": "Yeni: devamsızlık bildirimi ve teslim alabilecekler",
+ "scenes": [
+  {
+   "dur": 4.6,
+   "kick": "Sabah telaşı",
+   "h1": "Bugün <span class='o'>gelmeyecek.</span>",
+   "lead": "Veli bunu öğretmene mesajla mı, telefonla mı bildiriyor?",
+   "leadTop": 480,
+   "imgs": [
+    {
+     "src": "s-sohbet.png",
+     "left": 280,
+     "top": 800,
+     "width": 520,
+     "rot": 3
+    }
+   ]
+  },
+  {
+   "dur": 5.2,
+   "kick": "Yeni özellik",
+   "h1": "Devamsızlık <span>bildirimi.</span>",
+   "lead": "Veli gelmeyecek, geç gelecek ya da erken alınacak diye uygulamadan bildirir.",
+   "leadTop": 480,
+   "imgs": [
+    {
+     "src": "s-teslim.png",
+     "left": 280,
+     "top": 830,
+     "width": 520,
+     "rot": -3
+    }
+   ],
+   "chips": [
+    {
+     "text": "Öğretmen yoklamada görür",
+     "left": 520,
+     "top": 730,
+     "rot": 2,
+     "color": "var(--orange)"
+    }
+   ]
+  },
+  {
+   "dur": 5.0,
+   "kick": "Çıkış saatinde",
+   "h1": "Bugün <span class='g'>kim alacak?</span>",
+   "lead": "Veli teslim alabilecek kişileri fotoğrafıyla tanımlar, o günü seçer.",
+   "leadTop": 480,
+   "imgs": [
+    {
+     "src": "s-zil.png",
+     "left": 280,
+     "top": 830,
+     "width": 520,
+     "rot": 3
+    }
+   ],
+   "chips": [
+    {
+     "text": "Fotoğrafıyla görünür",
+     "left": 540,
+     "top": 720,
+     "rot": -2,
+     "color": "var(--brand)"
+    }
+   ]
+  }
+ ],
+ "ctaTitle": "Kapıda <span>soru kalmaz.</span>",
+ "mods": [
+  "Devamsızlık bildirimi",
+  "Teslim alabilecekler",
+  "Yoklama",
+  "Okul zili",
+  "Giriş kartı"
+ ],
+ "ctaDur": 5.6
+}
