@@ -597,6 +597,26 @@
   ]
  },
  {
+  "id": "1227-post-23",
+  "zaman": "2026-12-27T10:00",
+  "tur": "POST",
+  "medya": [
+   "https://raw.githubusercontent.com/kresapptr/KresApp/main/instagram/post-23/kresapp-post23-1.jpg",
+   "https://raw.githubusercontent.com/kresapptr/KresApp/main/instagram/post-23/kresapp-post23-2.jpg",
+   "https://raw.githubusercontent.com/kresapptr/KresApp/main/instagram/post-23/kresapp-post23-3.jpg",
+   "https://raw.githubusercontent.com/kresapptr/KresApp/main/instagram/post-23/kresapp-post23-4.jpg"
+  ],
+  "metin": "Yeni özellik: velilere anket.\n\n\"Pikniğe kimler katılıyor?\" gibi kısa bir soruyu mesaj grubunda sorup cevapları tek tek saymak yerine uygulamada anket açın. Tek ya da çoklu seçim, sınıfa ya da tüm okula. İsimsiz ankette yalnızca sayılar görünür. Veli tek dokunuşla oy verir, anaokulu ve kreş yönetimi sonucu tek ekranda görür.\n\nKurumlar için 14 gün ücretsiz, kredi kartı gerekmez. Link profilde.\n\n#anaokulu #kreş #anaokuluvekreş #anket #veliiletişimi #okulyönetimi #okulöncesi #kresapp"
+ },
+ {
+  "id": "1227-story-gorsel",
+  "zaman": "2026-12-27T12:30",
+  "tur": "STORY",
+  "medya": [
+   "https://raw.githubusercontent.com/kresapptr/KresApp/main/instagram/story/kresapp-story-1227.jpg"
+  ]
+ },
+ {
   "id": "0105-reklam-06",
   "zaman": "2027-01-05T19:00",
   "tur": "REEL",

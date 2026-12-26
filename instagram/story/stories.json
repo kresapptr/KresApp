@@ -197,5 +197,14 @@
    "Veli uygulamadan gün ve saat seçer",
    "Yüz yüze, telefonla ya da görüntülü"
   ]
+ },
+ {
+  "ad": "1227",
+  "baslik": "Yeni: velilere <span>anket.</span>",
+  "maddeler": [
+   "Tek ya da çoklu seçim",
+   "Sınıfa ya da tüm okula",
+   "Sonuç tek ekranda, çubuklarla"
+  ]
  }
 ]
