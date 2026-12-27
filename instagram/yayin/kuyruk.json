@@ -617,6 +617,24 @@
   ]
  },
  {
+  "id": "1228-reel-galerietiket",
+  "zaman": "2026-12-28T19:00",
+  "tur": "REEL",
+  "medya": [
+   "https://raw.githubusercontent.com/kresapptr/KresApp/main/instagram/reel-22/kresapp-reel-22.mp4"
+  ],
+  "kapak": "https://raw.githubusercontent.com/kresapptr/KresApp/main/instagram/reel-22/kresapp-reel-22-kapak.jpg",
+  "metin": "Yeni özellik: galeride çocuk etiketleme.\n\nÖğretmen fotoğrafı ya da videoyu yüklerken karede hangi öğrencilerin olduğunu seçer. Veli galeride \"Yalnız çocuğumun fotoğrafları\" ile kendi çocuğunun karelerini görür, toplu yüklemede tek bildirim alır. Anaokulu ve kreşlerde etkinlik günü yüz fotoğraf arasında arama biter.\n\nKurumlar için 14 gün ücretsiz, kredi kartı gerekmez. Link profilde.\n\n#anaokulu #kreş #anaokuluvekreş #galeri #etkinlik #veliiletişimi #okulöncesi #kresapp"
+ },
+ {
+  "id": "1228-story-video",
+  "zaman": "2026-12-28T19:15",
+  "tur": "STORY",
+  "medya": [
+   "https://raw.githubusercontent.com/kresapptr/KresApp/main/instagram/reel-22/kresapp-reel-22.mp4"
+  ]
+ },
+ {
   "id": "0105-reklam-06",
   "zaman": "2027-01-05T19:00",
   "tur": "REEL",

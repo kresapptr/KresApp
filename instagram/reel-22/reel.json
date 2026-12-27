@@ -1,0 +1,71 @@
+{
+ "konu": "Yeni: galeride çocuk etiketleme",
+ "scenes": [
+  {
+   "dur": 4.6,
+   "kick": "Etkinlik günü",
+   "h1": "Yüz <span class='o'>fotoğraf.</span>",
+   "lead": "Veli kendi çocuğunun karelerini tek tek arıyor.",
+   "leadTop": 480,
+   "imgs": [
+    {
+     "src": "s-galeri.png",
+     "left": 280,
+     "top": 800,
+     "width": 520,
+     "rot": 3
+    }
+   ]
+  },
+  {
+   "dur": 5.2,
+   "kick": "Yeni özellik",
+   "h1": "Galeride <span>etiketleme.</span>",
+   "lead": "Öğretmen fotoğrafı yüklerken karede hangi öğrencilerin olduğunu seçer.",
+   "leadTop": 480,
+   "imgs": [
+    {
+     "src": "s-galeri.png",
+     "left": 280,
+     "top": 830,
+     "width": 520,
+     "rot": -3
+    }
+   ],
+   "chips": [
+    {
+     "text": "Yalnız çocuğum",
+     "left": 540,
+     "top": 730,
+     "rot": 2,
+     "color": "var(--orange)"
+    }
+   ]
+  },
+  {
+   "dur": 4.8,
+   "kick": "Veli tarafında",
+   "h1": "Tek <span class='g'>bildirim.</span>",
+   "lead": "On fotoğraf için on bildirim değil; veli toplu tek bildirim alır.",
+   "leadTop": 480,
+   "imgs": [
+    {
+     "src": "s-home.png",
+     "left": 280,
+     "top": 830,
+     "width": 520,
+     "rot": 3
+    }
+   ]
+  }
+ ],
+ "ctaTitle": "Her veli <span>kendi çocuğunu görür.</span>",
+ "mods": [
+  "Galeri",
+  "Çocuk etiketi",
+  "Bildirim",
+  "Gün raporu",
+  "Duyuru"
+ ],
+ "ctaDur": 5.6
+}
