@@ -635,6 +635,26 @@
   ]
  },
  {
+  "id": "1229-post-24",
+  "zaman": "2026-12-29T10:00",
+  "tur": "POST",
+  "medya": [
+   "https://raw.githubusercontent.com/kresapptr/KresApp/main/instagram/post-24/kresapp-post24-1.jpg",
+   "https://raw.githubusercontent.com/kresapptr/KresApp/main/instagram/post-24/kresapp-post24-2.jpg",
+   "https://raw.githubusercontent.com/kresapptr/KresApp/main/instagram/post-24/kresapp-post24-3.jpg",
+   "https://raw.githubusercontent.com/kresapptr/KresApp/main/instagram/post-24/kresapp-post24-4.jpg"
+  ],
+  "metin": "Yeni özellik: kapıyı telefonla açma.\n\nVeli giriş kartını yanına almadıysa telefonunu turnikedeki etikete yaklaştırır ya da karekodu okutur. Bırakma ya da almayı seçer, kapı açılır, yoklama kendiliğinden yazılır ve sınıf öğretmenine bildirim gider. Anaokulu ve kreşlerde kapıyı yalnızca okulunuzda hesabı olan kişiler açabilir, her geçiş kayıt altındadır. Giriş kartı çalışmaya devam eder.\n\nKurumlar için 14 gün ücretsiz, kredi kartı gerekmez. Link profilde.\n\n#anaokulu #kreş #anaokuluvekreş #girişçıkış #yoklama #okulgüvenliği #okulöncesi #kresapp"
+ },
+ {
+  "id": "1229-story-gorsel",
+  "zaman": "2026-12-29T12:30",
+  "tur": "STORY",
+  "medya": [
+   "https://raw.githubusercontent.com/kresapptr/KresApp/main/instagram/story/kresapp-story-1229.jpg"
+  ]
+ },
+ {
   "id": "0105-reklam-06",
   "zaman": "2027-01-05T19:00",
   "tur": "REEL",
