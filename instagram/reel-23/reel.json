@@ -1,0 +1,71 @@
+{
+ "konu": "Yeni: veli uygulamasında kolaylıklar",
+ "scenes": [
+  {
+   "dur": 4.6,
+   "kick": "Yeni özellik",
+   "h1": "Uygulama <span>kilidi.</span>",
+   "lead": "Veli uygulamayı yüzüyle ya da parmak iziyle açar.",
+   "leadTop": 480,
+   "imgs": [
+    {
+     "src": "s-home.png",
+     "left": 280,
+     "top": 810,
+     "width": 520,
+     "rot": 3
+    }
+   ]
+  },
+  {
+   "dur": 4.8,
+   "kick": "Bir bakışta",
+   "h1": "Günün <span class='o'>özeti.</span>",
+   "lead": "Çocuğunun günü tek cümlede, ana ekrandaki widget'ta da görünür.",
+   "leadTop": 480,
+   "imgs": [
+    {
+     "src": "s-rapor.png",
+     "left": 280,
+     "top": 830,
+     "width": 520,
+     "rot": -3
+    }
+   ],
+   "chips": [
+    {
+     "text": "Ana ekranda",
+     "left": 540,
+     "top": 730,
+     "rot": 2,
+     "color": "var(--orange)"
+    }
+   ]
+  },
+  {
+   "dur": 4.8,
+   "kick": "Mesaj ve duyuruda",
+   "h1": "Tek dokunuş: <span class='g'>Çevir.</span>",
+   "lead": "Veli metni kendi dilinde okur, metin cihazdan çıkmaz.",
+   "leadTop": 480,
+   "imgs": [
+    {
+     "src": "s-sohbet.png",
+     "left": 280,
+     "top": 830,
+     "width": 520,
+     "rot": 3
+    }
+   ]
+  }
+ ],
+ "ctaTitle": "Veliye <span>kolay bir uygulama.</span>",
+ "mods": [
+  "Uygulama kilidi",
+  "Günün özeti",
+  "Widget",
+  "Çeviri",
+  "Mesajlaşma"
+ ],
+ "ctaDur": 5.6
+}

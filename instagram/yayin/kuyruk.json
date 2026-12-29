@@ -655,6 +655,24 @@
   ]
  },
  {
+  "id": "1230-reel-velikolaylik",
+  "zaman": "2026-12-30T19:00",
+  "tur": "REEL",
+  "medya": [
+   "https://raw.githubusercontent.com/kresapptr/KresApp/main/instagram/reel-23/kresapp-reel-23.mp4"
+  ],
+  "kapak": "https://raw.githubusercontent.com/kresapptr/KresApp/main/instagram/reel-23/kresapp-reel-23-kapak.jpg",
+  "metin": "Veli uygulamasında yeni kolaylıklar.\n\nUygulama kilidi: veli uygulamayı yüzüyle ya da parmak iziyle açar.\nGünün özeti: çocuğunun günü tek cümlede, ana ekrandaki widget'ta da görünür.\nÇevir: mesaj ve duyurularda veli metni kendi dilinde okur, metin cihazdan çıkmaz.\n\nKurumlar için 14 gün ücretsiz, kredi kartı gerekmez. Link profilde.\n\n#anaokulu #kreş #anaokuluvekreş #veliiletişimi #okulyönetimi #okulöncesi #kresapp"
+ },
+ {
+  "id": "1230-story-video",
+  "zaman": "2026-12-30T19:15",
+  "tur": "STORY",
+  "medya": [
+   "https://raw.githubusercontent.com/kresapptr/KresApp/main/instagram/reel-23/kresapp-reel-23.mp4"
+  ]
+ },
+ {
   "id": "0105-reklam-06",
   "zaman": "2027-01-05T19:00",
   "tur": "REEL",
