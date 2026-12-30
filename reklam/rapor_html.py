@@ -40,7 +40,7 @@ def rozet(kod):
 
 def _sayfa(onbaslik, govde, tarih="", alt=None, serit=None):
     if alt is None:
-        alt = ("Bu e-posta KresApp reklam otomasyonu tarafından her sabah 09:00'da gönderilir.<br>"
+        alt = ("Bu e-posta KresApp reklam otomasyonu tarafından reklam yayındayken her sabah 10:00'da gönderilir.<br>"
                "Acil bir durum olmadıkça gün içinde ayrı e-posta gelmez.")
     return f"""<!doctype html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -249,7 +249,7 @@ def acil(baslik, ne_oldu, adimlar=(), etki="", kayit_url="", tur="acil", tarih="
   {f'<div style="margin-top:28px;padding-top:24px;border-top:1px solid #efece7;font-size:13px;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;color:{FAINT}">Ne yapmalısınız</div><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:16px">{adim_html}</table>' if norm else ''}
   {f'<a href="{e(dugme[0])}" style="display:block;margin-top:8px;padding:16px 20px;border-radius:12px;background:{renk};color:#ffffff;font-size:17px;font-weight:700;text-align:center;text-decoration:none">{e(dugme[1])} &rarr;</a>' if dugme else ''}
 </td></tr>
-<tr><td style="padding:20px 8px 0;font-size:12px;line-height:19px;color:{FAINT};text-align:center">Bu e-posta yalnızca acil durumlarda ayrıca gönderilir. Diğer haberler her sabah 09:00 raporunda.{f'<br><a href="{e(kayit_url)}" style="color:{FAINT}">Teknik iş kaydı</a>' if kayit_url else ''}</td></tr>
+<tr><td style="padding:20px 8px 0;font-size:12px;line-height:19px;color:{FAINT};text-align:center">Bu e-posta yalnızca acil durumlarda ayrıca gönderilir. Diğer haberler, reklam yayındayken her sabah 10:00 raporunda.{f'<br><a href="{e(kayit_url)}" style="color:{FAINT}">Teknik iş kaydı</a>' if kayit_url else ''}</td></tr>
 </table></td></tr></table></body></html>"""
     return govde
 

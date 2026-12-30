@@ -1,15 +1,19 @@
 name: Reklam günlük izleme
 on:
   schedule:
-    # E-posta TR 09:00'da gider: GitHub zamanlayıcısı 1 saate kadar geciktiği için iş 07:00 ve
-    # 08:00'de (TR) başlar, izle.py 09:00'a kadar bekler; ikinci çalışma gönderilmişse hemen biter.
-    - cron: "0 4 * * *"
-    - cron: "0 5 * * *"
+    # E-posta İstanbul saatiyle 10:00'da gider, yayında reklam yoksa gitmez. GitHub zamanlayıcısı
+    # saatlerce gecikebildiği ya da çalışmayı atladığı için iş 04:17-09:47 (TR) arasında yarım saatte
+    # bir tetiklenir; ilk başlayan 10:00'a kadar bekler, sonrakiler gönderilmişse hemen biter.
+    # İlk saat 01:17 UTC'den erken olmasın: bir iş en çok 6 saat sürebilir.
+    - cron: "17,47 1-6 * * *"
   workflow_dispatch:
     inputs:
       deneme:
         description: "1 = beklemeden [Deneme] maili gönder, reklam duraklatma"
         default: "1"
+      kontrol:
+        description: "1 = yalnızca yayında reklam var mı bak, e-posta gönderme"
+        default: "0"
 permissions:
   contents: write
 env:
@@ -18,7 +22,7 @@ concurrency: reklam-izle
 jobs:
   izle:
     runs-on: ubuntu-latest
-    timeout-minutes: 200
+    timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
       - run: set -o pipefail; python3 reklam/izle.py 2>&1 | tee -a /tmp/cikti.log
@@ -27,6 +31,7 @@ jobs:
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           LEAD_EXPORT_TOKEN: ${{ secrets.LEAD_EXPORT_TOKEN }}
           DENEME: ${{ github.event_name == 'workflow_dispatch' && inputs.deneme || '0' }}
+          KONTROL: ${{ github.event_name == 'workflow_dispatch' && inputs.kontrol || '0' }}
       - name: Hata e-postası
         if: failure()
         run: python3 reklam/hata_bildir.py
