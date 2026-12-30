@@ -673,6 +673,26 @@
   ]
  },
  {
+  "id": "1231-post-25",
+  "zaman": "2026-12-31T10:00",
+  "tur": "POST",
+  "medya": [
+   "https://raw.githubusercontent.com/kresapptr/KresApp/main/instagram/post-25/kresapp-post25-1.jpg",
+   "https://raw.githubusercontent.com/kresapptr/KresApp/main/instagram/post-25/kresapp-post25-2.jpg",
+   "https://raw.githubusercontent.com/kresapptr/KresApp/main/instagram/post-25/kresapp-post25-3.jpg",
+   "https://raw.githubusercontent.com/kresapptr/KresApp/main/instagram/post-25/kresapp-post25-4.jpg"
+  ],
+  "metin": "Sınıfta internet koptu diye yoklama yarıda kalmasın.\n\nKresApp'te yoklama ve beslenme girişi, bağlantı kesildiğinde öğretmenin telefonunda saklanır. Bağlantı geldiğinde kayıtlar kendiliğinden gönderilir; kâğıda not alıp yeniden yazmak gerekmez.\n\nKurumlar için 14 gün ücretsiz, kredi kartı gerekmez. Link profilde.\n\n#anaokulu #kreş #anaokuluvekreş #yoklama #okulyönetimi #okulöncesi #kresapp"
+ },
+ {
+  "id": "1231-story-gorsel",
+  "zaman": "2026-12-31T12:30",
+  "tur": "STORY",
+  "medya": [
+   "https://raw.githubusercontent.com/kresapptr/KresApp/main/instagram/story/kresapp-story-1231.jpg"
+  ]
+ },
+ {
   "id": "0105-reklam-06",
   "zaman": "2027-01-05T19:00",
   "tur": "REEL",

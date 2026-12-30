@@ -215,5 +215,14 @@
    "Bırakma ya da almayı seçin",
    "Kapı açılır, yoklama yazılır"
   ]
+ },
+ {
+  "ad": "1231",
+  "baslik": "Yeni: internet kopsa da <span>kayıt durmaz.</span>",
+  "maddeler": [
+   "Yoklama ve beslenme girişi telefonda saklanır",
+   "Bağlantı gelince kendiliğinden gönderilir",
+   "Yeniden yazmak gerekmez"
+  ]
  }
 ]
