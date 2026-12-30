@@ -1,7 +1,7 @@
 """E-posta (yalnızca mxsoysal@gmail.com).
 
 Mustafa (8 Aralık): "herşey için zırt pırt mail atma". `send()` artık acil olmayan her
-haberi e-posta yerine olay günlüğüne yazar (olay.py); hepsi 09:00 sabah raporunda toplanır.
+haberi e-posta yerine olay günlüğüne yazar (olay.py); hepsi 10:00 sabah raporunda toplanır.
 Acil olanlar (konu "HATA" içeriyorsa ya da acil=True) hemen e-postayla gider.
 """
 import os, smtplib, sys

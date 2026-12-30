@@ -1,9 +1,11 @@
-"""Günlük izleme: her sabah tam 09:00 (TR) rapor e-postası + kötü giden reklamı duraklatma.
+"""Günlük izleme: her sabah 10:00'da (İstanbul) rapor e-postası + kötü giden reklamı duraklatma.
 
 Mustafa (8 Aralık): bütün haberler bu tek e-postada toplanır (gün içi değişiklikler olay
-günlüğünden gelir, bkz. olay.py); tasarımlı, okunabilir HTML (rapor_html.py); e-posta TR
-saatiyle 09:00'da gelir. GitHub zamanlayıcısı 1 saate kadar gecikebildiği için iş 07:00 ve
-08:00'de başlar, 08:59'a kadar bekler, veriyi o an toplayıp gönderir; günde bir kez gönderir.
+günlüğünden gelir, bkz. olay.py); tasarımlı, okunabilir HTML (rapor_html.py); günde bir kez.
+Mustafa (30 Aralık): e-posta İstanbul saatiyle 10:00'da gelir; yayında reklam yoksa hiç gönderilmez.
+GitHub zamanlayıcısı saatlerce gecikebildiği için (30 Aralık: 7 saate yakın) iş gece boyunca birçok
+kez başlatılır; ilk başlayan 10:00'a kadar bekler, veriyi o an toplayıp gönderir.
+KONTROL=1: yalnızca yayında reklam olup olmadığını yazar, e-posta göndermez, hiçbir şeyi değiştirmez.
 DENEME=1: beklemez, konu "[Deneme]" ile başlar, reklam duraklatmaz, gün işareti koymaz.
 """
 import datetime as dt, os, re, sys, time, traceback
@@ -12,8 +14,9 @@ import mailer, olay, rapor_html
 from rapor_html import tl, sayi
 
 DENEME = os.environ.get("DENEME") == "1"
+KONTROL = os.environ.get("KONTROL") == "1"
 TR = dt.timezone(dt.timedelta(hours=3))
-GONDERIM = dt.time(9, 0)
+GONDERIM = dt.time(10, 0)
 MIN_DAYS, MIN_IMPR, MIN_CTR = 3, 1500, 0.5   # otomatik duraklatma kuralı
 TOKEN_WARN_DAYS = 7
 FORM_CAMP = "KresApp | Anında form | Aralık 26 (API)"
@@ -366,6 +369,23 @@ def duz_metin(v):
     return "\n".join(s)
 
 
+def yayinda_reklam_sayisi():
+    """Şu an gerçekten yayında olan reklamlar. Süresi biten setlerin reklamlarını Meta ACTIVE
+    göstermeye devam ettiği için set bitişi de kontrol edilir."""
+    simdi = dt.datetime.now(dt.timezone.utc)
+    n = 0
+    for a in get_all(f"{AD_ACCOUNT}/ads", fields="id,effective_status,adset{end_time}",
+                     effective_status=["ACTIVE"], limit=100):
+        if a.get("effective_status") != "ACTIVE":
+            continue
+        bitis = (a.get("adset") or {}).get("end_time")
+        if bitis and dt.datetime.strptime(bitis, "%Y-%m-%dT%H:%M:%S%z") <= simdi:
+            continue
+        n += 1
+    print(f"Yayında olan reklam: {n}", flush=True)
+    return n
+
+
 def bugun_gonderildi_mi():
     bugun = dt.datetime.now(TR).date()
     return any(o.get("kategori") == "_rapor" and dt.datetime.fromisoformat(o["zaman"]).astimezone(TR).date() == bugun
@@ -373,20 +393,33 @@ def bugun_gonderildi_mi():
 
 
 def bekle():
-    hedef = dt.datetime.combine(dt.datetime.now(TR).date(), GONDERIM, TR) - dt.timedelta(seconds=60)
+    hedef = dt.datetime.combine(dt.datetime.now(TR).date(), GONDERIM, TR)
     sn = (hedef - dt.datetime.now(TR)).total_seconds()
     if sn > 0:
-        print(f"09:00'a kadar bekleniyor ({sn / 60:.0f} dk)", flush=True)
+        print(f"10:00'a kadar bekleniyor ({sn / 60:.0f} dk)", flush=True)
         time.sleep(sn)
 
 
 if __name__ == "__main__":
+    if KONTROL:
+        yayinda_reklam_sayisi()
+        sys.exit(0)
+    reklam_var = False
     try:
         if not DENEME:
             if bugun_gonderildi_mi():
                 print("Bugünün raporu zaten gönderildi.")
                 sys.exit(0)
+            # Reklam yoksa beklemeden çık; sabah açılırsa sonraki çalışma yakalar.
+            # 10:00'da bir daha bakılır: gece durdurulan reklam için e-posta gitmesin.
+            if not yayinda_reklam_sayisi():
+                print("Yayında reklam yok, e-posta gönderilmedi.")
+                sys.exit(0)
             bekle()
+            if not yayinda_reklam_sayisi():
+                print("Yayında reklam yok, e-posta gönderilmedi.")
+                sys.exit(0)
+            reklam_var = True
         v = rapor_verisi()
         html = rapor_html.rapor(v)
         with open("/tmp/rapor.html", "w", encoding="utf-8") as f:
@@ -403,8 +436,10 @@ if __name__ == "__main__":
     except Exception as e:
         traceback.print_exc()
         print("\n".join(log))
+        if not (reklam_var or DENEME):
+            sys.exit(1)     # reklam durumu okunamadı; iş akışının hata adımı (hata_bildir.py) haber verir
         mailer.acil("Sabah raporu hazırlanamadı",
-                    "Bugünkü 09:00 raporu oluşturulurken bir sorun çıktı; reklamlarınız yayında devam ediyor.",
+                    "Bugünkü 10:00 raporu oluşturulurken bir sorun çıktı; reklamlarınız yayında devam ediyor.",
                     ["Şu an bir şey yapmanız gerekmiyor. Yarın da gelmezse proje sohbetine “düzelt” yazın."],
                     "Yalnızca bugünkü özet e-postası.",
                     f"https://github.com/kresapptr/KresApp/actions/runs/{os.environ.get('GITHUB_RUN_ID', '')}")

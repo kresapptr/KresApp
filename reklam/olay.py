@@ -1,6 +1,6 @@
 """Sabah raporuna giden olay günlüğü.
 
-Mustafa (8 Aralık): her değişiklik için ayrı e-posta atılmasın; hepsi 09:00 sabah mailinde
+Mustafa (8 Aralık): her değişiklik için ayrı e-posta atılmasın; hepsi 10:00 sabah mailinde
 toplansın, ayrı e-posta yalnızca acil durumda gitsin.
 
 Her olay `olaylar` dalına ayrı bir JSON dosyası olarak yazılır (aynı anda çalışan işler
