@@ -693,6 +693,26 @@
   ]
  },
  {
+  "id": "0101-post-26",
+  "zaman": "2027-01-01T10:00",
+  "tur": "POST",
+  "medya": [
+   "https://raw.githubusercontent.com/kresapptr/KresApp/main/instagram/post-26/kresapp-post26-1.jpg",
+   "https://raw.githubusercontent.com/kresapptr/KresApp/main/instagram/post-26/kresapp-post26-2.jpg",
+   "https://raw.githubusercontent.com/kresapptr/KresApp/main/instagram/post-26/kresapp-post26-3.jpg",
+   "https://raw.githubusercontent.com/kresapptr/KresApp/main/instagram/post-26/kresapp-post26-4.jpg"
+  ],
+  "metin": "Gezi izni için hâlâ kâğıt mı topluyorsunuz?\n\nKresApp'te fotoğraf, gezi ve etkinlik izinleri açık rıza onay formlarıyla uygulamadan toplanır. Veli onayını telefonundan verir; kimin neye onay verdiği kayıt altında tutulur.\n\nKurumlar için 14 gün ücretsiz, kredi kartı gerekmez. Link profilde.\n\n#anaokulu #kreş #anaokuluvekreş #kvkk #okulyönetimi #okulöncesi #kresapp"
+ },
+ {
+  "id": "0101-story-gorsel",
+  "zaman": "2027-01-01T12:30",
+  "tur": "STORY",
+  "medya": [
+   "https://raw.githubusercontent.com/kresapptr/KresApp/main/instagram/story/kresapp-story-0101.jpg"
+  ]
+ },
+ {
   "id": "0105-reklam-06",
   "zaman": "2027-01-05T19:00",
   "tur": "REEL",

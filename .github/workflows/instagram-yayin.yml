@@ -4,6 +4,7 @@ on:
     # GitHub zamanlanmış işleri 1-2 saat geciktiriyor (9 Aralık: 12:30 hikâyesi 13:19'da, 19:00 Reels 19:56'da çıktı).
     # Çözüm: iş bir kez başlayınca 2,5 saat boyunca dakikada bir kuyruğa bakar; sıradaki çalışma onu devralır.
     # Böylece paylaşım, saati geldikten en geç bir dakika sonra yayınlanır.
+    # 31 Aralık: zamanlayıcı 5-7 saatte bir tetiklemeye başladı (paylaşımlar 40 dk - 3,5 saat gecikti); süre 5,5 saate çıkarıldı.
     - cron: "*/10 * * * *"
   workflow_dispatch:
 permissions:
@@ -23,12 +24,12 @@ jobs:
         run: python3 instagram/yayin/yayinla.py --deneme
         env:
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
-      - name: Dakikada bir kuyruğa bak (2,5 saat)
+      - name: Dakikada bir kuyruğa bak (5,5 saat)
         run: |
           # Durum (yayinlandi.json, hatalar.json) yayinla.py içinde GitHub API ile okunur ve yazılır;
           # burada git commit yapılmaz. 10 Aralık'ta commit sessizce başarısız olduğu için aynı
           # paylaşım üç kez çıkmıştı. Kayıt yazılamazsa betik 3 ile çıkar ve çalışma durur.
-          bitis=$(( $(date +%s) + 9000 ))
+          bitis=$(( $(date +%s) + 19800 ))
           while :; do
             saat=$(TZ=Europe/Istanbul date +%H%M)
             if [ "$saat" -ge 0630 ] && [ "$saat" -le 2200 ]; then

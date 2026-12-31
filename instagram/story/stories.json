@@ -224,5 +224,14 @@
    "Bağlantı gelince kendiliğinden gönderilir",
    "Yeniden yazmak gerekmez"
   ]
+ },
+ {
+  "ad": "0101",
+  "baslik": "Gezi izni için <span>kâğıt toplamayın.</span>",
+  "maddeler": [
+   "Veli onayını uygulamadan verir",
+   "Kimin neye onay verdiği kayıtlıdır",
+   "Fotoğraf, gezi ve etkinlik izinleri"
+  ]
  }
 ]
