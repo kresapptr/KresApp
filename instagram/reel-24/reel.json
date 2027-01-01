@@ -1,0 +1,52 @@
+{
+ "konu": "Giriş kartı ve yoklama (Runway klibi)",
+ "intro": {
+  "kick": "Sabah girişi",
+  "h2": "Veli kartını okutur, <span>yoklama yazılır.</span>"
+ },
+ "scenes": [
+  {
+   "dur": 4.6,
+   "kick": "Girişte",
+   "h1": "Kim geldi, <span class='o'>belli.</span>",
+   "lead": "Giriş ve çıkış saatleri kendiliğinden kaydedilir.",
+   "leadTop": 480,
+   "imgs": [
+    {
+     "src": "terminal-liste.png",
+     "cls": "mon",
+     "left": 60,
+     "top": 800,
+     "width": 960,
+     "rot": -2,
+     "zoom": 1.04
+    }
+   ]
+  },
+  {
+   "dur": 4.6,
+   "kick": "Veli tarafında",
+   "h1": "Anında <span class='g'>bildirim.</span>",
+   "lead": "Çocuk okula girdiğinde veli telefonundan haber alır.",
+   "leadTop": 480,
+   "imgs": [
+    {
+     "src": "s-home.png",
+     "left": 280,
+     "top": 830,
+     "width": 520,
+     "rot": 3
+    }
+   ]
+  }
+ ],
+ "ctaTitle": "Yoklama <span>kapıda biter.</span>",
+ "mods": [
+  "Kartlı giriş",
+  "Yoklama",
+  "Bildirim",
+  "Gün raporu",
+  "Mesajlaşma"
+ ],
+ "ctaDur": 5.6
+}

@@ -713,6 +713,24 @@
   ]
  },
  {
+  "id": "0102-reel-kart",
+  "zaman": "2027-01-02T19:00",
+  "tur": "REEL",
+  "medya": [
+   "https://raw.githubusercontent.com/kresapptr/KresApp/main/instagram/reel-24/kresapp-reel-24.mp4"
+  ],
+  "kapak": "https://raw.githubusercontent.com/kresapptr/KresApp/main/instagram/reel-24/kresapp-reel-24-kapak.jpg",
+  "metin": "Sabah girişinde yoklama defteri açmaya gerek yok.\n\nVeli kartını girişteki okuyucuya okutur; giriş saati kendiliğinden kaydedilir, yoklama yazılır ve veli telefonundan haber alır.\n\nKurumlar için 14 gün ücretsiz, kredi kartı gerekmez. Link profilde.\n\nBu videodaki görüntüler yapay zekâ ile üretilmiştir.\n\n#anaokulu #kreş #anaokuluvekreş #yoklama #kartlıgiriş #okulöncesi #kresapp"
+ },
+ {
+  "id": "0102-story-video",
+  "zaman": "2027-01-02T19:15",
+  "tur": "STORY",
+  "medya": [
+   "https://raw.githubusercontent.com/kresapptr/KresApp/main/instagram/reel-24/kresapp-reel-24.mp4"
+  ]
+ },
+ {
   "id": "0105-reklam-06",
   "zaman": "2027-01-05T19:00",
   "tur": "REEL",

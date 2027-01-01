@@ -9,6 +9,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: instagram-yayin
   cancel-in-progress: false
@@ -42,7 +43,15 @@ jobs:
             else
               break
             fi
-            [ "$(date +%s)" -ge "$bitis" ] && break
+            if [ "$(date +%s)" -ge "$bitis" ]; then
+              # Nöbet doldu: zamanlayıcıyı beklemeden sıradaki çalışmayı başlat (1 Ocak 2027: zamanlayıcı
+              # 3-7 saat ara veriyor, Story 15:08'de çıktı). Gece penceresi dışında zincir kendiliğinden biter.
+              curl -s -o /dev/null -w "sonraki çalışma isteği: %{http_code}\n" -X POST \
+                -H "Authorization: Bearer $GITHUB_TOKEN" -H "Accept: application/vnd.github+json" \
+                "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/workflows/instagram-yayin.yml/dispatches" \
+                -d '{"ref":"main"}' || true
+              break
+            fi
             sleep 60
           done
         env:
